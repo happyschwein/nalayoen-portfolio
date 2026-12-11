@@ -61,7 +61,234 @@ header nav{display:flex;gap:6px}
 #menu li small{font:600 15px Pretendard,sans-serif;color:#9a9891}
 #menuX{position:fixed;z-index:2;top:16px;right:max(5vw,16px)}
 </style>
-<div id="load"><div class="n d" id="ln">0</div><div class="s"><span>NALAYOEN KIM — Portfolio</span><span>3D · AI Content · Immersive · Graphic</span></div></div>
+
+<style>
+/* v3 additions: chapters, pairs, wide, project cards */
+.clab{display:inline-block;font:700 12px/1 Pretendard,sans-serif;letter-spacing:.02em;padding:6px 10px;border-radius:99px;background:var(--c,var(--acc));color:#141414;align-self:center}
+.crumb{font-weight:700;color:var(--mute)}.crumb:hover{color:var(--ink)}
+.solo>.band:first-of-type{padding-bottom:0}
+.cnav{position:sticky;top:76px;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-block:1.5px solid var(--ink)}
+.cnav>div{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px max(5vw,16px)}
+.cnav>div::-webkit-scrollbar{display:none}
+.cnav button{flex:none;min-height:40px;padding:8px 16px;border-radius:99px;border:1.5px solid var(--ink);font-weight:700;font-size:14px;white-space:nowrap}
+.cnav button.on{background:var(--c);border-color:var(--c);color:#141414}
+.prow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;padding:18px;border:1.5px solid var(--ink);border-radius:18px;margin-top:16px;align-items:start;background:var(--bg)}
+.pS{position:sticky;top:80px}
+.ptag{display:inline-block;font-weight:800;font-size:13px;margin-bottom:10px;padding:5px 10px;border-radius:99px;background:var(--ink);color:var(--bg)}
+.ptag.o{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.pg{display:grid;gap:12px}.pg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lbx{display:block;width:100%;text-align:left;cursor:zoom-in}
+.lbx img{display:block;width:100%;height:auto;border-radius:10px;background:var(--card);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.lbx:hover img{transform:scale(1.015)}
+.lbx img.tn-ink{background:#fff;padding:6%;box-shadow:inset 0 0 0 1px var(--line)}
+.lbx img.tn-lite{background:#161616;padding:6%}
+.lbx em{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:6px}
+.wd .lbx{margin-top:18px}
+.vrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vrow video{width:100%;border-radius:12px;display:block;background:#000}
+.vrow figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.pcard{display:block}
+.pim{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--card)}
+.pim img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.pcard:hover .pim img{transform:scale(1.05)}
+.pt{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin-top:12px;align-items:baseline}
+.pt .d{font-size:22px;color:var(--c);-webkit-text-stroke:1px #141414;grid-row:span 2}
+.pt b{font-size:19px}.pt small{color:var(--mute)}
+.pnx{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1.5px solid var(--ink)}
+.pnx a{display:block;padding:22px;border:1.5px solid var(--ink);border-radius:18px;transition:background .2s}
+.pnx a:hover{background:var(--c)}
+.pnx small{color:var(--mute);font-weight:700}.pnx b{display:block;font-size:clamp(22px,3vw,38px);margin-top:6px}
+.pnx .r{text-align:right}
+.hplay{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:12px 20px;border-radius:99px;background:#141414;color:#fff;font-weight:700;font-size:15px}
+.hplay i{width:0;height:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.hplay:hover{background:var(--c);color:#141414}.hplay:hover i{border-left-color:#141414}
+.hvid{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+@media(max-width:700px){.prow{grid-template-columns:1fr;padding:12px}.pS{position:static}.vrow{grid-template-columns:1fr}.pnx{grid-template-columns:1fr}}
+
+.sty .styg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.sl{display:block;font-weight:800;font-size:13px;color:var(--mute);margin:0 0 8px}
+.lg{font-size:clamp(26px,3.4vw,46px);line-height:1.15;margin:0 0 28px;text-wrap:balance;word-break:keep-all;font-weight:800}
+.cc{font-size:18px;line-height:1.75;margin:0;max-width:38em;word-break:keep-all}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.kws span{padding:7px 12px;border-radius:99px;background:var(--c);color:#141414;font-weight:700;font-size:13px}
+.sty dl{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px 14px;margin:0;font-size:15px;border-top:1.5px solid var(--ink);padding-top:16px}
+.sty dt{font-weight:800}.sty dd{margin:0;color:var(--mute)}
+.stg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.stg div{border:1.5px solid var(--ink);border-radius:18px;padding:22px;background:var(--bg)}
+.stg div:first-child{background:var(--c)}
+.stg b{display:block;font-size:clamp(40px,6vw,76px);line-height:1}
+.stg span{display:block;margin-top:10px;font-weight:600}
+.pl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;counter-reset:s}
+.pl li{border:1.5px solid var(--ink);border-radius:18px;padding:18px;position:relative;background:var(--bg);transition:transform .5s cubic-bezier(.2,.8,.2,1),background .2s}
+.pl li:hover{background:var(--c);transform:translateY(-4px)}
+.pl .d{font-size:30px;color:var(--c);-webkit-text-stroke:1px #141414}
+.pl li:hover .d{color:#fff}
+.pl b{display:block;font-size:17px;margin-top:8px}
+.pl p{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--mute)}
+.pl li:hover p{color:#141414}
+.tls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:16px}
+.tls span{font-weight:800;font-size:13px;margin-right:6px}
+.tls i{font-style:normal;padding:6px 12px;border-radius:99px;border:1.5px solid var(--ink);font-size:13px;font-weight:600}
+@media(max-width:700px){.sty .styg{grid-template-columns:1fr}}
+.vrow.v1{grid-template-columns:minmax(0,1fr)!important}.vrow.v1 video{max-height:78vh;object-fit:contain}
+@media(max-width:700px){.cnav{top:64px}}
+img.tn-ink:not(.dl):not(.dfg),.tn-ink:not(.obj) img,.lbx.tn-ink,button.tn-ink,#lb img.tn-ink{background:#fff!important}
+#lb img.tn-lite{background:#fff!important}
+.home-hero img,.home-hero .obj,.home-hero .obj img,.home-hero .obj img.tn-ink:not(.dl):not(.dfg),.home-hero .obj img.tn-lite:not(.dl):not(.dfg){background:transparent!important;box-shadow:none!important}
+.stg>div{container-type:inline-size;min-width:0;overflow:hidden}
+.stg b{font-size:min(10.5cqi,76px)!important;white-space:nowrap;letter-spacing:-.01em}
+@media(max-width:700px){.stg b{font-size:min(12cqi,64px)!important}}
+#hbg{position:fixed;top:0;left:0;right:0;height:76px;z-index:59;background:var(--bg);border-bottom:1.5px solid color-mix(in srgb,var(--ink) 14%,transparent);opacity:0;transform:translateY(-100%);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#hbg.on{opacity:1;transform:none}#hbg.on.hid{transform:translateY(-110%)}
+@media(max-width:700px){#hbg{height:64px}}
+.cdm figure,.cdm figure img{background:#fff!important}
+.vrow.v2{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:700px){.vrow.v2{grid-template-columns:1fr}}
+</style>
+<style>
+#idx{padding-top:clamp(80px,11vw,160px)}
+.wx-h{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;padding-bottom:clamp(28px,4vw,48px)}
+.wx-e{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:14px}
+.wx-h h2{font-size:clamp(72px,14vw,220px);line-height:.8;margin:0;letter-spacing:-.045em}
+.wx-h dl{display:flex;gap:clamp(20px,3vw,44px);margin:0}
+.wx-h dl div{border-left:1px solid var(--line);padding-left:14px}
+.wx-h dt{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.wx-h dd{margin:6px 0 0;font-size:clamp(28px,3vw,42px);line-height:1}
+.wx-bar{position:sticky;top:76px;z-index:30;display:flex;justify-content:space-between;gap:10px 28px;align-items:center;flex-wrap:wrap;padding:14px 0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-block:1px solid var(--ink)}
+.wx-ys,.wx-f{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.wx-l{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-right:10px}
+.wx-bar button{position:relative;display:flex;align-items:center;gap:6px;padding:6px 9px;font-size:13px;font-weight:600;color:var(--mute);transition:color .25s}
+.wx-ys button{font-family:Syne,Pretendard,sans-serif;font-weight:700;font-size:14px}
+.wx-bar button::after{content:"";position:absolute;left:9px;right:9px;bottom:0;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.wx-bar button:hover,.wx-bar button.on{color:var(--ink)}
+.wx-bar button.on::after{transform:scaleX(1)}
+.wx-f button i,.yp i,.wt i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.yb{padding:clamp(48px,6vw,96px) 0 0;scroll-margin-top:110px}
+.yb[hidden],.wc[hidden],.wx-bar button[hidden]{display:none}
+.yh{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:clamp(22px,2.6vw,36px);border-bottom:1px solid var(--line);overflow:visible}
+.yh h3{margin:0;font-size:clamp(56px,8vw,124px);line-height:1;letter-spacing:-.05em;padding-top:.05em}
+.ym{display:flex;flex-direction:column;align-items:end;gap:8px;padding-bottom:10px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.yp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:end;letter-spacing:.02em;text-transform:none;font-weight:600}
+.yp em{font-style:normal;opacity:.4}
+.yg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(30px,3vw,48px) clamp(16px,1.8vw,26px)}
+.wc{display:block;color:inherit;text-decoration:none}
+.wc figure{margin:0;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#e4e2dc;position:relative}
+.wc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.wc:hover img{transform:scale(1.05)}
+.wc figure::after{content:"View  ↗";position:absolute;right:10px;bottom:10px;padding:7px 12px;border-radius:99px;background:var(--bg);color:var(--ink);font-size:12px;font-weight:700;opacity:0;transform:translateY(8px);transition:.35s cubic-bezier(.2,.8,.2,1)}
+.wc:hover figure::after{opacity:1;transform:none}
+.wm{padding-top:14px}
+.wt{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.wm h4{margin:8px 0 0;font:700 clamp(17px,1.4vw,20px)/1.28 Syne,Pretendard,sans-serif;letter-spacing:-.01em;word-break:keep-all;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;display:inline;transition:background-size .45s cubic-bezier(.2,.8,.2,1)}
+.wc:hover h4{background-size:100% 1.5px}
+.wm p{margin:6px 0 0;font-size:13px;color:var(--mute);line-height:1.5}
+@supports (animation-timeline:view()){.wc{animation:wcin linear both;animation-timeline:view();animation-range:entry 0% entry 30%}}
+@keyframes wcin{from{opacity:0;transform:translateY(32px)}}
+@media(max-width:800px){.wx-h dl{width:100%}.wx-bar{top:64px;padding:8px 0;gap:4px}.wx-ys,.wx-f{overflow-x:auto;flex-wrap:nowrap;width:100%;scrollbar-width:none}.wx-ys::-webkit-scrollbar,.wx-f::-webkit-scrollbar{display:none}.wx-bar button{flex:none}.wx-l{flex:none}
+.yg{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.wm h4{font-size:15px}.wm p{font-size:12px}.wt{font-size:10px}.ym{align-items:start}.yp{justify-content:start}.wc figure::after{display:none}}
+</style>
+<script>
+document.addEventListener('click',e=>{
+  const y=e.target.closest('.wx-ys button');
+  if(y){const t=document.getElementById('yr'+y.dataset.y);t&&scrollTo({top:t.getBoundingClientRect().top+scrollY-(innerWidth<800?110:130),behavior:'smooth'});return}
+  const f=e.target.closest('.wx-f button');
+  if(f){const v=f.dataset.f;document.querySelectorAll('.wx-f button').forEach(b=>b.classList.toggle('on',b===f));
+    document.querySelectorAll('.wc').forEach(c=>c.hidden=!!v&&c.dataset.p!==v);
+    document.querySelectorAll('.yb').forEach(b=>b.hidden=![...b.querySelectorAll('.wc')].some(c=>!c.hidden));
+    document.querySelectorAll('.wx-ys button').forEach(b=>{const yb=document.getElementById('yr'+b.dataset.y);b.hidden=!yb||yb.hidden})}
+});
+addEventListener('scroll',()=>{const bs=document.querySelectorAll('.wx-ys button');if(!bs.length)return;let cur=null;document.querySelectorAll('.yb:not([hidden])').forEach(b=>{if(b.getBoundingClientRect().top<innerHeight*.35)cur=b.id.slice(2)});bs.forEach(b=>b.classList.toggle('on',b.dataset.y===cur))},{passive:true});
+</script>
+<style>
+.bkx{background:linear-gradient(180deg,#f1efe9,#e7e3da);overflow:hidden}
+.bk{display:grid;justify-items:center;gap:14px;outline:none}
+.bk-stage{width:100%;display:flex;justify-content:center;perspective:2800px;padding:18px 0 34px}
+.bk-book{position:relative;width:min(100%,var(--mw,1180px),calc((100vh - 260px)*var(--ar,1.4145)));aspect-ratio:var(--ar,1.4145);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.2,1);cursor:grab;touch-action:pan-y;user-select:none}
+.bk-book:active{cursor:grabbing}
+.bk-book::after{content:"";position:absolute;left:4%;right:4%;bottom:-26px;height:30px;background:radial-gradient(ellipse at 50% 0,#0004,transparent 70%);transform:translateZ(-1px);pointer-events:none}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.3,.7,.2,1)}
+.leaf.drag{transition:none}
+.bk-book .pg{position:absolute;inset:0;background:#f6f4f0 center/cover no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.bk-book .pg.b{transform:rotateY(180deg)}
+.bk-book .pg.nw{box-shadow:2px 0 6px #0002}
+.bk-book .pg::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .4s}
+.bk-book .pg.f::after{background:linear-gradient(90deg,#0003,#0000 6%,#0000 94%,#ffffff22),linear-gradient(90deg,#0000,#0000 70%,#00000014)}
+.bk-book .pg.b::after{background:linear-gradient(270deg,#0003,#0000 6%),linear-gradient(270deg,#0000,#0000 70%,#00000014)}
+.leaf .shade{position:absolute;inset:0;pointer-events:none;background:#000;opacity:0;backface-visibility:hidden}
+.bk-book .pg{box-shadow:0 1px 0 #0001}
+.bk-ui{display:flex;align-items:center;gap:14px}
+.bk-ui button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);font-size:18px;font-weight:700;transition:background .2s,color .2s}
+.bk-ui button:hover{background:var(--ink);color:var(--bg)}
+.bk-ui button:disabled{opacity:.25;pointer-events:none}
+.bk-c{min-width:120px;text-align:center;font:700 14px/1 Syne,Pretendard,sans-serif;letter-spacing:.04em}
+.bk-r{width:min(520px,80%);accent-color:var(--c,#e0457b)}
+.bk-h{margin:0;font-size:12px;color:var(--mute)}
+@media(max-width:700px){.bk-stage{padding:8px 0 24px}.bk-c{min-width:90px}}
+</style>
+<script>
+(()=>{
+function init(bk){
+  if(bk.dataset.on||!bk.querySelector('.bk-book'))return;bk.dataset.on=1;
+  const book=bk.querySelector('.bk-book'),leaves=[...book.querySelectorAll('.leaf')],L=leaves.length,N=L*2;
+  const cnt=bk.querySelector('.bk-c'),rng=bk.querySelector('.bk-r'),pv=bk.querySelector('.bk-p'),nx=bk.querySelector('.bk-n');
+  leaves.forEach(l=>l.querySelectorAll('.pg').forEach(p=>{const s=document.createElement('i');s.className='shade';p.appendChild(s)}));
+  let cur=0,busy=0;
+  const load=()=>{for(let i=Math.max(0,cur-2);i<Math.min(L,cur+3);i++)leaves[i].querySelectorAll('.pg[data-src]').forEach(p=>{p.style.backgroundImage=`url(${p.dataset.src})`;p.removeAttribute('data-src')})};
+  const z=()=>leaves.forEach((l,i)=>l.style.zIndex=i<cur?i+1:L-i);
+  const pos=()=>{const s=cur===0?-25:cur===L?25:0;book.style.transform=`translateX(${s}%)`};
+  const label=()=>{cnt.textContent=cur===0?'Cover':cur===L?'Back cover':`${String(2*cur-1).padStart(2,'0')} – ${String(2*cur).padStart(2,'0')}  /  ${N-2}`;rng.value=cur;pv.disabled=cur===0;nx.disabled=cur===L};
+  const setAng=(l,a)=>{l.style.transform=`rotateY(${a}deg)`;const k=Math.sin(Math.abs(a)*Math.PI/180);l.querySelectorAll('.shade').forEach(s=>s.style.opacity=(k*.28).toFixed(3))};
+  function go(t){t=Math.max(0,Math.min(L,t));if(t===cur)return;
+    const dir=t>cur?1:-1;
+    const step=()=>{ if(cur===t){busy=0;return}
+      const l=dir>0?leaves[cur]:leaves[cur-1];l.style.zIndex=L+2;
+      setAng(l,dir>0?-180:0);cur+=dir;load();pos();label();
+      setTimeout(()=>{l.querySelectorAll('.shade').forEach(s=>s.style.opacity=0);z();step()},Math.abs(t-cur)>0?140:0)};
+    busy=1;step();}
+  // drag
+  let d=null;
+  book.addEventListener('pointerdown',e=>{if(e.button)return;const r=book.getBoundingClientRect();d={x:e.clientX,w:r.width/2,mid:r.left+r.width/2,moved:0,l:null};book.setPointerCapture(e.pointerId)});
+  book.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)<6&&!d.moved)return;d.moved=1;
+    if(!d.l){if(dx<0&&cur<L){d.l=leaves[cur];d.dir=1}else if(dx>0&&cur>0){d.l=leaves[cur-1];d.dir=-1}else return;d.l.classList.add('drag');d.l.style.zIndex=L+2;load()}
+    const p=Math.max(0,Math.min(1,Math.abs(dx)/(d.w*1.1)));setAng(d.l,d.dir>0?-180*p:-180+180*p);d.p=p});
+  const end=e=>{if(!d)return;const D=d;d=null;
+    if(D.l){D.l.classList.remove('drag');if(D.p>.28){setAng(D.l,D.dir>0?-180:0);cur+=D.dir;load();pos();label()}else setAng(D.l,D.dir>0?0:-180);
+      setTimeout(()=>{D.l.querySelectorAll('.shade').forEach(s=>s.style.opacity=0);z()},1050)}
+    else if(!D.moved&&e.type==='pointerup'){go(cur+(e.clientX>D.mid?1:-1))}};
+  book.addEventListener('pointerup',end);book.addEventListener('pointercancel',end);
+  pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);
+  rng.oninput=()=>{const t=+rng.value;for(let i=0;i<L;i++){const f=i<t;leaves[i].style.transition='none';setAng(leaves[i],f?-180:0);leaves[i].offsetWidth;leaves[i].style.transition=''}cur=t;load();z();pos();label();setTimeout(()=>leaves.forEach(l=>l.querySelectorAll('.shade').forEach(s=>s.style.opacity=0)),50)};
+  bk.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}});
+  z();pos();label();load();
+}
+const scan=()=>document.querySelectorAll('.bk').forEach(init);
+new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan();
+})();
+</script>
+<style>
+.rw{position:relative;width:100%;height:min(78vh,820px);min-height:460px;border-radius:18px;overflow:hidden;background:#060608;color:#f1efe9;isolation:isolate}
+.rw:fullscreen{height:100vh;border-radius:0}
+.rw-v{position:absolute;inset:0}.rw-v canvas{display:block;width:100%!important;height:100%!important;cursor:grab}.rw-v canvas:active{cursor:grabbing}
+.rw-ov{position:absolute;inset:0;z-index:3;display:grid;place-items:center;transition:opacity .9s,visibility .9s}
+.rw-ov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.38) blur(2px);transform:scale(1.04)}
+.rw-ovc{position:relative;text-align:center;display:grid;gap:12px;justify-items:center;padding:24px}
+.rw-k{font:700 12px/1 Pretendard,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.rw-ovc b{font-size:clamp(30px,5vw,64px);line-height:1;letter-spacing:-.01em}
+.rw-ovc p{max-width:520px;opacity:.8;font-size:15px;margin:0}
+.rw-go{margin-top:10px;border:1.5px solid #f1efe9;color:#f1efe9;background:transparent;border-radius:99px;padding:14px 26px;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s,color .2s}
+.rw-go:hover{background:#f1efe9;color:#111}
+.rw-ov.ld .rw-go{opacity:.7;pointer-events:none}
+.rw-ov.gone{opacity:0;visibility:hidden}
+.rw-ui{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 16px;background:linear-gradient(transparent,rgba(0,0,0,.65));opacity:0;transition:opacity .6s .6s;pointer-events:none}
+.rw.live .rw-ui{opacity:1;pointer-events:auto}
+.rw-ui button{border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);color:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+.rw-ui button.on,.rw-ui button:hover{background:#fff;color:#111}
+.rw-vw,.rw-ct{display:flex;gap:6px;flex-wrap:wrap}
+.rw-cap{font:700 13px/1 Pretendard,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.rw-h{position:absolute;top:14px;left:16px;margin:0;font-size:12px;opacity:0;z-index:2;transition:opacity .6s 1s;pointer-events:none}
+.rw.live .rw-h{opacity:.7}
+@media(max-width:700px){.rw{height:72vh}.rw-ui{padding:10px}.rw-cap{order:-1;width:100%}}
+</style><div id="load"><div class="n d" id="ln">0</div><div class="s"><span>NALAYOEN KIM — Portfolio</span><span>3D · AI Content · Immersive · Graphic</span></div></div>
 <div id="cur"></div>
 <div id="wipe"></div><div id="prog"></div>
 <header>
@@ -268,6 +495,93 @@ header nav{display:flex;gap:6px}
 .copy{margin-top:12px}
 </style>
 
+<style>
+.sx{position:relative}
+.stk{position:sticky;top:0;height:100vh;overflow:hidden}
+.sxhd{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;padding:clamp(18px,3vw,36px) 0 14px}
+.sxhd h4{margin:0;font-size:clamp(24px,3vw,40px)}.sxhd p{margin:0;max-width:44em;color:var(--mute);flex:1 1 300px}
+.stk>.sxhd{position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:70px;padding:0}
+.sxh{height:185vh;margin:0 calc(-1*max(5vw,16px))}
+.sxh .fr{position:absolute;inset:calc(var(--p,0)*9vh) calc(var(--p,0)*7vw);border-radius:calc(var(--p,0)*18px);overflow:hidden;background:#0d0d0f;will-change:inset}
+.sxh .fr img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.14 - var(--p,0)*.14));cursor:zoom-in}
+.sxh .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#000a);pointer-events:none}
+.sxh .ov{position:absolute;z-index:2;left:max(5vw,16px);right:max(5vw,16px);bottom:9vh;color:#fff;opacity:calc(1 - var(--p,0)*1.7);transform:translateY(calc(var(--p,0)*-60px));pointer-events:none}
+.sxh .ov>span{font-size:clamp(40px,6vw,90px);color:var(--c);-webkit-text-stroke:1.5px #fff;line-height:1}
+.sxh .ov h3{margin:4px 0;font-size:clamp(40px,7vw,110px);line-height:.95;text-wrap:balance}
+.sxh .ov p{margin:0 0 12px;font-weight:600;color:#ffffffcc}
+.sxh .ov .kw span{background:#fff;color:#141414}
+.cue{position:absolute;z-index:2;right:max(5vw,16px);bottom:9vh;color:#fff;font:600 12px Pretendard,sans-serif;letter-spacing:.1em;font-style:normal;opacity:calc(1 - var(--p,0)*3);animation:cue 1.6s ease-in-out infinite alternate}
+@keyframes cue{to{transform:translateY(8px)}}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,4vw,60px)}
+.sxs .med{position:sticky;top:12vh;height:76vh;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#2a2a2e,#0c0c0e 75%)}
+.sxs .med>img,.sxs .med>model-viewer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .6s;pointer-events:none}
+.sxs .med>img{cursor:zoom-in;padding:3%}
+.sxs .med>.on{opacity:1;pointer-events:auto}
+.sct{position:absolute;right:14px;bottom:12px;z-index:2;color:#fff;font:700 12px Pretendard,sans-serif;background:#0008;padding:4px 10px;border-radius:99px}
+.tx .st{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.22;transition:opacity .45s}
+.tx .st.on{opacity:1}
+.tx .st span{font-size:42px;color:var(--c);-webkit-text-stroke:1.2px var(--ink)}
+.tx .st h5{font:800 clamp(22px,2.4vw,32px)/1.15 Syne,Pretendard,sans-serif;margin:6px 0 10px}
+.tx .st p{margin:0;font-size:17px}
+@media(max-width:760px){.sgrid{grid-template-columns:1fr}.sxs .med{top:58px;height:44vh;z-index:2}.tx .st{min-height:56vh;padding-top:20px}}
+.sxg{height:calc(var(--n)*85vh + 70vh)}
+.sxg .stk{background:radial-gradient(ellipse at 50% 45%,#ffffff,#e9e7e1)}
+.gi{position:absolute;left:0;top:0;--w:min(60vw,calc(54vh*var(--ar)));width:var(--w);aspect-ratio:var(--ar);object-fit:cover;border-radius:6px;box-shadow:0 30px 60px #0003;transform-origin:center;will-change:transform,opacity;cursor:zoom-in;opacity:0}
+.gcap{position:absolute;left:max(5vw,16px);top:140px;margin:0;font-weight:700;color:#141414;background:#fff;padding:6px 16px;border-radius:99px;box-shadow:0 8px 20px #0001;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.sxr{padding:clamp(24px,4vw,56px) 0}
+.sxr.dk{background:#0f0f12;color:#eee;margin:0 calc(-1*max(5vw,16px));padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.sxr.dk .sxhd p,.sxr.dk .pts span{color:#a9a8b0}
+.rgrid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(20px,4vw,60px);align-items:start}
+.pts{position:sticky;top:14vh;display:grid;gap:18px}.pts div{border-left:3px solid var(--c);padding-left:14px}.pts b{display:block;font:800 18px Syne,Pretendard,sans-serif}.pts span{color:var(--mute);font-size:15px}
+.rm{columns:3 190px;column-gap:14px}
+.ri{display:block;width:100%;margin:0 0 14px;padding:0;break-inside:avoid;position:relative;border-radius:8px;overflow:hidden;background:#0000000d;opacity:0;transform:translateY(46px) scale(.94);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d)*80ms);cursor:zoom-in}
+.ri.on{opacity:1;transform:none}
+.ri img{width:100%;display:block;object-fit:contain;transition:transform .6s}
+.ri:hover img{transform:scale(1.05)}
+.ri em{position:absolute;left:8px;right:8px;bottom:8px;font:600 12px Pretendard,sans-serif;font-style:normal;color:#fff;background:#141414cc;padding:4px 8px;border-radius:6px;opacity:0;transform:translateY(6px);transition:.3s;text-align:left}
+.ri:hover em,.ri:focus-visible em{opacity:1;transform:none}
+@media(max-width:600px){.gcap{top:auto;bottom:21vh;left:50%;transform:translateX(-50%);max-width:86vw}}
+@media(max-width:760px){.rgrid{grid-template-columns:1fr}.pts{position:static}.rm{columns:2 140px}}
+.sxd{height:290vh;margin:0 calc(-1*max(5vw,16px))}
+.sxd .stk{background:radial-gradient(ellipse at 50% 55%,#fbfaf7,#dedcd5)}
+.sxd .stk>.sxhd{left:max(5vw,16px);z-index:5}
+.dl{position:absolute;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;will-change:transform,opacity;pointer-events:none}
+.dfg{position:absolute;left:50%;bottom:3vh;width:min(84vw,calc(80vh*2.19));transform:translateX(-50%) scale(calc(.82 + var(--p,0)*.22));transform-origin:50% 100%;filter:drop-shadow(0 30px 30px #0004);z-index:4;cursor:zoom-in}
+.sxc{height:calc(var(--n)*32vh + 100vh);margin:0 calc(-1*max(5vw,16px))}
+.sxc .stk{background:#000}
+.sf{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s;cursor:zoom-in}
+.sf.on{opacity:1}
+.scov{position:absolute;left:max(5vw,16px);top:76px;right:max(5vw,16px);color:#fff;z-index:2;pointer-events:none;text-shadow:0 2px 20px #000a}
+.scov h4{margin:0;font-size:clamp(26px,3.4vw,46px)}.scov p{margin:6px 0 0;max-width:40em;color:#ffffffd0}
+.sxc .sct{bottom:22px;right:max(5vw,16px)}
+.sbar{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:12px;height:2px;background:#ffffff30;z-index:2}.sbar b{display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--c)}
+.sxl{margin:0 calc(-1*max(5vw,16px))}
+.sxl .stk{background:radial-gradient(ellipse at 50% 70%,#ffffff,#e6e4de);display:flex;align-items:flex-end}
+.sxl.ph2 .stk{background:#121215;color:#eee}.sxl.ph2 .sxhd p{color:#a9a8b0}
+.track{display:flex;gap:clamp(16px,3vw,48px);align-items:flex-end;height:70vh;padding:0 max(5vw,16px) 8vh;will-change:transform}
+.li{flex:none;height:100%;aspect-ratio:var(--ar);padding:0;cursor:zoom-in;transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.li img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 24px #0003)}
+.ph2 .li{height:86%}.ph2 .li img{object-fit:cover;border-radius:8px}
+.li:hover{transform:translateY(-12px) scale(1.03)}
+.pgs.op{margin-top:36px}
+#lbc{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);max-width:min(760px,90vw);margin:0;color:#fff;text-align:center;font-size:15px;line-height:1.5;background:#0009;padding:8px 16px;border-radius:10px}
+#lbc:empty{display:none}
+#lb{background:#0b0b0c!important}
+#lb img.tn-ink,#lb img.tn-lite{inset:auto;left:50%;top:calc(50% - 10px);transform:translate(-50%,-50%);width:auto;height:auto;max-width:calc(100% - 2*max(4vw,12px));max-height:calc(100% - 150px);border-radius:14px;padding:clamp(14px,3vw,44px);box-sizing:border-box}
+#lb img.tn-ink{background:#efede8}#lb img.tn-lite{background:#1b1b1f}
+.ri.tn-ink,.li.tn-ink{background:#efede8}
+.ri.tn-ink img{padding:10%;box-sizing:border-box}
+.ri.tn-lite{background:#1b1b1f}.ri.tn-lite img{padding:10%;box-sizing:border-box}
+.sxs .med>img.tn-ink{background:#efede8}
+.sxs .med>img.tn-lite{background:#1b1b1f}
+.gi.tn-ink{background:#efede8;object-fit:contain;padding:3%;box-sizing:border-box}
+.li.tn-ink{border-radius:10px}.li.tn-ink img{padding:6%;box-sizing:border-box;filter:none}
+.dfg{top:55%;bottom:auto;height:min(80vh,calc(92vw/1.265));width:auto;max-width:none;transform:translate(-50%,-50%) scale(calc(.9 + var(--p,0)*.14));transform-origin:50% 50%}
+.sxd .stk>.sxhd{background:#fbfaf7e6;backdrop-filter:blur(8px);padding:14px 18px;border-radius:14px;right:auto;max-width:min(760px,90vw)}
+
+@media (prefers-reduced-motion:reduce){.sxh,.sxd,.sxc,.sxg{height:auto}.sxh .stk,.sxd .stk,.sxc .stk,.sxg .stk{position:relative;height:80vh}.ri{opacity:1;transform:none}}
+</style>
+
 <dialog id="lb" aria-label="이미지 크게 보기">
 <style>
 #lb{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100vh;background:#0e0e0ef2;color:#fff}
@@ -277,7 +591,7 @@ header nav{display:flex;gap:6px}
 #lb button{border:1.5px solid #fff;border-radius:99px;min-width:48px;height:44px;padding:0 16px;color:#fff;font-weight:600}
 #lb .c{position:absolute;top:12px;right:max(4vw,12px)}
 </style>
-<img id="lbi" alt=""><button class="c" id="lbx">Close ✕</button>
+<img id="lbi" alt=""><p id="lbc"></p><button class="c" id="lbx">Close ✕</button>
 <div class="b"><button id="lbp" aria-label="이전">←</button><span id="lbn"></span><button id="lbn2" aria-label="다음">→</button></div>
 </dialog>
 
@@ -285,7 +599,7 @@ header nav{display:flex;gap:6px}
 {
 const P=[
 {id:'3d',no:'01',name:'3D Digital Design',ko:'3D 디지털 디자인',c:'#a98bff',kw:'Tattoo · Skin · Drag Queen · Hyper · Cyber · Ice Wall · Chain',pj:[
-{t:"‘Schwein Haut’",s:'3D CLO Blender ArtWork',m:'Apparel 3D · Personal work',y:2024,kw:['Tattoo','Skin','Hard core','Glory'],d:'인간은 왜 아름다움을 추구할까. 사람들은 특정한 미의 기준을 따르려 몸을 변화시켜 왔지만, 아름다움은 사회적 기준과 관념이 정하며 때로 고통을 수반한다. 맛있는 고기는 아름답게 보이지만 동물의 죽음과 연관되면 잔혹하게 느껴지듯이. 아름다움의 경계를 흐리기 위해 돼지껍질의 느낌으로 3D 옷을 만든 디지털 패브릭 아트다.',n:[['담당 · 기여도','비주얼 디렉팅 및 제작 전반 · 100%'],['Tools','3D CLO, Blender, Photoshop, Marvelous Designer, Udio AI, DaVinci Resolve'],['UI · UX','돼지껍질 질감 기반 AI 텍스처와 3D 패브릭, 빛의 반사·투명도로 생체적 질감 표현, 피부 톤과 반투명 재질로 ‘살’과 ‘의복’의 경계 체험 유도.']],l:[['Instagram','https://www.instagram.com/reels/DGn-mabMllZ/']],p:['b41','b42','b43'],x:[{k:'model',h:'3D space · Glass room',c:'Blender 공간 파일을 웹용 3D로 옮겼다. 유리 큐브 안, 천장 설비와 케이블 아래 타투 바디슈트의 인물이 서 있고 바닥과 바깥을 돼지 떼가 메운다. 드래그로 돌리고 스크롤·핀치로 확대하며, 아래 버튼으로 시점을 바꿀 수 있다. (웹 표시를 위해 텍스처·안개·조명은 단순화)',src:'models/schwein.glb',poster:'shroom3',v:[['전경','35deg 72deg auto'],['정면','0deg 84deg 55%'],['측면','90deg 80deg 60%'],['탑뷰','0deg 8deg auto']]},{k:'gal',h:'Space render',c:'Cycles로 렌더링한 최종 공간 컷. 안개와 스포트라이트, 유리 벽에 비친 돼지들의 실루엣까지 실제 연출 분위기.',i:['shroom1','shroom3','shroom2']},{k:'ring',h:'4-view showroom',c:'정면·측면·측면·후면 네 방향 렌더를 원형 무대에 세웠다. 같은 포즈를 네 방향에서 본 컷이라, 무대를 돌리면 인물 주위를 한 바퀴 걷는 것처럼 보인다.',i:['shv1','shv2','shv3','shv4'],lb:['Front','Side · Left','Side · Right','Back']}]},
+{t:"‘Schwein Haut’",s:'3D CLO Blender ArtWork',m:'Apparel 3D · Personal work',y:2024,kw:['Tattoo','Skin','Hard core','Glory'],d:'인간은 왜 아름다움을 추구할까. 사람들은 특정한 미의 기준을 따르려 몸을 변화시켜 왔지만, 아름다움은 사회적 기준과 관념이 정하며 때로 고통을 수반한다. 맛있는 고기는 아름답게 보이지만 동물의 죽음과 연관되면 잔혹하게 느껴지듯이. 아름다움의 경계를 흐리기 위해 돼지껍질의 느낌으로 3D 옷을 만든 디지털 패브릭 아트다.',n:[['담당 · 기여도','비주얼 디렉팅 및 제작 전반 · 100%'],['Tools','3D CLO, Blender, Photoshop, Marvelous Designer, Udio AI, DaVinci Resolve'],['UI · UX','돼지껍질 질감 기반 AI 텍스처와 3D 패브릭, 빛의 반사·투명도로 생체적 질감 표현, 피부 톤과 반투명 재질로 ‘살’과 ‘의복’의 경계 체험 유도.']],l:[['Instagram','https://www.instagram.com/reels/DGn-mabMllZ/']],p:['b41','b42','b43'],x:[{k:'model',h:'3D space · Glass room',c:'Blender 공간 파일을 웹용 3D로 옮겼다. 유리 큐브 안, 천장 설비와 케이블 아래 타투 바디슈트의 인물이 서 있고 바닥과 바깥을 돼지 떼가 메운다. 드래그로 돌리고 스크롤·핀치로 확대하며, 아래 버튼으로 시점을 바꿀 수 있다. (웹 표시를 위해 텍스처·안개·조명은 단순화)',src:'assets/9bb454245e2acd47ff6b948f226c4f75.glb',poster:'shroom3',v:[['전경','35deg 72deg auto'],['정면','0deg 84deg 55%'],['측면','90deg 80deg 60%'],['탑뷰','0deg 8deg auto']]},{k:'gal',h:'Space render',c:'Cycles로 렌더링한 최종 공간 컷. 안개와 스포트라이트, 유리 벽에 비친 돼지들의 실루엣까지 실제 연출 분위기.',i:['shroom1','shroom3','shroom2']},{k:'ring',h:'4-view showroom',c:'정면·측면·측면·후면 네 방향 렌더를 원형 무대에 세웠다. 같은 포즈를 네 방향에서 본 컷이라, 무대를 돌리면 인물 주위를 한 바퀴 걷는 것처럼 보인다.',i:['shv1','shv2','shv3','shv4'],lb:['Front','Side · Left','Side · Right','Back']}]},
 {t:"‘Drag Queen’",s:'3D CLO ArtWork',m:'Apparel 3D · Personal work',y:2024,kw:['Drag Queen','Jean Paul Gaultier'],d:'드랙퀸 문화에서 영감을 받아 자기표현과 해방의 미학을 패션으로 재해석한 프로젝트. 장 폴 고티에의 콘브라와 코르셋, 샘 스미스의 젠더 플루이드 패션을 모티브로 성별의 경계를 허무는 대담한 실루엣을 구현했다.',n:[['담당 · 기여도','비주얼 디렉팅 및 제작 전반 · 100%'],['Process','AI로 텍스처 프롬프트를 만들고 CLO 3D에서 Normal·Displacement 값을 조정해 현실적인 질감을 구현, Blender에서 포즈·조명·모델링 후작업.'],['Tools','3D CLO, Blender, Photoshop, Marvelous Designer, DaVinci Resolve']],l:[],p:['b44','b45'],x:[{k:'ring',h:'3D showroom',c:'필로우 드레스 세 컷을 원형 무대 위에 세웠다. 바닥에는 위에서 내려다본 탑뷰 렌더를 깔아, 겹겹이 핀 꽃 같은 스커트의 구조가 보이도록 했다. 드래그하거나 화살표로 무대를 돌려 보고, 인물을 누르면 크게 볼 수 있다.',i:['dq2','dqside','dqback'],f:'dqtop',lb:['Look 01 · White pillow','Look 02 · Black pillow','Look 02 · Back']},{k:'cuts',h:'3D CLO detail',c:'콘브라와 코르셋, 진주 프린지와 레이스, 트라이벌 패턴과 체인 디테일. CLO 3D 시뮬레이션 후 Blender에서 포즈와 조명을 잡은 클로즈업.',i:['dqdet','dq1'],l:1}]},
 {t:"‘Hyper Industry’",s:'3D design with branding apparel',m:'주안미술관 개인전',y:2023,kw:['Hyper','Cyber','Sexual'],d:'Hyper Industry는 물질이 아닌 현상, 개념, 정신을 기반으로 설립된 브랜드이자 가상 회사다. 3D 프로그램으로 환경 파괴를 최소화하면서 미적 가치를 융합하는 데 중점을 둔다. Hyper는 음악 장르 하이퍼팝에서 따온 이름으로, 과장되고 키치한 성질이 역설적으로 기괴하고 난해한 새로운 형상을 만든다.',n:[['담당 · 기여도','비주얼 디렉팅 및 제작 전반 · 100%'],['Tools','3D CLO, Blender, C4D, Octane, AR'],['AR 체험','QR 인식 → 카메라 활성화 → 영상·3D 오브젝트 생성으로 이어지는 직관적 구조. 로고와 컬러 팔레트는 미래적이고 키치한 하이퍼팝 정체성으로 통일.']],l:[['YouTube Shorts','https://youtube.com/shorts/CzrKYhH86ys?feature=share']],p:['b46','b47','b48'],x:[{k:'cuts',h:'Apparel · AR render',c:'레드 렌즈 선글라스와 카고 팬츠, 회화 프린트 코르셋을 입은 어패럴 렌더와, AR 체험 속 CRT 모니터 장면.',i:['hyfig','o_crt'],l:1},{k:'gal',h:'Lookbook poster · FW 2024',c:'주안미술관 개인전에 함께 전시된 Hyper Industry 제품 포스터 12종(FW 2024 컬렉션). 룩마다 정면·측면·후면 전신과 얼굴·디테일 컷을 한 장에 모은 룩북 형식으로, 구겨진 비닐 질감 위에 모델명과 룩 번호(1–13)를 얹었다.',i:['hylb01','hylb02','hylb03','hylb04','hylb05','hylb07','hylb08','hylb09','hylb10','hylb11','hylb12','hylb13']},{k:'gal',h:'3D scene',c:'파티클 구름 사이로 몸을 던지는 캐릭터 신. Hyper Industry 세계관 속 비주얼 컷.',i:['hyfly']},{k:'post',h:'Album artwork · YOUR FANTASY IS MINE ALSO',c:'Hyper Industry 앨범 아트워크. 비닐 질감과 그리드 위에 크롬 레터링, 라인 일러스트를 겹쳐 하이퍼팝의 키치함을 표현했다.',i:['hyalbum']}]},
 {t:"‘Ice Walls’",s:'Sunglasses 3D design',m:'Apparel 3D · Personal work',y:2024,kw:['3D','Futurism','Ice Wall','Chain'],d:'환경 파괴로 수많은 빙하가 녹고 있다. 버려진 폐 선글라스를 녹여 3D 인쇄로 재생산하려는 계획에서 출발했고, 프레임은 날카로운 빙하와 차가운 촉감을 시각화했다. Y2K와 체인 미학을 바탕으로 빙하의 차가움을 담았다.',n:[['담당 · 기여도','비주얼 디렉팅 및 제작 전반 · 100%'],['Tools','3D CLO, Blender, AR Test, Vibe Coding, WebSocket'],['확장','AR 인터랙션으로 형태·질감을 실시간 조작. MAX MSP·블렌더 연동 테스트, 블렌더 WebSocket으로 HTML 서버와 연동.']],l:[],p:['b49','b50','b51'],x:[{k:'cuts',h:'Sunglasses render',c:'녹아내린 빙하처럼 투명한 프레임, 블루 렌즈, 체인 디테일. 정면과 측면 렌더.',i:['ice2','ice1'],l:1},{k:'gal',h:'Scene render',c:'선글라스를 쓴 사무라이 캐릭터 흉상과, 어안 렌즈로 담은 잔디밭 위의 글라스 렌더.',i:['icesam','icefish']}]}]},
@@ -327,13 +641,431 @@ const P=[
 {t:"‘One Pick’ Schedule App Service",s:'UIUX app design',m:'Personal work',y:2022,kw:['Schedule','Blue','Young'],d:'One Pick은 학생을 대상으로 디자인한 스케줄 관리 앱이다. 신뢰감을 주는 색을 사용하고, 한눈에 쓰기 쉬운 인터페이스로 설계하였다.',n:[['담당 · 기여도','개인 작업 · 로고·앱 UIUX 디자인 100%'],['Logo','체크 표시를 넣어 포인트를 살렸다.']],p:[34,35]}]},
 {id:'editorial',no:'07',name:'Editorial Design',ko:'편집 디자인',c:'#d8574a',cover:43,kw:'Traditional · Clean · Trustworthy · 그 이상의 가치',pj:[
 {t:"그 이상의 가치",s:'Book editorial design',m:'Personal work · 아리랑주단',y:2023,kw:['Traditional','Clean','Trustworthy'],d:'아리랑주단 정인숙 명장님이 기록하신 정보를 바탕으로 김덕령 장군의 복원 복식에 관한 책을 제작하였다. 주 독자가 정부 기관과 한복 업계 종사자로 연령층이 높아, 글자체와 크기를 고려해 선명하게 볼 수 있도록 디자인하였다.',n:[['담당 · 기여도','개인 작업 (아리랑주단 기록 기반) · 표지·내지 편집 디자인 100%'],['Cover · Inner pages','명장님 작업 중 가장 상징적인 김덕령 장군의 도포를 메인 표지로 하고, 도포의 특징인 소매가 잘 보이도록 3분의 1 지점에 배치했다. ‘그 이상의 가치’ 타이포는 크기에 강약을 줘 심플하지만 리듬감 있게, 기타 작업물은 도트 패턴으로 배치해 작업의 다양성을 보여주었다.']],p:[44,45,46]}]}];
-const pad=n=>typeof n==='number'?'p'+String(n).padStart(2,'0'):n;const img=n=>'img/'+pad(n)+'.webp',th=n=>'img/t'+(typeof n==='number'?String(n).padStart(2,'0'):n)+'.webp';
+const pad=n=>typeof n==='number'?'p'+String(n).padStart(2,'0'):n;const img=n=>typeof n==='string'&&(n[0]==='/'||n.startsWith('assets/'))?n:'img/'+pad(n)+'.webp',th=img;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const V=document.getElementById('view'),root=document.documentElement;
+const MODEL='assets/9bb454245e2acd47ff6b948f226c4f75.glb';
+P.find(p=>p.id==='3d').pj.push({t:"‘Plastic Clothes’",s:'Upcycling apparel · 플라스틱 리사이클 의류',m:'미로센터 청년작가 레지던시 · Solo',y:2020,kw:['Upcycling','Plastic','Recycle','Receipt'],d:'버려진 비닐·플라스틱 포장재와 전선, 영수증 같은 생활 폐기물을 모아 실제로 입을 수 있는 의류로 재구성한 업사이클링 프로젝트. 투명한 비닐의 구김과 겹침을 그대로 살리고, 영수증과 라벨을 패치처럼 붙여 소비의 흔적을 옷 위에 기록했다.',n:[['담당 · 기여도','Solo · 소재 수집, 디자인, 실물 제작 100%'],['기간','2020.06 – 2020.11 · 미로센터 청년작가 레지던시 (플라스틱 리사이클 의류 · 애니메이션 제작)']],l:[],p:['pc13']});
+const ST={
+'3d|0':[
+ {k:'hero',i:'sh00'},
+ {k:'steps',h:'공간 설계 — Story · UX · Space',s:[
+  {h:'Story',t:'아름다움의 사회적 기준을 해체하고, 불쾌함과 매혹이 공존하는 시각 경험을 만든다. 인간의 ‘미(美)’ 개념을 다시 사유하게 하는 디지털 패브릭 아트.',m:'model',o:'35deg 72deg auto'},
+  {h:'UX · 관객 경험',t:'생물적 질감과 인공적 아름다움이 충돌하며 미의 경계를 체험하게 하는 감정적 경험. 관객은 유리 큐브 밖에서 인물과 돼지 떼를 함께 내려다본다.',m:'model',o:'0deg 84deg 55%'},
+  {h:'Top view',t:'바닥을 메운 돼지 떼 한가운데 인물 하나. 위에서 보면 도축장과 런웨이가 한 화면에 겹친다.',m:'model',o:'0deg 8deg auto'},
+  {h:'Space render',t:'천장 설비와 케이블, 핀 조명과 안개로 인물만 떠오르게 하고 유리 벽에는 돼지들의 실루엣이 비치도록 연출했다.',m:'sh23'},
+  {h:'Light & fog',t:'Cycles 렌더의 볼류메트릭 안개와 스포트라이트. 붉은 베일과 타투 바디슈트가 어둠 속에서 피부처럼 빛난다.',m:'sh21'}]},
+ {k:'grow',h:'Real Texture Test',c:'돼지껍질 질감을 실제 재료로 먼저 실험한 뒤 3D 패브릭으로 옮겼다.',i:['sh01','sh02','sh03','sh04','sh20'],caps:['의상 스케치와 텍스처 레퍼런스 보드','Real texture test 01 — 피부층 위 타투 그래픽','Real texture test 02 — 프린트 패치','Real texture test 03 — 반투명 피부층','3D 의상 클로즈업 — 코르셋 디테일과 피부 질감']},
+ {k:'reveal',h:'UI · 시각적 구성',pts:[['1. 패브릭 구성','돼지껍질 질감을 기반으로 한 AI 텍스처와 3D 패브릭 시각화'],['2. 빛, 질감 표현','빛의 반사와 투명도로 생체적 질감을 표현'],['3. 의복과 피부','피부 톤과 반투명 재질로 ‘살’과 ‘의복’의 경계 체험을 유도']],i:['sh12','sh13','sh14','sh15','sh16','sh17','sh18','sh19','sh06','sh07','sh09','sh10','sh11'],caps:['Illustration sample — 악마 판화','Illustration sample — 성모','Illustration sample — 눈과 별','Illustration sample — 추락하는 인물','Illustration sample — 날개 달린 눈','Illustration sample — 백합','Illustration sample — 큐피드','Illustration sample — 성인','Pattern map — 소매·몸판','Pattern map — 다리','Pattern map — 몸판 앞','Pattern map — 몸판 뒤','Pattern map — 다리 앞뒤']},
+ {k:'depth',h:'Final look',c:'네 방향의 인물 뒤로 타투 원화가 된 흑백 판화들이 겹겹이 펼쳐진다. 스크롤하면 그림들이 카메라를 향해 다가오며 인물이 중심에 남는다.',fg:'sh05c',bg:['sh16','sh15','sh18','sh14','sh19','sh13','sh12','sh17','sh16','sh18','sh14','sh15']}],
+'3d|1':[
+ {k:'hero',i:'dq05'},
+ {k:'grow',h:'Design sketch',c:'드랙퀸 문화의 과장된 실루엣을 손 스케치로 먼저 잡았다.',i:['dq13','dq14','dq15','dq16'],caps:['Sketch 01 — 코르셋과 필로우 스커트','Sketch 02 — 실루엣 전개','Sketch 03 — 롱 실루엣','Sketch 04 — 머메이드 라인']},
+ {k:'reveal',h:'Material & texture',pts:[['AI 텍스처','AI로 텍스처 프롬프트를 만들고 패턴을 생성'],['CLO 3D 질감','Normal·Displacement 값을 조정해 현실적인 질감을 구현'],['소재 조합','레이스, 피시넷, 스케일 가죽, 홀로그램 새틴을 한 룩에 겹쳤다']],i:['dq02','dq04','dq23','dq24','dq26','dq27','dq38','dq43','dq47','dq49'],caps:['Texture — 구김 새틴','Texture — 실버 플리츠','Texture — 레이스 패턴','Texture — 다마스크','Texture — 스파이크 그래픽','Texture — 스타 그래픽','Texture — 스케일 가죽','Texture — 홀로그램 웨이브','Texture — 메탈릭 웨이브','Texture — 피시넷']},
+ {k:'line',h:'Look render',c:'화이트 필로우 룩과 레이스·스케일 룩. CLO 3D 시뮬레이션 후 Blender에서 포즈와 조명을 잡았다.',i:['dq07','dq11','dq06','dq29','dq31','dq32']},
+ {k:'reveal',h:'Process',dark:1,pts:[['CLO 3D','의상 패턴 제작과 시뮬레이션'],['Character','캐릭터 메이크업과 페이스 텍스처 작업'],['Scene','Blender에서 공간·조명 세팅']],i:['dq01','dq10','dq56','dq58','dq60'],caps:['CLO 3D 의상 시뮬레이션','캐릭터 페이스 작업','메이크업 텍스처 비교','페이스 텍스처 작업','캐릭터 룩 개발']}],
+'3d|2':[
+ {k:'hero',i:'hy00'},
+ {k:'reveal',h:'Design development',pts:[['Illustration','하이퍼팝의 과장되고 키치한 무드를 패션 일러스트로'],['Flat','코르셋, 피어싱, 바디슈트를 활용한 절개와 실루엣을 도식화로 정리'],['Post-genderism','성별 구분 없는 실루엣으로 총 13벌을 전개']],i:['hy09','hy08','hy12','hy11','hy14','hy13','hy16','hy15','hy18','hy17','hy20','hy19','hy10'],caps:['Illustration — Look 1','Flat — Look 1','Illustration — Look 3','Flat — Look 3','Illustration — Look 4','Flat — Look 4','Illustration — Look 9','Flat — Look 9','Illustration — Look 11','Flat — Look 11','Illustration — Look 12','Flat — Look 12','Flat — Jacket']},
+ {k:'line',h:'FW 2024 · 3D lookbook',c:'CLO 3D로 완성한 15개 룩. 옆으로 흘러가는 라인업 속 룩을 누르면 크게 볼 수 있다.',i:['hy21','hy22','hy23','hy24','hy25','hy26','hy27','hy28','hy29','hy30','hy31','hy32','hy33','hy34','hy35']},
+ {k:'steps',h:'AR experience',s:[
+  {h:'QR → Camera',t:'전시장의 QR을 인식하면 카메라가 켜지며 AR 체험이 시작된다.',m:'hy04'},
+  {h:'Video · 3D object',t:'화면 속 CRT 모니터 위로 영상과 3D 오브젝트가 생성된다.',m:'hy05'},
+  {h:'CRT installation',t:'실물 CRT 모니터와 연결해 디지털 룩이 오래된 화면 속에서 재생되도록 연출했다.',m:'hy02'},
+  {h:'Web · WebSocket',t:'웹 AR 페이지를 직접 개발하고 실시간 연동을 테스트했다.',m:'hy06'},
+  {h:'Expansion plan',t:'AR 콘텐츠 촬영·실시간 연동, WebSocket 기반 3D 인터랙티브 시스템, 3D 프린팅·AI 시뮬레이션으로 확장 계획.',m:'hy07'}]}],
+'3d|3':[
+ {k:'hero',i:'ic12'},
+ {k:'grow',h:'Sketch → 3D',c:'손 스케치에서 시작해 빙하의 날카로운 형태와 체인 디테일을 3D 프레임으로 옮겼다.',i:['ic25','ic26','ic33','ic31','ic29','ic30','ic27'],caps:['Sketch — 측면 버전','Sketch — 정면 버전','Sketch — 프레임 형태','Sketch — 각도 스터디','Drawing — 측면','Drawing — 착용 이미지','3D modeling — 프레임 렌더']},
+ {k:'scrub',h:'Falling scene',c:'선글라스를 쓴 캐릭터가 하늘에서 떨어지는 장면. 스크롤로 프레임을 넘겨 보세요.',i:['ic10','ic11','ic12','ic13','ic14','ic15','ic16']},
+ {k:'reveal',h:'Scene render',dark:1,pts:[['Background','하늘·잔디·구름 배경을 따로 렌더해 합성'],['Lens','어안 렌즈와 크롬 반사로 렌즈 질감을 강조'],['Character','사무라이 캐릭터 흉상에 착용 렌더']],i:['ic00','ic01','ic03','ic08','icefish','ic28','ic19','icesam'],caps:['Background — 잔디','Background — 수평선','Grass scene','Grass scene — 세로','Fisheye render','Background — 숲과 구름','Chrome reflection','Samurai character']}],
+'3d|4':[
+ {k:'hero',i:'pc13'},
+ {k:'grow',h:'Material',c:'버려진 비닐, 전선, 포장재, 영수증을 직접 모아 소재로 삼았다.',i:['pc06','pc07','pc08','pc09'],caps:['수집한 전선과 비닐','작업실에 모은 폐기물','포장재와 박스','비닐 재단 작업']},
+ {k:'reveal',h:'Sketch & flat',pts:[['Sketch','폐기물의 구김과 흘러내림을 살린 실루엣 스케치'],['Flat','지퍼 재킷과 리본 소매 디테일을 도식화로 정리']],i:['pc16','pc17','pc18','pc19'],caps:['Sketch 01','Sketch 02','Flat — 앞','Flat — 뒤']},
+ {k:'line',h:'Finished garments',c:'실제로 제작한 의상. 투명한 비닐 위로 영수증과 라벨이 패치처럼 남는다.',i:['pc00','pc01','pc02','pc03','pc15','pc04','pc05'],photo:1},
+ {k:'reveal',h:'Detail',dark:1,pts:[],i:['pc13','pc14'],caps:['Plastic jacket','Detail — 비닐 레이어']}],
+'immersive|0':[
+ {k:'hero',i:'bd56'},
+ {k:'scrub',h:'Bardo — 영상 시퀀스',c:'점 → 눈 → 손 → 무당 → 부처. 불안이 확장되다 해탈에 이르는 바르도의 장면들을 스크롤로 넘겨 보세요.',i:['bd06','bd08','bd09','bd10','bd11','bd12','bd15','bd17','bd18','bd22','bd23','bd25','bd26','bd29','bd31','bd33','bd36','bd38','bd40','bd41']},
+ {k:'reveal',h:'Process — 모션캡처 · 3D · 매핑',dark:1,pts:[['Motion capture','퍼셉션 뉴런으로 무당 동작을 캡처'],['3D · 의상','Blender·Marvelous Designer로 색동 의상과 캐릭터 제작'],['Mapping','Arena Resolume·TouchDesigner와 MIDI 컨트롤러로 실시간 매핑']],i:['bd54','bd55','bd57','bd58','bd59','bd62','bd66','bd67','bd70','bd72','bd64'],caps:['모션캡처 촬영','모션 데이터 리타기팅','매핑 프리뷰','색동 의상 제작','페이스 캡처','캐릭터 리깅','텍스처 작업','의상 시뮬레이션','부처 이펙트','TouchDesigner 네트워크','MIDI 매핑']},
+ {k:'line',h:'현장 — 설치 · 공연',c:'한국콘텐츠진흥원 홍릉분원 버추얼 라이브러리 공연 현장과 공간 시뮬레이션.',i:['bd43','bd45','bd46','bd48','bd49','bd51','bd52','bd53'],photo:1}],
+'immersive|1':[
+ {k:'hero',i:'bf00'},
+ {k:'steps',h:'구조 — 점 → 나비 → 산수화 → 안개 → 도원',s:[
+  {h:'Flow',t:'점에서 나비, 산수화, 안개를 지나 도원에 이르는 다섯 단계의 흐름.',m:'bf01'},
+  {h:'Layer',t:'전경·중경·후경 레이어를 나눠 배치하고, 이미지에 뼈대를 심어 개별 방향을 제어했다.',m:'bf08'},
+  {h:'Foreground — 매화',t:'전경의 매화 나무. 바람에 흔들리는 움직임을 따로 줬다.',m:'bf02'},
+  {h:'Midground — 산',t:'중경의 산 오브젝트. 안개 VDB 셰이더로 깊이를 만들었다.',m:'bf03'},
+  {h:'Background — 소나무',t:'후경 절벽 위 소나무로 산수화의 원근을 완성했다.',m:'bf04'}]},
+ {k:'scrub',h:'Butterfly dream',c:'관객이 나비가 되어 풍경화 속을 지나간다. 스크롤로 장면을 넘겨 보세요.',i:['bf06','bf07','bf09','bf10','bf11','bf12','bf13','bf14']},
+ {k:'reveal',h:'Process',dark:1,pts:[['Blender','레이어별 카메라 이동과 셰이더 노드 작업']],i:['bf15','bf17','bf18','bf19'],caps:['Blender 씬 구성','셰이더 노드','렌더 프리뷰','카메라 애니메이션']}],
+'immersive|2':[
+ {k:'hero',i:'mt00'},
+ {k:'steps',h:'System — 미생물에서 미디어 월까지',s:[
+  {h:'Microorganism → Media wall',t:'미생물을 현미경으로 관찰하고 TouchDesigner에서 파티클로 변환해 미디어 월에 투사한다.',m:'mt02'},
+  {h:'Bioenergy',t:'미생물 샘플링, 바이오 소재, 바이오 에너지, 환경·감정 데이터로 확장되는 순환 구조.',m:'mt03'},
+  {h:'Space — Hole & wall',t:'벽에 낸 작은 구멍으로 들여다보는 현미경적 시각 경험과 뒤쪽 미디어 월의 이중 구조.',m:'mt04'},
+  {h:'Installation',t:'실제 설치 — 구멍 너머의 파티클 미생물과 실제 미생물 영상의 이중 매핑.',m:'mt01'}]},
+ {k:'scrub',h:'Particle frames',c:'끝없이 이어지고 교차하는 파티클의 움직임.',i:['mt05','mt06','mt07','mt08','mt09','mt10','mt11','mt12','mt13','mt14','mt15','mt16','mt17','mt18','mt19'],fit:'contain'}],
+'immersive|3':[
+ {k:'hero',i:'wh09'},
+ {k:'steps',h:'LED wall — 공간과 흐름',s:[
+  {h:'Container → Slope → Metahuman',t:'컨테이너 다면체 LED에서 슬로프형 LED로, 마지막에 메타휴먼이 등장하는 흐름. 호기심 → 불안 → 압도 → 사유.',m:'wh08'},
+  {h:'Site',t:'실제 설치될 LED 큐브 현장 답사.',m:'wh04'},
+  {h:'Site — 정면',t:'큐브 전면과 주변 동선.',m:'wh05'},
+  {h:'Test',t:'현장 LED에 콘텐츠를 띄운 테스트.',m:'wh07'},
+  {h:'Live link',t:'라이브링크로 메타휴먼 페이스 리깅.',m:'wh06'}]},
+ {k:'grow',h:'LED content',c:'파노라마 LED 비율로 제작한 장면들.',i:['wh12','wh13','wh14','wh15'],caps:['메타휴먼의 등장','감각의 과부하','꽃과 얼굴','돼지와 바다']},
+ {k:'reveal',h:'Unreal process',dark:1,pts:[['Unreal Engine','메타휴먼·시퀀서·라이팅 작업']],i:['wh01','wh02','wh03','wh16','wh17','wh18','wh19'],caps:['메타휴먼 리타깃','메타휴먼 모션','메타휴먼 페이스','LED 비율 테스트','시퀀서 작업','의상 적용','렌더 프리뷰']},
+ {k:'line',h:'Site mockup',c:'LED 큐브에 콘텐츠를 얹은 현장 목업.',i:['wh09','wh10','wh11'],photo:1}],
+'immersive|4':[
+ {k:'hero',i:'eg30'},
+ {k:'scrub',h:'Fashion film',c:'현실의 ‘나’가 메타휴먼 자아와 마주하고 하나로 진화하는 과정.',i:['eg06','eg07','eg08','eg09','eg10','eg11','eg13','eg15','eg16','eg17','eg18','eg19','eg20','eg21','eg22','eg23','eg24','eg25','eg27','eg29']},
+ {k:'reveal',h:'Production',pts:[['Storyboard','스케치 → AI → 언리얼엔진으로 씬 구성'],['Virtual production','그린스크린 → 미디어월 → XR 스튜디오 → 포스트프로덕션']],i:['eg00','eg03','eg04','eg05'],caps:['XR 스튜디오 작업','스토리보드','언리얼 씬','미디어 서버']}],
+'ai|6':[
+ {k:'hero',i:'lp02'},
+ {k:'reveal',h:'Storyboard',pts:[['S#01 – S#08','오염으로 잃었던 숨을 되찾은 시화호와 거북섬을 어린왕자의 시선으로 따라가는 8개 씬']],i:['lp00','lp01','lp03','lp04','lp05','lp06','lp07','lp08'],caps:['S#01','S#02','S#03','S#03-2','S#04','S#05','S#07','S#08']},
+ {k:'reveal',h:'AI production',dark:1,pts:[['Midjourney · Kling · Higgsfield','캐릭터 일관성을 유지하며 컷 생성과 영상화']],i:['lp09','lp10','lp11','lp12'],caps:['레퍼런스 보드','컷 생성','캐릭터 영상화','여우 캐릭터']}]
+};
+Object.entries(ST).forEach(([k,v])=>{const[pid,i]=k.split('|');const j=P.find(p=>p.id===pid).pj[+i];j.st=v});
+{const g=(pid,i)=>P.find(p=>p.id===pid).pj[i];
+ g('3d',0).x=[];
+ const dq=g('3d',1);dq.x=dq.x.map(b=>b.k==='ring'?{...b,h:'3D showroom · Black pillow',i:['dq50','dq51','dq52','dq53'],f:'dqtop',lb:['Black pillow · Front','Black pillow · Side','Black pillow · Back','Black pillow · 3/4']}:b);
+ dq.x.push({k:'gal',h:'Scene render',c:'체커 플로어 공간에 세운 최종 렌더.',i:['dq54','dq55','dq61']});
+ const hy=g('3d',2);hy.x=hy.x.filter(b=>!(b.k==='cuts'||(b.k==='gal'&&b.i[0]==='hyfly')));hy.x.unshift({k:'gal',h:'Key visual',c:'Hyper Industry 세계관 키 비주얼과 런웨이 신.',i:['hy51','hy01','hy36','hy52']});
+ const ic=g('3d',3);ic.x=ic.x.filter(b=>b.k!=='gal').map(b=>b.k==='cuts'?{...b,i:['ice2','ice1','ic06','ic07']}:b);
+ const pn=g('immersive',0);pn.x=pn.x.filter(b=>!(b.k==='gal'&&b.i[0]==='bardo'));
+}
+
+/* project ids, extra facts and chaptered stories (labelled) */
+const IDS={'3d':['schwein-haut','drag-queen','hyper-industry','ice-walls','buddha','bold-metal','plastic-clothes','re-project','life-and-death','new-g','universal-design'],immersive:['pink-noise','butterfly-dream','mitochondria','we-are-human','egog','second-skin'],ai:['ebs-ai','last-job','logged-out-summer','talk-to-me','liberation-80','memory-fragments','light-makers','little-prince','ieodo','three-signals','hohwan-mama'],package:['miu-miu','lush','madagascar'],graphic:['jeonil-245','gwangju-goods','chungjang','nado-rado'],uiux:['willbe','one-pick'],editorial:['beyond-value']};
+const COVER={'ebs-ai':'assets/126079a17c1fe493c585b5b3e8b4cda6.webp','second-skin':'assets/624e0de904314510a111fb66b575b27b.webp','buddha':'bu0','bold-metal':'bm0','re-project':'nre3','life-and-death':'nld0','new-g':'nng1','universal-design':'nud0','schwein-haut':'sh00','drag-queen':'dq54','hyper-industry':'hy00','ice-walls':'iw6','plastic-clothes':'pc13','pink-noise':'real17','butterfly-dream':'assets/9c44567025f3b228864b8012a59b6c3b.webp','mitochondria':'mt00','we-are-human':'wh09','egog':'eg16','last-job':'xb06_0','logged-out-summer':'assets/44b478a939336eafc78c37402eb8bdcf.webp','talk-to-me':'xb10_0','liberation-80':'xb12_0','memory-fragments':'xb16_1','light-makers':'xb19_0','little-prince':'xb20_0','ieodo':'xb22_0','three-signals':'xb23_0','hohwan-mama':'xb24_0','miu-miu':'xp06_0','lush':'xp12_0','madagascar':'xp13_0','jeonil-245':'xp17_0','gwangju-goods':'xp20_0','chungjang':'xp24_0','nado-rado':'xp28_0','willbe':'xp31_0','one-pick':'xp34_0','beyond-value':'xp44_0'};
+const R=(i,c)=>[i,c];
+const NS={
+'schwein-haut':[
+ {k:'hero',i:'sh00'},
+ {k:'steps',lab:'Space',h:'공간 설계 — Story · UX · Space',s:[
+  {h:'Story',t:'아름다움의 사회적 기준을 해체하고, 불쾌함과 매혹이 공존하는 시각 경험을 만든다. 인간의 ‘미(美)’ 개념을 다시 사유하게 하는 디지털 패브릭 아트.',m:'model',o:'35deg 72deg auto'},
+  {h:'UX · 관객 경험',t:'생물적 질감과 인공적 아름다움이 충돌하며 미의 경계를 체험하게 하는 감정적 경험. 관객은 유리 큐브 밖에서 인물과 돼지 떼를 함께 내려다본다.',m:'model',o:'0deg 84deg 55%'},
+  {h:'Top view',t:'바닥을 메운 돼지 떼 한가운데 인물 하나. 위에서 보면 도축장과 런웨이가 한 화면에 겹친다.',m:'model',o:'0deg 8deg auto'},
+  {h:'Space render',t:'천장 설비와 케이블, 핀 조명과 안개로 인물만 떠오르게 하고 유리 벽에는 돼지들의 실루엣이 비치도록 연출했다.',m:'sh23'},
+  {h:'Light & fog',t:'Cycles 렌더의 볼류메트릭 안개와 스포트라이트. 붉은 베일과 타투 바디슈트가 어둠 속에서 피부처럼 빛난다.',m:'sh21'}]},
+ {k:'grow',lab:'Process',h:'Real Texture Test',c:'돼지껍질 질감을 실제 재료로 먼저 실험한 뒤 3D 패브릭으로 옮겼다.',i:['sh02','sh03','sh04','sh20'],caps:['Real texture test 01 — 피부층 위 타투 그래픽','Real texture test 02 — 프린트 패치','Real texture test 03 — 반투명 피부층','3D 의상 클로즈업 — 코르셋 디테일과 피부 질감']},
+ {k:'pair',lab:'Process',h:'원화 → 패턴 → 착장',c:'그린 타투 원화를 패턴 조각 위에 배치하고, 그 패턴이 3D 의상 위에서 어떻게 보이는지 짝지었다.',rows:[[ 'sh20','타투가 입혀진 3D 의상 · Close shot',[R('sh09','Pattern map'),R('sh10','Pattern map'),R('sh12','원화 — 악마'),R('sh13','원화 — 성모')]]]},
+ {k:'reveal',lab:'Visual',h:'UI · 시각적 구성',pts:[['1. 패브릭 구성','돼지껍질 질감을 기반으로 한 AI 텍스처와 3D 패브릭 시각화'],['2. 빛, 질감 표현','빛의 반사와 투명도로 생체적 질감을 표현'],['3. 의복과 피부','피부 톤과 반투명 재질로 ‘살’과 ‘의복’의 경계 체험을 유도']],i:['sh12','sh13','sh14','sh15','sh16','sh17','sh18','sh19','sh06','sh07','sh09','sh10','sh11'],caps:['Illustration sample — 악마 판화','Illustration sample — 성모','Illustration sample — 눈과 별','Illustration sample — 추락하는 인물','Illustration sample — 날개 달린 눈','Illustration sample — 백합','Illustration sample — 큐피드','Illustration sample — 성인','Pattern map 1','Pattern map 2','Pattern map 3','Pattern map 4','Pattern map 5']},
+ {k:'depth',lab:'Final look',h:'Final look',c:'네 방향의 인물 뒤로 타투 원화가 된 흑백 판화들이 겹겹이 펼쳐진다. 스크롤하면 그림들이 카메라를 향해 다가오며 인물이 중심에 남는다.',fg:'sh05c',bg:['sh16','sh15','sh18','sh14','sh19','sh13','sh12','sh17','sh16','sh18','sh14','sh15']}],
+'drag-queen':[
+ {k:'hero',i:'dq05'},
+ {k:'runway',lab:'Runway',h:'3D 패션쇼 — Pillow collection',c:'은빛 드레이프 커튼과 트러스에 매단 LED 패널, 실험실 스탠드 조명으로 꾸민 창고형 쇼장. 커튼 사이로 필로우 룩이 차례로 걸어 나와 런웨이 끝에서 포즈를 취하고 돌아간다.',poster:'dq05',kicker:'Drag Queen · Fashion show',lead:'쇼장에 입장해 필로우 컬렉션 패션쇼를 관람하세요.',cfg:{"title": "DRAG QUEEN", "sub": "PILLOW COLLECTION · 3D PRESENTATION", "accent": "#ff5aa8", "runway": "#1b1b1f", "mode": "walk", "h": 2.1, "looks": [{"src": "c436d03d78bd0b3dc58ad931f21cb906.webp", "name": "WHITE PILLOW"}, {"src": ["4d6ffb1e9b7154147a8af1a721af8055.webp", "47ba6d0c9802ece882d1fe2a28d24aa6.webp", "e34bd6b17e40aaea933c072ecb8c8872.webp", "574d6faa9968af5e0d3ffb1eda9b7c76.webp"], "name": "BLACK PILLOW"}, {"src": "f91df1aaaa4bd38d62c4472fea99da86.webp", "name": "WHITE PILLOW · II"}]}},
+ {k:'grow',lab:'Concept',h:'Design sketch',c:'드랙퀸 문화의 과장된 실루엣을 손 스케치로 먼저 잡았다.',i:['dq13','dq14','dq15','dq16'],caps:['Sketch 01 — 코르셋과 필로우 스커트','Sketch 02 — 실루엣 전개','Sketch 03 — 롱 실루엣','Sketch 04 — 머메이드 라인']},
+ {k:'reveal',lab:'Process',h:'Material & texture',pts:[['AI 텍스처','AI로 텍스처 프롬프트를 만들고 패턴을 생성'],['CLO 3D 질감','Normal·Displacement 값을 조정해 현실적인 질감을 구현'],['소재 조합','레이스, 피시넷, 스케일 가죽, 홀로그램 새틴을 한 룩에 겹쳤다']],i:['dq02','dq04','dq23','dq24','dq26','dq27','dq38','dq43','dq47','dq49'],caps:['Texture — 구김 새틴','Texture — 실버 플리츠','Texture — 레이스 패턴','Texture — 다마스크','Texture — 스파이크 그래픽','Texture — 스타 그래픽','Texture — 스케일 가죽','Texture — 홀로그램 웨이브','Texture — 메탈릭 웨이브','Texture — 피시넷']},
+ {k:'pair',lab:'Process',h:'장면과 제작 과정',c:'완성 컷과, 그 컷을 만든 질감·캐릭터 작업을 짝지었다.',rows:[['dq08','Black pillow · 스커트 디테일',[R('dq43','홀로그램 웨이브 텍스처'),R('dq47','메탈릭 웨이브 텍스처')]],['dq1','캐릭터 · 측면',[R('dq10','캐릭터 페이스 작업'),R('dq56','메이크업 텍스처 비교'),R('dq60','캐릭터 룩 개발'),R('dq01','CLO 3D 의상 시뮬레이션')]]]},
+ {k:'x',lab:'Showroom',b:{k:'ring',h:'3D showroom · Black pillow',c:'네 방향 렌더를 원형 무대에 세웠다. 바닥에는 위에서 내려다본 탑뷰 렌더를 깔았다. 드래그하거나 화살표로 무대를 돌려 보고, 인물을 누르면 크게 볼 수 있다.',i:['dq50','dq51','dq52','dq53'],f:'dqtop',lb:['Black pillow · Front','Black pillow · Side','Black pillow · Back','Black pillow · 3/4']}},
+ {k:'line',lab:'Look',h:'Look render',c:'화이트 필로우 룩과 레이스·스케일 룩. CLO 3D 시뮬레이션 후 Blender에서 포즈와 조명을 잡았다.',i:['dq07','dq11','dq06','dq2','dq29','dq31','dq32']},
+ {k:'x',lab:'Scene',b:{k:'cuts',h:'Scene render',c:'체커 플로어 공간에 세운 최종 렌더.',i:['dq54','dq55','dq61']}}],
+'hyper-industry':[
+ {k:'hero',i:'hy00'},
+ {k:'runway',lab:'Runway',h:'3D 패션쇼 — FW 2024',c:'쇼장 문을 열고 들어가 런웨이 끝 좌석에 앉는다. CLO 3D로 만든 13개 룩이 차례로 걸어 나와 포즈를 취하고 돌아간다. 드래그해서 둘러보고, 사이드 좌석·부감·백스테이지로 자리를 옮겨 볼 수 있다.',poster:'hy00',kicker:'Hyper Industry · Fashion show',lead:'런웨이로 들어가 FW 2024 컬렉션을 관람하세요.',cfg:{"title": "HYPER INDUSTRY", "sub": "FW 2024 · 3D RUNWAY", "accent": "#9b8cff", "runway": "#ecebf2", "mode": "walk", "looks": [{"src": "5c1845358cdf060284f1d97c6e23dc62.webp", "name": "LOOK 01"}, {"src": "e8faeab6f704b551920dbb9d70192111.webp", "name": "LOOK 02"}, {"src": "e1120fd6fa5945fb9b27a7a507d3690e.webp", "name": "LOOK 03"}, {"src": "06a2e140f1487d7e013bd703c4a90fcb.webp", "name": "LOOK 04"}, {"src": "fb80d78cfef70f74c5f670d170bdcba0.webp", "name": "LOOK 05"}, {"src": "246419ad96b9c33aab8f8fc2c13ced9e.webp", "name": "LOOK 06"}, {"src": "42c616989dcb46521f69144151950ecb.webp", "name": "LOOK 07"}, {"src": "76b47dfa9f16dbe08ccb6a795f7dc481.webp", "name": "LOOK 08"}, {"src": "bd285594687825974bfb4caa8f6443fd.webp", "name": "LOOK 09"}, {"src": "a78ea02795ef3713946d9768dc1be040.webp", "name": "LOOK 10"}, {"src": "f3fb558358eca55217dfca01be1c50b6.webp", "name": "LOOK 11"}, {"src": "65b0e8d0f6618a491591ce3220a89a07.webp", "name": "LOOK 12"}, {"src": "8cb9e885f0ba4bccc04cdc48b89de260.webp", "name": "LOOK 13"}]}},
+ {k:'book',lab:'Book',h:'도록 — HYPER INDUSTRY',ar:1.6722,mw:1500,c:'주안미술관 개인전(2023.09.18 – 10.07) 도록. 표지와 내지 1·2권을 한 권으로 묶어 실제 책처럼 넘겨 볼 수 있다. 룩마다 정면 전신, 얼굴, 스타일링 컷, 도식화를 한 펼침에 담았고, 폭이 좁은 접지 페이지는 실제처럼 짧은 장으로 넘어간다.',pages:["565cfc06bea83de19c714c964e854b9c.webp", "", "ad55dd35141f96c96625e02b20035092.webp", "bb05effffffd579007fee4b85b4b5f16.webp", "ac2b6fdca7770150cb0878f9f76f2545.webp", "7f7856bcf5fe6238e95ef0e7bf7652d2.webp", "4b0da3487344cd1d16f79572a69413b7.webp:0.5588", "16cdaa0b04c0ed4ca77b150a1be066b6.webp:0.5588", "1dea005c1096da3847b0653105587075.webp", "931c523113827f5deb9986837c3e745d.webp", "95d7698f161eabdf419064194fdfe719.webp:0.5588", "59e253ab48ddeb9a32b8cacd5653b95e.webp:0.5588", "fe855b40c819f438ecb397c49fb04bff.webp", "e468e58f32e8ed7dc0e8d7a5e272b3dd.webp", "1ac0421281fd8c1a1b7f93591ac3b027.webp:0.5588", "731b3110d13007b9b6ab3ea93c0a7ba9.webp:0.5588", "bcbdbcec16cf42af4a4ad88d569617c1.webp", "9bbcbd4172f6e3c0b3cd06bde65ba7ad.webp", "1543b63dc43778dfaadcef7d7ebda98d.webp:0.5588", "663c9d6e7be4cdab655624841d5e70d7.webp:0.5588", "1f606ecb67fe62d36e29ef6805091cbe.webp", "1b0d1d605c3db6a7a0d13f5cf15f5805.webp", "b97e2387d94bac6361661c4c86820e7f.webp:0.5588", "56cc2dbd34055f5d60d8d99913f36983.webp:0.5588", "f507e10245f64a336adecdd331a0a14d.webp", "b84163db9ed4e6388538c1462b36e611.webp", "3d1d0d3fb561518a90f12abc8071e4fd.webp", "e4e8ccbf8eb333d69f18ea74a03c0812.webp", "26fe750fb445dfb07ff1c068922a88f9.webp:0.5588", "cbbc9e8c94b4478570fdcb22d81b5571.webp:0.5588", "a659271296a97439a042c8c2cdb766d0.webp", "d93d81152097b403f627c34cfb607414.webp", "a2d28b26a80e0db0bd2e682bb947b088.webp:0.5588", "dc7e61e306f8ea80775ca88c1f090d93.webp:0.5588", "cce4bd0e357dc10e0902ab21b5c3576f.webp", "e633ef3c39add8fdfb6b617abd87974c.webp", "4ec39394805da7155f4bc2aa1254703a.webp:0.5588", "82f2431d8e3204484e24e8f5b2122934.webp:0.5588", "a3c0f6d8593a115f4cebf9c23939740a.webp", "e05c1045494a350052a318e5e2a49fe4.webp", "1940f8aef6e784b5012be5676ee63768.webp:0.5588", "b4a4bae42cfd0c6d936fd693e15cb6ae.webp:0.5588", "5139e84281f6d6392de3941879b92431.webp", "467a861855b17161f69f5e1f241276f0.webp", "134be1e848a4c0ee3c2555e874f6becd.webp:0.5588", "92533db57c73d7140b90fe4a48f8081e.webp:0.5588", "d2def795da010a00acc07bfa89e299a8.webp", "4646c0b8c4ce327abda29522f900b5fd.webp", "983addcc2b758109567018be73da20fc.webp:0.5588", "a636179fd6d82eb7733d3e082dddcc30.webp:0.5588", "8dc4a4bb22945db0bdd83cf77c6bddf1.webp", "71f21cf76696e46506a4972087130d82.webp", "54d9026083b90813b20060282d6fac3a.webp:0.5588", "be5d43da7da6119f612793dc42e0bd8e.webp:0.5588", "4708fb514b27f023ccea2c712aa31894.webp", "f3d24beece3568fc940262e0095678ff.webp", "a97f7c2ea088b85ce18781013b82eeef.webp:0.5588", "eb4a4335e2b9b560f220046e37e0bcae.webp:0.5588", "34e175252e3d41952abc9d3a117a52fd.webp", "0a72b3999969567ca61b20a82b767381.webp", "56006e25b2a543a2c551f2d193b851cb.webp", "ce23c6c77bce702f0bd53c1ad2280de4.webp", "3956a4763dcb9ca98fc74eb099317b40.webp", "80cb208bb838dbeb0aed4781e900f750.webp", "", "c3754e4d9192df28c5909e42148f6d91.webp"]},
+ {k:'vid',lab:'Music',h:'Music logo — Hyper Industry',c:'Hyper Industry 뮤직 로고 영상(인스타그램용). 소리를 켜려면 영상의 음량 버튼을 누르세요.',i:[['assets/df911af604045a2a75548e8c3b565ef4.mp4','Hyper Industry — Music logo','assets/8b04c428651dcf184bf336f4e79cdda1.jpg',1]]},
+ {k:'x',lab:'Brand',b:{k:'cuts',h:'Brand identity',c:'미래적이고 키치한 하이퍼팝 정체성을 로고와 키 비주얼로 정리했다.',i:['hy37','hy51'],l:1}},
+ {k:'pair',lab:'Process',h:'일러스트 → 도식화',c:'룩마다 일러스트를 그리고 도식화로 구조를 확정한 뒤 CLO 3D로 옮겼다. 코르셋, 피어싱, 바디슈트를 활용한 절개와 성별 구분 없는 실루엣.',rows:[['hy09','Look 1 · 일러스트',[R('hy08','Look 1 · 도식화')]],['hy12','Look 3 · 일러스트',[R('hy10','Look 3 · 도식화'),R('hy11','Look 3 · 도식화')]],['hy14','Look 4 · 일러스트',[R('hy13','Look 4 · 도식화')]],['hy16','Look 9 · 일러스트',[R('hy15','Look 9 · 도식화')]],['hy18','Look 11 · 일러스트',[R('hy17','Look 11 · 도식화')]],['hy20','Look 12 · 일러스트',[R('hy19','Look 12 · 도식화')]]]},
+ {k:'line',lab:'Collection',h:'FW 2024 · 3D lookbook',c:'CLO 3D로 완성한 15개 룩. 옆으로 흘러가는 라인업 속 룩을 누르면 크게 볼 수 있다.',i:['hy21','hy22','hy23','hy24','hy25','hy26','hy27','hy28','hy29','hy30','hy31','hy32','hy33','hy34','hy35']},
+ {k:'wide',lab:'Collection',h:'Line-up',c:'빙벽 앞에 세운 전체 라인업과 그룹 렌더.',i:[R('xp41_0','Line-up'),R('xp42_0','Group render'),R('hy36','Runway scene')]},
+ {k:'steps',lab:'AR',h:'AR experience',s:[
+  {h:'QR → Camera',t:'전시장의 QR을 인식하면 카메라가 켜지며 AR 체험이 시작된다.',m:'hy04'},
+  {h:'Video · 3D object',t:'화면 속 CRT 모니터 위로 영상과 3D 오브젝트가 생성된다.',m:'hy05'},
+  {h:'CRT installation',t:'실물 CRT 모니터와 연결해 디지털 룩이 오래된 화면 속에서 재생되도록 연출했다.',m:'hy02'},
+  {h:'Exhibition QR',t:'전시장 화면에 띄운 AR 진입 QR.',m:'hy52'}]},
+ {k:'pipe',lab:'AR',h:'Image tracking AR — 설계',steps:[['Image target','룩 포스터와 룩 이미지를 8th Wall 콘솔에 이미지 타깃으로 등록'],['Scan','관람객이 휴대폰 카메라로 포스터를 비추면 타깃을 인식'],['Video','포스터 위에 룩 영상이 겹쳐 재생 (target-video)'],['3D object','크롬 선글라스 3D 모델이 떠오르고 한 손가락으로 회전']],tools:['8th Wall','A-Frame','XRExtras','glTF']},
+ {k:'pair',lab:'AR',h:'Image target & code',ta:'타깃 · Targets',tb:'코드 · Code',c:'포스터를 휴대폰으로 촬영하면 AR로 영상을 볼 수 있도록 8th Wall 웹 AR로 직접 구현했다. 이미지 타깃마다 영상과 3D 모델을 연결.',rows:[['ar1','등록한 이미지 타깃 — 룩 포스터',[R('ar2','8th Wall · A-Frame 코드 (head.html · body.html)')]]]},
+ {k:'x',lab:'Graphic',b:{k:'post',h:'Lookbook poster · FW 2024',c:'주안미술관 개인전에 함께 전시된 제품 포스터. 룩마다 정면·측면·후면 전신과 얼굴·디테일 컷을 한 장에 모은 룩북 형식.',i:['hylb01','hylb03','hylb05','hylb08']}},
+ {k:'x',lab:'Graphic',b:{k:'cd',h:'Album artwork · YOUR FANTASY IS MINE ALSO',c:'Hyper Industry 앨범 아트워크와 CD 목업. Play를 누르면 디스크가 나온다.',cv:'hyalbum',alt:'YOUR FANTASY IS MINE ALSO 앨범 자켓',pc:'#9b8cff',ms:['hyalbum']}}],
+'ice-walls':[
+ {k:'hero',i:'iw6'},
+ {k:'story',lab:'Story',concept:'환경 파괴로 녹아내리는 빙하에서 출발했다. 버려진 선글라스를 녹여 3D 프린팅으로 재생산한다는 계획 아래, 날카로운 빙하와 차가운 촉감을 프레임으로 시각화하고 빙하의 색을 렌즈에 담았다.',logline:'녹아내리는 빙하를, 다시 쓰는 플라스틱으로.',kw:[],spec:[['구분','Sunglasses 3D design 01 · 개인 작업 · 2023'],['컨셉','Y2K · Chain — 빙하, 날카로운 바람, 찰나의 시간'],['소재','반투명 플라스틱 프레임(폐 안경 프레임 멜팅) · 폴리카보네이트 렌즈'],['착용 이미지','강한 인상과 날카로움']]},
+ {k:'grow',lab:'Process',h:'Sketch → 3D',c:'손 스케치에서 시작해 빙하의 날카로운 형태와 체인 디테일을 3D 프레임으로 옮겼다.',i:['ic25','ic26','ic33','ic27'],caps:['Sketch — 측면 버전','Sketch — 정면 버전','Sketch — 프레임 형태','3D modeling — 프레임 렌더']},
+ {k:'x',lab:'Product',b:{k:'cuts',h:'Sunglasses render',c:'녹아내린 빙하처럼 투명한 프레임, 블루 렌즈, 체인 디테일.',i:['ice2','ice1'],l:1}},
+ {k:'x',lab:'3D',b:{k:'model',h:'3D model · Frame & temples',c:'실제 모델링 파일(프레임 + 다리 두 종)을 웹용 3D로 옮겼다. 드래그로 돌리고 스크롤·핀치로 확대할 수 있다. (웹 표시를 위해 렌즈와 체인은 생략하고 폴리곤 수를 줄였다)',src:'assets/0bac87967af0714806ad561455ca3b4e.glb',poster:'iw5',v:[['3/4','25deg 75deg auto'],['정면','0deg 85deg auto'],['측면','90deg 80deg auto'],['탑뷰','0deg 10deg auto']]}},
+ {k:'x',lab:'3D',b:{k:'model',h:'3D print model · STL',c:'렌즈와 체인까지 하나로 합친 3D 프린팅용 STL(2023.11). 폐 선글라스를 녹여 3D 인쇄로 재생산한다는 계획을 실제 출력 파일로 옮겼다.',src:'assets/1654bb0a6b6495febde65a2cd69acddb.glb',poster:'iw5',v:[['3/4','25deg 75deg auto'],['정면','0deg 85deg auto'],['측면','90deg 80deg auto'],['탑뷰','0deg 10deg auto']]}},
+ {k:'wide',lab:'Product',h:'Front',c:'홀로그램 렌즈 버전의 정면 렌더.',i:[R('iw5','Ice Walls — Front')]},
+ {k:'wide',lab:'Product',h:'Frame views',c:'정면 · 측면 · 3/4 각도의 프레임 렌더.',i:[R('iw4','Ice Walls — 4 angles')]},
+ {k:'wide',lab:'Visual',h:'Version 02 · Poster',c:'홀로그램 렌즈와 청록 템플로 바꾼 Version 02. 빙하의 새벽빛 배경 위에 띄운 포스터 시리즈.',i:[R('iw1','Version 02 — Front · Side · 3/4')]},
+ {k:'pair',lab:'Final look',h:'Samurai',ta:'착용 · Close-up',tb:'각도 · Angles',c:'사무라이 캐릭터 흉상에 착용한 렌더. 날카로운 프레임이 강한 인상을 만든다.',rows:[['iw2','Samurai — close-up',[R('iw3','Samurai — 6 angles')]]]},
+ {k:'wide',lab:'Expansion',h:'AR · WebSocket 확장',c:'AR 인터랙션으로 형태와 질감을 실시간 조작하고, Blender를 WebSocket으로 HTML 서버와 연동하는 테스트로 확장했다.',i:[R('hy07','Expansion plan')]}],
+'plastic-clothes':[
+ {k:'hero',i:'pc13'},
+ {k:'grow',lab:'Material',h:'Material',c:'버려진 비닐, 전선, 포장재, 영수증을 직접 모아 소재로 삼았다.',i:['pc06','pc07','pc08','pc09'],caps:['수집한 전선과 비닐','작업실에 모은 폐기물','포장재와 박스','비닐 재단 작업']},
+ {k:'reveal',lab:'Process',h:'Sketch & flat',pts:[['Sketch','폐기물의 구김과 흘러내림을 살린 실루엣 스케치'],['Flat','지퍼 재킷과 리본 소매 디테일을 도식화로 정리']],i:['pc16','pc17','pc18','pc19'],caps:['Sketch 01','Sketch 02','Flat — 앞','Flat — 뒤']},
+ {k:'pair',lab:'Process',h:'제작',c:'',rows:[['pc04','완성 디테일 — 영수증 패치',[R('pc05','제작 과정')]]]},
+ {k:'line',lab:'Result',h:'Finished garments',c:'실제로 제작한 의상. 투명한 비닐 위로 영수증과 라벨이 패치처럼 남는다.',i:['pc00','pc01','pc02','pc03','pc15','pc13','pc14'],photo:1}],
+'pink-noise':[
+ {k:'hero',i:'real17'},
+ {k:'vid',lab:'Film',h:'Performance film',c:'바르도 오디오비주얼 퍼포먼스 현장 영상 전체. 소리를 켜려면 영상의 음량 버튼을 누르세요. 샤막과 곡면 스크린 두 겹에 투사된 영상 앞에서 퍼포머들이 라이브로 연주한다.',i:[['assets/344f4e9b52b3d2209f3ec5c7a9f0495f.mp4','AudioVisual Performance — Bardo (현장)','assets/ef291e30af986b67868d86779c8dc0f2.jpg',1]]},
+ {k:'grow',lab:'Scene flow',h:'점 → 눈 → 손 → 무당 → 부처',c:'홀로그램 천과 하나의 빔으로 여러 층에 투사해, 불안이 커졌다가 해탈에 이르는 다섯 단계를 만들었다.',i:['bd00','bd11','bd17','bd23','bd31'],caps:['점','눈','손','무당','부처']},
+ {k:'scrub',lab:'Scene flow',h:'Bardo — 영상 시퀀스',c:'바르도 영상의 장면들을 스크롤로 넘겨 보세요.',i:['bd06','bd11','bd17','bd18','bd22','bd23','bd25','bd26','bd31','bd33']},
+ {k:'pair',lab:'Process',h:'장면과 제작 과정',c:'각 장면을 어떻게 만들었는지 짝지었다.',rows:[['bd25','무당 장면',[R('bd53','퍼셉션 뉴런 모션캡처 촬영'),R('bd54','모션 데이터 정리'),R('bd55','리타기팅')]],['bd18','무당 의상',[R('bd58','Marvelous Designer 색동 의상 제작'),R('bd57','Blender 셋업')]],['bd33','부처 장면',[R('bd70','부처 에셋'),R('bd72','이펙트 작업')]],['bd56','무당 최종 렌더',[R('bd59','페이스 캡처'),R('bd62','캐릭터 작업')]],['bd26','라이브 매핑 장면',[R('bd64','MIDI 매핑'),R('bd66','Resolume 작업'),R('bd67','매핑 프리뷰')]]]},
+ {k:'pair',lab:'Space',h:'공간 설계 — 도면',ta:'평면도 · Plan',tb:'부스 입면도 · Elevation',c:'12m × 14m 공간에 곡면 스크린과 샤막을 두 겹으로 세우고, 그 사이에 퍼포머 6인을 배치했다. 9채널 스피커(L·R·LFE·Ls·Rs·Ltr·Rtr·Lrs·Rrs)와 ARRI L7C 조명 2대, 스크린에서 6.7m·높이 1.8m 지점의 프로젝터. 입구에는 PINK PEAK 로고 벽과 문이 있는 부스를 세웠다.',rows:[['bdp1','평면도 — 스피커 · 조명 · 프로젝터 배치',[R('bdp2','부스 입면도 — 2,600 × 7,140')]]]},
+ {k:'wide',lab:'Space',h:'공간 시뮬레이션 — Render',c:'도면을 Blender로 옮겨 관객 시점, 측면 단면, 탑뷰로 확인했다. 탑뷰는 테이블 배치 두 가지 안.',i:[R('bds4','관객 시점 렌더'),R('bds1','Perspective · Side · 45°'),R('bds3','Front · Section'),R('bds2','Top view — 배치안 A · B')]},
+ {k:'x',lab:'3D asset',b:{k:'model',h:'무당 3D 에셋',c:'바르도 영상의 무당 캐릭터를 Blender로 제작한 3D 에셋. 색동 의상은 Marvelous Designer로 만들었다. 드래그로 돌려 볼 수 있다. (원본 텍스처 파일이 외부 경로라 웹용으로 색동 색을 임시로 입혔다)',src:'assets/e499b7a93742b6771ae6092192a11b1b.glb',poster:'bd56',v:[['정면','0deg 85deg auto'],['3/4','35deg 80deg auto'],['측면','90deg 80deg auto'],['후면','180deg 85deg auto']]}},
+ {k:'reveal',lab:'Site & test',h:'공간 시뮬레이션과 현장 테스트',pts:[['Simulation','공연장 구조를 먼저 시뮬레이션'],['Test','매핑 실습과 현장 사전 테스트, 리허설']],i:['bd48','bd49','bd51','bd52','bd43','bd45','bd46'],caps:['공간 시뮬레이션 — 정면','공간 시뮬레이션 — 45°','매핑 실습','매핑 실습','현장 사전 테스트','리허설','리허설']},
+ {k:'line',lab:'Performance',h:'공연',c:'한국콘텐츠진흥원 홍릉분원 버추얼 라이브러리 공연 현장.',i:['real17','real13','real14','real15','real19','real18','real11'],photo:1},
+ {k:'x',lab:'Goods',b:{k:'id',h:'Goods 01 · Identity — PINK PEAK',c:'팀 PINK PEAK의 로고와 명함. 로고는 마우스를 따라 기울고, 명함은 누르면 뒤집힌다.'}},
+ {k:'x',lab:'Goods',b:{k:'cd',h:'Goods 02 · Album — HZ 2025',c:'앨범 자켓 디자인과 CD 목업. Play를 누르면 디스크가 나온다.',m:['ppjewel']}},
+ {k:'x',lab:'Goods',b:{k:'post',h:'Goods 03 · Poster · 도록 디자인',c:'오디오비주얼 퍼포먼스 포스터와 도록, 배너.',i:['real01','real02','real03']}},
+ {k:'reveal',lab:'Goods',h:'Goods 04 · 목업',pts:[],i:['pph','ppv','ppstreet','ppbook'],caps:['Poster 목업','Poster 목업','거리 목업','도록 목업']},
+ {k:'wide',lab:'Goods',h:'Goods 05 · Apparel',c:'PINK PEAK 로고를 올린 어패럴 굿즈 — 셔츠, 티셔츠, 바이저, 아노락 목업.',i:[R('gd1','Shirt · T-shirt · Visor · Anorak')]},
+ {k:'line',lab:'Goods',h:'Goods 06 · 현장 실물',c:'인쇄된 포스터와 도록, 쇼케이스 부스.',i:['real04','real05','real06','real07','real08','real09','real10','real20'],photo:1}],
+'butterfly-dream':[
+ {k:'hero',i:'assets/9c44567025f3b228864b8012a59b6c3b.webp'},
+ {k:'vid',lab:'Film 01',h:'1차 영상 — Blender EEVEE',c:'점에서 나비, 산수화, 안개를 지나 도원에 이르는 1차 완성 영상. Blender EEVEE로 레이어별 카메라 이동을 렌더링했다.',i:[['assets/5ca1967bde542b1b9725d4454af01992.mp4','1차 영상 — Blender EEVEE 렌더','assets/a493fb29169591b60357ab640a2bd1e8.jpg',1]]},
+ {k:'vid',lab:'Film 02',h:'2차 영상 — DB 전시장 미디어월',c:'12월 DB 전시장에서 상영할 2차 버전. 초광폭 미디어월 비율에 맞춰 Unreal Engine에서 장면을 다시 구성했다.',i:[['assets/23cf8f4cb23e3b1967032fe85ce0df65.mp4','2차 영상 — DB 전시장 상영본 (초광폭)','assets/e47ec5d8e86927e6b3d8b25fd9b6ddb9.jpg',1]]},
+ {k:'steps',lab:'Structure',h:'구조 — 점 → 나비 → 산수화 → 안개 → 도원',s:[
+  {h:'Flow',t:'점에서 나비, 산수화, 안개를 지나 도원에 이르는 다섯 단계의 흐름.',m:'bf01'},
+  {h:'Layer',t:'전경·중경·후경 레이어를 나눠 배치하고, 이미지에 뼈대를 심어 개별 방향을 제어했다.',m:'bf08'},
+  {h:'Foreground — 매화',t:'전경의 매화 나무. 바람에 흔들리는 움직임을 따로 줬다.',m:'bf02'},
+  {h:'Midground — 산',t:'중경의 산 오브젝트. 안개 VDB 셰이더로 깊이를 만들었다.',m:'bf03'},
+  {h:'Background — 소나무',t:'후경 절벽 위 소나무로 산수화의 원근을 완성했다.',m:'bf04'}]},
+ {k:'reveal',lab:'Process 01',h:'1차 — Blender 작업',pts:[['Blender','레이어별 카메라 이동과 셰이더 노드 작업']],i:['bf15','bf17','bf18','bf19'],caps:['Blender 씬 구성','셰이더 노드','렌더 프리뷰','카메라 애니메이션']},
+ {k:'reveal',lab:'Process 02',h:'2차 — Unreal Engine 작업 (DB 전시 버전)',pts:[['Unreal Engine','DB_CAT 레벨에서 랜드스케이프·버드나무·물가를 배치하고 나이아가라 파티클로 꽃잎과 빛가루를 흩뿌렸다.'],['Sequencer','나비를 따라가는 시네 카메라와 미디어 트랙으로 장면을 이어 붙였다.'],['AI 3D 에셋','VARCO 3D로 파스텔 톤의 산·꽃 오브젝트를 생성해 레벨에 배치했다.']],i:['assets/386ab46a2c5ad7c5cceb3bb852bad059.webp','assets/842df832d0babd125b96b3a7519d3a02.webp','assets/0f79e9a8296d52363a9e1a1427645274.webp','assets/750237a557f6ded5abc9aad398fa53f8.webp','assets/dd47605a4b0a02946b57b7245b0d7396.webp','assets/795dcbc50139c89b172c190a152002f6.webp'],caps:['파티클 정원 — 뷰포트','파티클 디테일','Sequencer — 나비 카메라','Sequencer — 미디어 트랙','DB_CAT 레벨 — 버드나무와 물가','VARCO 3D — Pastel Mountain Flowers 에셋']},
+ {k:'scrub',lab:'Scenes',h:'Butterfly dream',c:'관객이 나비가 되어 풍경화 속을 지나간다. 스크롤로 장면을 넘겨 보세요.',i:['bf06','bf07','bf09','bf10','bf11','bf12','bf13','bf14']}],
+'mitochondria':[
+ {k:'hero',i:'mt00'},
+ {k:'steps',lab:'System',h:'System — 미생물에서 미디어 월까지',s:[
+  {h:'Microorganism → Media wall',t:'미생물을 현미경으로 관찰하고 TouchDesigner에서 파티클로 변환해 미디어 월에 투사한다.',m:'mt02'},
+  {h:'Bioenergy',t:'미생물 샘플링, 바이오 소재, 바이오 에너지, 환경·감정 데이터로 확장되는 순환 구조.',m:'mt03'},
+  {h:'Space — Hole & wall',t:'벽에 낸 작은 구멍으로 들여다보는 현미경적 시각 경험과 뒤쪽 미디어 월의 이중 구조.',m:'mt04'}]},
+ {k:'reveal',lab:'Lab',h:'실제 미생물 실험',pts:[['Sampling','흙과 공기 중 미생물을 채취해 배지에 옮겼다.'],['Staining','그람 염색 후 슬라이드를 만들어 현미경으로 관찰했다.'],['Culture','배양 접시에서 곰팡이와 균사가 자라는 과정을 기록했다.']],i:['assets/56b4b15315990707ef9d06eb4bfb9a76.webp','assets/6be195b7a937c232529dd4573bc34a86.webp'],caps:['피펫으로 시료 분주','알코올 램프로 멸균']},
+ {k:'grow',lab:'Microscope',h:'현미경 관찰 기록',c:'실험에서 직접 관찰한 미생물과 균사의 이미지. 이 형태와 움직임이 TouchDesigner 파티클의 원형이 되었다.',i:['assets/9819c591d4d4e2defb941e4ee64eca19.webp','assets/f1aeb906ee66463cdc89b0a583a4349c.webp','assets/c1785b42abcf6466c3f69e25426d91e7.webp','assets/a937dfab4212db2f5255499fcfa45ba2.webp','assets/73524b3d0604b847d222fa55ac15a78f.webp','assets/af64819b8ca4c0c1596001c551cfce82.webp','assets/8350505c5b11003259d1345bcf3bf0e1.webp'],caps:['그람 염색 슬라이드 — 현미경 시야','염색된 미생물 확대','배양 접시 — 곰팡이 콜로니','균사 네트워크','균사 확대','푸른곰팡이 콜로니','흰 균사와 포자']},
+ {k:'scrub',lab:'Particles',h:'Particle frames',c:'끝없이 이어지고 교차하는 파티클의 움직임.',i:['mt05','mt06','mt08','mt10','mt12','mt14','mt16','mt17','mt18','mt19'],fit:'contain'},
+ {k:'x',lab:'Installation',b:{k:'cuts',h:'Installation',c:'구멍 너머의 파티클 미생물과 실제 미생물 영상의 이중 매핑.',i:['mt00','mt01']}}],
+'we-are-human':[
+ {k:'hero',i:'wh09'},
+ {k:'vid',lab:'Film',h:'메인 영상',c:'LED 월에 상영된 메인 영상. 소리를 켜려면 영상의 음량 버튼을 누르세요.',i:[['assets/4307b73714163f6929a6f44490562f6e.mp4','We Are Human — 메인 영상','assets/de092dc9cd0099eebd78b2a6fb8c95fd.jpg',1]]},
+ {k:'vid',lab:'Site film',h:'슬로프 LED · 현장 기록',c:'슬로프형 LED 영상과 실제 설치 현장 기록.',i:[['assets/c5f332c1c4c52f9680ba8a6fa4c42fef.mp4','슬로프 LED 영상','assets/ed75daf8d705e1d36e5e07d153c9493e.jpg',1],['assets/3109cae3189cb0bb1ebe4c5920c417c2.mp4','현장 기록 영상','assets/a18b5ed471d04638874b7fcfa32fc613.jpg']]},
+ {k:'steps',lab:'Site',h:'LED wall — 공간과 흐름',s:[
+  {h:'Container → Slope → Metahuman',t:'컨테이너 다면체 LED에서 슬로프형 LED로, 마지막에 메타휴먼이 등장하는 흐름. 호기심 → 불안 → 압도 → 사유.',m:'wh08'},
+  {h:'Site',t:'실제 설치될 LED 큐브 현장 답사.',m:'wh04'},
+  {h:'Site — 정면',t:'큐브 전면과 주변 동선.',m:'wh05'},
+  {h:'Site — 측면',t:'측면에서 본 LED 큐브.',m:'wh07'}]},
+ {k:'pair',lab:'Process',h:'메타휴먼과 라이브링크',c:'언리얼 엔진에서 메타휴먼을 만들고, 라이브링크로 얼굴 표정을 실시간 리깅했다.',rows:[['wh16','메타휴먼 장면',[R('wh06','Live Link 페이스 캡처'),R('wh18','메타휴먼 의상 작업'),R('wh17','언리얼 시퀀서'),R('wh19','라이팅 작업')]]]},
+ {k:'wide',lab:'LED content',h:'LED content',c:'파노라마 LED 비율로 제작한 장면들.',i:[R('wh14','꽃과 얼굴'),R('wh12','메타휴먼의 등장'),R('wh15','돼지와 바다'),R('wh13','감각의 과부하')]},
+ {k:'line',lab:'Mockup',h:'Site mockup',c:'LED 큐브에 콘텐츠를 얹은 현장 목업.',i:['wh09','wh10','wh11'],photo:1}],
+'egog':[
+ {k:'hero',i:'eg16'},
+ {k:'vid',lab:'Film',h:'최종 영상',c:'Egog 최종 영상. 소리를 켜려면 영상의 음량 버튼을 누르세요.',i:[['assets/413939ebcfd5811e9a770bcc0d24bb3f.mp4','Egog — Final','assets/1b77d483d837d8179c39763592b0cce7.jpg',1]]},
+ {k:'book',lab:'Book',h:'제안서 — EGOG · Virtual Production',ar:3.5556,mw:1600,c:'NCA 2기 팀 Eggbgg의 EGOG 발표 자료 24쪽을 책처럼 넘겨 볼 수 있다. 기획의도, 브랜드, 스토리, 기술 구현, 프리·프로덕션·포스트 프로덕션, 향후 활용 방법까지 담았다.',pages:['3cd5364c9eae465a64d8199e2c740f7c.webp','8dd2af92bc06c197364fd2947b1f30fd.webp','9608f4d2e1ad9189a1a862d0ae2ceb6a.webp','949378993a4df5fc86c261739e1a2657.webp','cd276343a9a775057c3ada9223e4c410.webp','25be486d59289d7edd62f631ce8e73d9.webp','09ff0b59f62536c5098330d587b45ba6.webp','b4d3871ebcdbcfd82ae9bd23a2282733.webp','1bd73850bab68ff4a40d9cb8364e1fe2.webp','712c0aa69d0598c82be953f9799d2ba0.webp','a0c8ca39d6e0f2c053d94ca28fdd8042.webp','e5646b0897229d095f78f728a6fd2aae.webp','586d9597148fe4c0c97331eb3cdce033.webp','6e08ddafc4644f0e21d805a7aaec85c9.webp','bead6449b6a24c9fecb51e00dfe63eaa.webp','d7e35080ab566ed31c8afeae7360ce28.webp','80b62a6e0d73dde9f97687f06c65cc9b.webp','f0b410ad274ebe7b3a0d9082e6ff0aad.webp','983a6a57eee8f04d59d920b86a980762.webp','0b7ec89a8728b827aa671d8c8bb09784.webp','43ab1f7654799ed16ab8aaf1ca4c8f05.webp','7caf37fdf95ed40a13df846b8dc92ab8.webp','50fd83c3a31054443f4976b5cbac3c02.webp','b8856b6e2e6063c92ff8da2e2d2c605f.webp']},
+ {k:'reveal',lab:'Behind',h:'촬영 현장',pts:[['XR studio','그린스크린, LED 볼륨, XR 스테이지에서 메타휴먼과 실사 모델을 합성했다.'],['Real-time','OBS·Aximmetry로 실시간 키잉과 카메라 트래킹을 확인하며 촬영했다.']],i:['assets/e980ceed1044350082dfa7bd3f92f1e4.webp','assets/357b04373557747170ba86a9c1d8a3b0.webp','assets/8e13aeaf180316dfdc5d956a7f3bbac0.webp','assets/bf399bfcb6f9c3d8fc32d524603b5644.webp'],caps:['그린스크린 촬영 — 카메라 세팅','LED 월 앞 인카메라 VFX 테스트','XR 스테이지 촬영 현장','OBS 실시간 합성 모니터링']},
+ {k:'reveal',lab:'Process',h:'Production',pts:[['Storyboard','스케치 → AI → 언리얼엔진으로 씬 구성'],['Virtual production','그린스크린 → 미디어월 → XR 스튜디오 → 포스트프로덕션']],i:['eg03','eg00','eg04','eg05'],caps:['스케치','그린스크린 촬영 현장','언리얼 씬','미디어 서버']},
+ {k:'vid',lab:'Process',h:'Motion test',c:'촬영 전 AI와 언리얼로 만든 움직임 테스트.',i:[['eg_m0','AI 워킹 테스트'],['eg_m1','스케치 애니메이션'],['eg_m2','메타휴먼 테스트']]},
+ {k:'scrub',lab:'Film',h:'Fashion film',c:'현실의 ‘나’가 메타휴먼 자아와 마주하고 하나로 진화하는 과정.',i:['eg06','eg08','eg10','eg11','eg13','eg15','eg16','eg17','eg18','eg20','eg21','eg22','eg27']}],
+'last-job':[
+ {k:'hero',i:'xb06_0'},
+ {k:'story',lab:'Story',concept:'생성형 AI로 미래 도시와 한옥의 솥밥 장면을 구현한 60초 SF 블랙코미디.',logline:'2156년, AI가 모든 직업을 대체한 세상에 마지막으로 남은 인간의 직업은 ‘밥 짓는 사람’.',kw:['AI Brand film','Storytelling','SF black comedy'],spec:[['포맷','60초 브랜드 광고'],['출품','햇반 30주년 AI 영상 공모전']]},
+ {k:'pipe',lab:'Pipeline',h:'제작 과정',steps:[['시나리오 · 스토리보드','장인과 AI 제자의 대화로 이어지는 60초 블랙코미디 구성'],['캐릭터 디자인','과거의 장인, 미래의 장인, 연구원 캐릭터 시트'],['영상 · 썸네일 제작','Seedance AI로 영상화, Suno AI로 음악']],tools:['Seedance AI','Suno AI']},
+ {k:'grow',lab:'Character',h:'캐릭터',c:'밥 짓는 장인과, 그의 기술을 배운 AI를 만든 연구원.',i:['xb07_0','xb07_4','xb07_1'],caps:['장인','장인 — 미래','연구원']},
+ {k:'line',lab:'Storyboard',h:'스토리보드 — 21컷',c:'씬보드를 컷 단위로 잘라 실제 스토리보드 양식으로 다시 정리했다. 컷 번호, 화면, 액션·대사, 타임코드. 누르면 크게 볼 수 있다.',i:["assets/802ae4eb44a7f68499aa98181b5fd25e.webp", "assets/e839f7e5864002f8c04c362c801ebe94.webp", "assets/45dc189d344113d6e8135de936d426e4.webp", "assets/7a1903c5306aeaa38a55c25924824008.webp"]},
+ {k:'wide',lab:'Production',h:'편집',c:'',i:[R('xb07_3','편집 타임라인')]}],
+'logged-out-summer':[
+ {k:'hero',i:'assets/44b478a939336eafc78c37402eb8bdcf.webp'},
+ {k:'story',lab:'Story',concept:'타임캡슐과 함께 소년의 짝사랑이 마침내 마저 적어 내려가는 아련한 청춘 일기.',logline:'가장 뜨겁고 서툴렀던 그 시절의 여름, 멈춰버린 시계 바늘을 돌려 마침내 마주하는 우리들만의 마지막 페이지.',kw:['Retro','Romance','High school'],spec:[['포맷','AI 2D 애니메이션 6부작 · 회당 약 4분 + 통합본 + 숏츠'],['제작','2026.05 – 2026.09 · 단독 제작'],['방영','EBS AI Lab']]},
+ {k:'vid',lab:'Sample',h:'12MB 초안 샘플 영상 — 인트로',c:'본편에 앞서 수채화 톤과 카메라 무빙을 검증한 12MB 초안 인트로 샘플 영상.',i:[['assets/07ae6e50fbbb5e1efb75d636b16a0c2a.mp4','샘플 영상 — 옥상의 아지트','assets/0842ecd4313f33c3416780ec26a81035.jpg',1]]},
+ {k:'stat',lab:'Result',items:[['+335.3%','본편 1회차 → 6회차 조회수'],['6부작','기획부터 사운드 마감까지 단독 제작'],['100%','기여도']]},
+ {k:'x',lab:'Character',b:{k:'cuts',h:'캐릭터 디자인',c:'컷 사이에서도 캐릭터와 배경의 Look & Feel이 흔들리지 않도록 캐릭터 시트를 먼저 고정했다. 캐릭터 보드를 정한 뒤 각자의 성격과 날씨에 맞춰 공간과 옷을 바꿨다.',i:['xb09_5','xb09_6'],l:1}},
+ {k:'grow',lab:'Look',h:'미감 샘플 — 2D 수채화 룩',c:'12MB 초안 단계에서 본편의 톤을 정하기 위해 만든 고해상 미감 샘플. 옥상, 계단, 숲, 하늘, 운동장, 친구들의 웃음까지 한 컷씩 그렸다.',i:['assets/99c7aeffc53d8520b3c8ba008e9b9257.webp','assets/38b8b9af06fddc6ac9a90f4bda20461a.webp','assets/c4feb472b61376378c787f77779b07dc.webp','assets/8a7f9b2eaf63fa63aa8d3d4c3aa6ceb3.webp','assets/a354a63157c47685645cff9f4c911793.webp','assets/81a7b04bda8fe44b22739b213ae1d2f2.webp','assets/10ff06172f31754c2059a5a5d8381f25.webp','assets/949c96aab93cda779d0f7829c340bef6.webp','assets/29f05fdfaec8838e251c54a894053d36.webp','assets/faf52e6d54e10f447fe5986548e2b3e7.webp','assets/2201787e18507db90caaf783eda21fbe.webp','assets/57810e555477c44d0aa25193bacbe129.webp'],caps:['옥상 — OTS','옥상 — 옆모습','눈부신 햇살 — 클로즈업','눈을 감은 소년','계단을 오르는 발걸음','문을 여는 손','나뭇잎 — 클로즈업','숲','여름 하늘','운동장','교문 앞 친구들','웃음 — 클로즈업']},
+ {k:'grow',lab:'Key scenes',h:'주요 장면',c:'2010년대 아날로그 감성과 2D 수채화 톤.',i:['xb08_0','xb09_0','xb09_1','xb09_3','xb09_4','xb09_10'],caps:['바다 앞의 두 사람','장면','장면','장면','장면','타이틀 — 그때로 돌아가고 싶어']},
+ {k:'pipe',lab:'Pipeline',h:'제작 과정',steps:[['시나리오 · 스토리보드','6부작 전체 시나리오와 컷 단위 스토리보드'],['캐릭터 디자인','캐릭터 보드 설정 후 성격과 날씨별 공간·옷 구성'],['영상 · 썸네일 제작','서로 다른 무드의 썸네일 시안을 비교 테스트해 타깃층 분석']],tools:['Seedance AI','Kling AI','Midjourney','Suno AI']},
+ {k:'reveal',lab:'Production',h:'스토리보드와 편집',pts:[],i:['assets/2fe18feb768aa728e6b2291a0484a096.webp','assets/6193f36675cfcb6bb774796bb9d6eed2.webp','assets/cccd1c9be9fe5b779e6577864a861c1b.webp','xb09_7','xb09_8','xb09_2','xb09_9'],caps:['S#01 옥상의 아지트 — 스토리보드 1','S#01 — 스토리보드 2','S#01–02 — 스토리보드 3','스토리보드','스토리보드','편집 타임라인','숏츠 썸네일']}],
+'talk-to-me':[
+ {k:'hero',i:'xb10_0'},
+ {k:'story',lab:'Story',concept:'낯선 마을의 기괴한 의식 속에서 AI 번역기의 치명적인 오역을 믿어버린 여자가, 과거의 트라우마에 잠식당해 파멸로 치닫는 심리 스릴러.',logline:'나를 구원해야 할 기술이 나를 파괴하는 도구가 될 때, 가장 정교한 오역이 부르는 비극.',kw:['Technological dependency','Trauma','Miscommunication'],spec:[['포맷','중편 AI 스릴러'],['선정','AI-Kive 우수작 · AIZONE 리스트'],['기여','시나리오 100% · 컷씬 60% · 팀 40%']]},
+ {k:'pipe',lab:'Direction',h:'연출 설계',steps:[['단계적 빌드업','캐릭터 보드 설정 후 공간을 구도화해 전통 굿판의 기괴한 미장센 구축'],['시각적 대비','드론 샷의 압도적 부감과 붉은 조명으로 주술적이고 불길한 공간감'],['감정적 왜곡','공포가 극에 달하는 지점에서 어안 렌즈 왜곡으로 심리적 붕괴 표현'],['역동적 연출','바디캠 구도로 칼을 휘두르는 리사의 광기와 거친 호흡 전달'],['몰입형 카메라','인물에 밀착된 렌즈로 AI 오역이 부른 현실 인지 부조화를 투영']],tools:['NanoBanana','Kling AI','Suno AI']},
+ {k:'reveal',lab:'Direction',h:'컷 구성',pts:[],i:['xb11_0','xb11_1'],caps:['컷 구성 — One shot','컷 구성 — Action cam']},
+ {k:'x',lab:'Poster',b:{k:'post',h:'Poster design',c:'두 가지 무드의 메인 포스터. 깨진 스마트폰을 집으려는 붉은 손(오역의 순간)과, 피로 얼룩진 주인공의 얼굴.',i:['xb11_2','xb11_3']}}],
+'liberation-80':[
+ {k:'hero',i:'xb12_0'},
+ {k:'story',lab:'Story',concept:'한 장의 사진에서 출발해 ‘불상’이라 불렸던 무명의 독립운동가를 오늘의 언어로 복원하며, 잊힌 한 사람의 생을 AI 기술로 되살린 감성 다큐멘터리.',logline:'AI가 침묵한 이름을 대신 말한다. 한 장의 사진 속 무명의 독립운동가가 오늘의 기술로 다시 숨을 쉰다.',kw:['Restoration of memory','AI humanism','Temporal reconstruction'],spec:[['포맷','AI 디지털 다큐멘터리'],['소속','한국문화정보원 문화PD']]},
+ {k:'stat',lab:'Result',items:[['4,910회','유튜브 조회수'],['100%','기획·제작 기여도']]},
+ {k:'pipe',lab:'Pipeline',h:'서사 구조와 제작',steps:[['서사 구조','세계대전 → 일제강점기 → 법정 → 감옥 → 독립운동 → 크레딧. 거대한 역사에서 개인의 감정으로 좁혀지는 시선'],['자료 취합','역사편찬위원회·독립기념관·공공누리의 공식 허가 사진 자료'],['이미지','Midjourney는 복원이 아닌 창작 씬 구성 용도로만 사용'],['영상화','Runway Image to Video로 원본 이미지를 영상화 · 일관성 보완'],['편집','DaVinci Resolve로 편집, 타이포그래피와 잔향음으로 비극과 긴장감']],tools:['Midjourney','Runway','Kling AI','Suno AI','DaVinci Resolve']},
+ {k:'reveal',lab:'Production',h:'스토리보드와 제작 화면',pts:[],i:['xb13_0','xb13_1','xb14_1','xb14_2','xb14_3'],caps:['스토리보드 S#01','스토리보드 S#02','편집','생성 작업','자료 복원']},
+ {k:'wide',lab:'Scenes',h:'장면',c:'',i:[R('xb14_0','장면')]}],
+'memory-fragments':[
+ {k:'hero',i:'xb16_1'},
+ {k:'story',lab:'Story',concept:'기술로 잊힌 추억 속의 기억을 재현하고 향수를 재생하는 VR 콘텐츠.',logline:'사라진 마을을 걷는 여정 속에서, 관객은 잃어버린 시간과 기억을 다시 만난다.',kw:['VR memory','AI VR art','Digital heritage'],spec:[['포맷','VR 기반 디지털 다큐멘터리 · Meta Quest'],['소속','한국문화정보원 문화PD']]},
+ {k:'stat',lab:'Result',items:[['2,648회','유튜브 조회수'],['100%','기획·제작 기여도']]},
+ {k:'wide',lab:'Structure',h:'관객 경험 설계',c:'마을 전경 → 고향집 → 외양간 → 놀이터 → 폭죽. 각 씬은 개인의 기억 속으로 점점 깊이 들어가는 구조. 바람, 소 울음, 아이들의 웃음, 폭죽 소리를 사운드 트리거로 배치했다.',i:[R('xb16_0','Concept → 기술 → 제작 → 관객 경험')]},
+ {k:'pipe',lab:'Pipeline',h:'에셋과 VR 공간 제작',steps:[['원본 이미지','실제 공간과 사진을 기반으로 시작'],['Image to Prompt → Image','프롬프트화한 텍스트로 이미지 제작'],['Image to 3D','이미지를 바탕으로 3D 에셋 제작'],['텍스처 문제 해결','폴리곤 때문에 찌그러진 텍스처를 Blender Voxel Remesh로 리토폴로지, 메쉬와 UV 재정리'],['언리얼 · VR','라이팅·볼류메트릭 포그·포스트프로세스, Meta XR 플러그인과 VR Pawn 세팅']],tools:['Unreal Engine','Blender','Midjourney','Meshy AI','Kling AI','Suno AI']},
+ {k:'pair',lab:'Production',h:'AI 3D 에셋에서 VR 공간으로',c:'',rows:[['xb16_7','복원한 마을 풍경',[R('xb16_2','AI 3D 에셋'),R('xb17_6','Meshy 생성'),R('xb16_3','리토폴로지'),R('xb17_4','언리얼 레벨')]]]},
+ {k:'reveal',lab:'Production',h:'건물 에셋',pts:[],i:['xb16_4','xb16_6','xb17_5'],caps:['건물 에셋','건물 에셋','언리얼 작업']},
+ {k:'wide',lab:'Scenes',h:'장면',c:'',i:[R('xb15_0','폭죽')]}],
+'light-makers':[
+ {k:'hero',i:'xb19_0'},
+ {k:'story',lab:'Story',concept:'을지로 장인의 손끝에서 로봇이 탄생하는 과정을 통해, 사라져가는 제조 기술과 장인정신을 재조명한 3D 애니메이션 미디어아트.',logline:'적막한 작업실에 홀로 남은 은퇴한 장인이 을지로의 오래된 자재와 기술로 자신을 닮은 로봇을 만들며, 잊혀가던 을지로의 시간과 장인정신을 다시 깨운다.',kw:['Stop motion','Warm','Respect'],spec:[['포맷','AI 3D 애니메이션'],['기여','미감 설정 · 비주얼 디렉팅 · 컷씬 30% · 팀 35%']]},
+ {k:'pipe',lab:'Pipeline',h:'제작 과정',steps:[['캐릭터 디자인','스톱모션 질감의 장인 캐릭터들과 로봇'],['공간 구성','을지로 골목과 작업실, 도시의 밤']],tools:['Midjourney','Kling AI','Higgsfield AI Video']},
+ {k:'grow',lab:'Character',h:'캐릭터',c:'을지로 장인들과 그들을 닮은 로봇.',i:['xb19_2','xb19_3','xb19_4','xb19_5'],caps:['장인','장인','장인','로봇']},
+ {k:'reveal',lab:'Scenes',h:'공간',pts:[],i:['xb18_0','xb19_1','xb19_6'],caps:['도시','골목','액자']}],
+'little-prince':[
+ {k:'hero',i:'xb20_0'},
+ {k:'story',lab:'Story',concept:'어린왕자의 시선을 통해 시화호와 거북섬의 환경 회복을 표현한 애니메이션 콘텐츠.',logline:'오염으로 잃었던 숨을 되찾은 시화호를 바라보며, 어린왕자는 자연의 회복 속에서 마음의 회복을 배운다.',kw:['Healing','Nature','Time','Innocence','Empathy'],spec:[['포맷','AI 애니메이션 · 시흥시'],['기여','시나리오 90% · 컷씬 90% · 팀 40%'],['UX','복잡한 대사 없이 빛·색·움직임으로 감정을 전달. 어린이는 이야기를 ‘보는’ 대신 ‘느낀다’.']]},
+ {k:'grow',lab:'Character',h:'캐릭터',c:'',i:['xb21_4','xb21_5','xb21_6'],caps:['Side','Back','Front']},
+ {k:'reveal',lab:'Production',h:'Storyboard',pts:[['S#01 – S#03','시화호와 거북섬을 어린왕자의 시선으로 따라간다']],i:['lp00','lp01','lp03'],caps:['S#01','S#02','S#03']},
+ {k:'reveal',lab:'Production',h:'AI production',pts:[['Midjourney · Kling · Higgsfield','캐릭터 일관성을 유지하며 컷 생성과 영상화']],i:['lp09','lp10','lp11','lp12'],caps:['레퍼런스 보드','컷 생성','캐릭터 영상화','여우 캐릭터']}],
+'ieodo':[
+ {k:'hero',i:'xb22_0'},
+ {k:'story',lab:'Story',concept:'28살의 세무사무소 경리 하린은 5년 전 제주 앞바다에서 실종된 아버지를 잊지 못한 채, 모든 감정을 억누르며 반복되는 삶에 스스로를 가두고 산다. 어느 날 이상한 꿈속 바다의 형체에 이끌려 신화의 섬, 이어도로 향한다.',logline:'그리고 바다. 그녀는 검은 물 아래서 아버지의 손을 마주한다.',kw:['Loss','Myth','Unconscious'],spec:[['포맷','AI generating video · Digital film'],['규격','1920×1080 FHD · 3분 25초 · MP4'],['기여','기획·제작 100%']]},
+ {k:'pipe',lab:'Pipeline',h:'제작 도구',steps:[['Prompt','ChatGPT로 장면별 프롬프트 설계'],['Image','Midjourney로 키 이미지 생성'],['Video','Runway로 영상화'],['Music','Udio로 음악 제작']],tools:['ChatGPT','Midjourney','Runway','Udio']},
+ {k:'wide',lab:'Film',h:'Key visual',c:'현실과 환상 사이, 하린 내면의 흔들림이자 무의식의 심연.',i:[R('xb22_0','IEODO — Key visual')]}],
+'three-signals':[
+ {k:'hero',i:'xb23_0'},
+ {k:'story',lab:'Story',concept:'죽음을 상징하는 사신이 작업자 곁에서 위험을 지켜보며 경고 신호를 보내지만, 이를 무시한 작업자는 결국 사고를 당한다. 철골 낙하, 온열 질환, 안전모 미착용 같은 실제 건설 현장 사고 사례를 바탕으로 했다.',logline:'사고는 예고 없이 찾아온다.',kw:['Safety','Gothic horror','Short-form'],spec:[['포맷','AI generating video · 숏폼'],['규격','1080×720 · 1분 38초 · MP4'],['수상','Venta X AI Video Competition 3위']]},
+ {k:'stat',lab:'Result',items:[['3rd','Venta X AI Video Competition'],['100%','기획·제작 기여도']]},
+ {k:'pipe',lab:'Pipeline',h:'제작 도구',steps:[['Prompt','ChatGPT로 사고 사례별 장면 설계'],['Image','Midjourney로 사신과 현장 이미지'],['Video','Runway로 영상화'],['Music','Udio로 긴장감 있는 사운드']],tools:['ChatGPT','Midjourney','Runway','Udio']},
+ {k:'wide',lab:'Film',h:'Key visual',c:'고딕하고 공포스러운 분위기로 긴장감을 극대화했다.',i:[R('xb23_0','3 Times Signals — Key visual')]}],
+'hohwan-mama':[
+ {k:'hero',i:'xb24_0'},
+ {k:'story',lab:'Story',concept:'설화의 공포를 현대의 루머와 욕망으로 재해석해, 시대를 초월한 인간 공포의 본질을 시각화한 영상.',logline:'조선의 호랑이보다 무서웠던 것은 탐욕이었다. 그리고 그 공포는 오늘도 형태만 바꿔 우리를 덮친다.',kw:['Folklore','Greed','Rumor'],spec:[['포맷','AI music video'],['규격','1080×720 · 3분 10초 · MP4'],['소속','한국문화정보원 문화PD']]},
+ {k:'stat',lab:'Result',items:[['22,470회','유튜브 조회수'],['100%','기획·제작 기여도']]},
+ {k:'pipe',lab:'Pipeline',h:'제작 도구',steps:[['Prompt','ChatGPT로 탐욕·세금·억압·루머 장면 설계'],['Image','Midjourney로 실사와 AI 그래픽이 섞인 이미지'],['Video','Kling AI로 영상화'],['Music','Udio로 음악 제작']],tools:['ChatGPT','Midjourney','Kling AI','Udio']},
+ {k:'wide',lab:'Visual',h:'Key visual',c:'조선 백성과 현대인의 불안이 한 화면에서 겹친다.',i:[R('xb24_0','호환마마 — Key visual')]}],
+'miu-miu':[
+ {k:'hero',i:'xp06_0'},
+ {k:'x',lab:'Graphic',b:{k:'post',h:'Logo · Graphic',c:'미우미우의 워드마크를 유지하면서 위트와 클래식함을 섞었다.',i:['xp05_0','xp05_1','xp05_2']}},
+ {k:'pair',lab:'Box',h:'박스 — 전개도 → 목업',c:'',rows:[['xp06_1','Box 목업',[R('xp05_4','전개도'),R('xp05_3','전개도 목업')]]]},
+ {k:'reveal',lab:'Box',h:'Box mockup',pts:[],i:['xp04_0','xp06_0','xp06_2'],caps:['Box 목업','Box 목업','패턴']},
+ {k:'pair',lab:'Suncream',h:'선크림 — 디자인 → 목업',c:'여름의 강렬한 자외선과 피부 장벽의 보호를 시각화했다.',rows:[['xp07_0','튜브 목업',[R('xp08_0','튜브 디자인'),R('xp08_1','튜브 디자인')]],['xp09_1','튜브 목업',[R('xp09_0','튜브 목업')]]]}],
+'lush':[
+ {k:'hero',i:'xp12_0'},
+ {k:'x',lab:'Logo',b:{k:'cuts',h:'Logo',c:'청량한 색상과 크림을 바르는 모션을 이미지화했다.',i:['xp11_0','xp11_1'],l:1}},
+ {k:'pair',lab:'Design',h:'라벨 디자인 → 목업',c:'',rows:[['xp10_0','Jar 목업',[R('xp11_2','라벨 전면'),R('xp11_3','라벨 후면'),R('xp11_4','그래픽')]]]}],
+'madagascar':[
+ {k:'hero',i:'xp13_0'},
+ {k:'x',lab:'Logo',b:{k:'cuts',h:'Logo',c:'MADAGASCAR 로고의 타이포와 풍미를 이미지화했다.',i:['xp14_0'],l:1}},
+ {k:'pair',lab:'Design',h:'디자인 → 전개도 → 목업',c:'오렌지·포도 등 맛마다 포인트 색을 바꿀 수 있게 했다.',rows:[['xp13_0','목업',[R('xp14_1','Front design'),R('xp14_2','Flavor variation'),R('xp15_0','전개도 — Mandarin'),R('xp15_1','전개도 — Green tea')]]]}],
+'jeonil-245':[
+ {k:'hero',i:'xp17_0'},
+ {k:'x',lab:'Poster',b:{k:'post',h:'Poster · Illustration',c:'평면적인 형태가 특징인 아시아의 기법을 썼다. 선의 굵기로 강약과 채색의 농밀감을 표현했다.',i:['xp18_0','xp18_3','xp18_4']}},
+ {k:'reveal',lab:'Poster',h:'Poster series',pts:[],i:['xp18_1','xp18_2','xp18_5'],caps:['도자기','소나무','도자기']},
+ {k:'pair',lab:'Typography',h:'Typography → Mockup',c:'한복은 옷고름, 도자기는 돌, 전통은 기와의 형태를 넣고 소나무의 색으로 통일했다.',rows:[['xp19_0','포스터 목업',[R('xp19_1','한복 · 도자기 · 전통')]]]}],
+'gwangju-goods':[
+ {k:'hero',i:'xp20_0'},
+ {k:'pair',lab:'Product',h:'일러스트 → 병풍 달력',c:'한국 병풍에서 영감을 받아 평소에는 전시용 달력으로 쓰고, 뜯어서 엽서로 쓸 수 있다.',rows:[['xp20_0','병풍형 엽서 달력',[R('xp21_0','9월'),R('xp21_1','10월')]]]},
+ {k:'reveal',lab:'Goods',h:'굿즈',pts:[],i:['xp23_0','xp23_1','xp23_2'],caps:['펼친 모습','어패럴 굿즈','소품 굿즈']}],
+'chungjang':[
+ {k:'hero',i:'xp24_0'},
+ {k:'x',lab:'Logo',b:{k:'cuts',h:'초성 로고',c:'한복의 색동에서 형태와 색을 가져왔다.',i:['xp25_0','xp25_1'],l:1}},
+ {k:'x',lab:'Poster',b:{k:'post',h:'Poster',c:'색동 타이포그래피와 한복에 영감받은 포스터.',i:['xp27_0','xp27_1','xp27_2','xp27_3']}},
+ {k:'reveal',lab:'Poster',h:'Poster · Illustration',pts:[],i:['xp25_2','xp26_0'],caps:['한복 포스터','음식 일러스트']},
+ {k:'line',lab:'Exhibition',h:'전시 현장',c:'',i:['xp24_0','xp27_4','xp27_5','xp27_6'],photo:1}],
+'nado-rado':[
+ {k:'hero',i:'xp28_0'},
+ {k:'x',lab:'Logo',b:{k:'cuts',h:'Logo',c:'무등산과 구름, 해를 형상화한 풍경.',i:['xp29_1','xp29_2','xp29_3'],l:1}},
+ {k:'pair',lab:'Card',h:'명함 디자인 → 목업',c:'',rows:[['xp29_4','명함 목업',[R('xp29_0','명함 디자인'),R('xp28_0','명함 목업')]]]}],
+'willbe':[
+ {k:'hero',i:'xp31_0'},
+ {k:'x',lab:'Logo',b:{k:'cuts',h:'Logo',c:'필기체의 느낌을 살려 부드럽고 친숙하게.',i:['xp32_0','xp32_1'],l:1}},
+ {k:'reveal',lab:'Screens',h:'주요 화면',pts:[['메인','이벤트와 면접자 목록'],['상세','면접 영상과 평가·댓글']],i:['xp32_2','xp32_3','xp33_0','xp33_1','xp33_2'],caps:['메인','메인 — 이벤트','면접자 목록','면접 상세','프로필 편집']},
+ {k:'reveal',lab:'Flow',h:'가입과 예외 화면',pts:[],i:['xp33_3','xp33_4','xp33_5','xp33_6'],caps:['소셜 로그인','이메일 로그인','회원가입','404']}],
+'one-pick':[
+ {k:'hero',i:'xp34_0'},
+ {k:'wide',lab:'Screens',h:'화면 흐름',c:'신뢰감을 주는 색과 한눈에 쓰기 쉬운 인터페이스.',i:[R('xp35_1','온보딩 · 가입'),R('xp35_0','캘린더 · 할 일')]}],
+'beyond-value':[
+ {k:'hero',i:'xp44_0'},
+ {k:'book',lab:'Book',h:'도록 — 그 이상의 가치',ar:1.5205,c:'정인순 명장의 책 『그 이상의 가치』(2023). 표지부터 김덕령 장군 출토복식의 도식화·실물 재현까지 100쪽을 실제 책처럼 넘겨 볼 수 있다. 편집 및 디자인 김나라연.',pages:["f22c225e88bc257f75a851572a18787e.webp", "188ad85c79593d5101960ced56afb8dc.webp", "1fdb66ef792fe59e71e38d40e5152a65.webp", "7771199218306a60a4748552e95f0b10.webp", "3891ea5b146c266340e23e5dfa62d320.webp", "baa68a537ed68fda6ea9aa5fd28121af.webp", "6a853242607618824c99be42b0532337.webp", "0dffe5a7e9623adeaf1a34a3c68de44b.webp", "204a350a3c986edce732f01c4f84e5d8.webp", "7b67adb15915e852dec698a0079142a7.webp", "34e287a5ca2f469049a575a8704be866.webp", "374dd7e642839537dfbadbf8a5b950d9.webp", "dd3b2c02ce27992936b306c50cc898cf.webp", "f729f5159fa920fd25144460add27e3c.webp", "6afcce87f8383f744f4beb8056a29b0d.webp", "20a11a13eba2fb6dc7c3d96aa03bf1c0.webp", "e010e6d0d1b3e89d2b7566d9afc7d64f.webp", "01f8041506c27a7ccfac86664f7d5e28.webp", "9e10bcfc1693c35257751dfed35c0041.webp", "cc3c24bb799ec4ca90c985ce6ff6ed68.webp", "2ef89ee7a472fa466e8f6f3409ac2ed0.webp", "9d9ea1858a427eed19679678294fce17.webp", "31746bd32944752801e5330ccb1a61b7.webp", "efcd8634d14145cec27f89e7f5924ce4.webp", "3b8bff23a9e795d75d6b19214795c2e0.webp", "a004000db0c44fdca2c3d469aa6f53f8.webp", "7970fa0a483f272f9aff2633e0e54690.webp", "decb2b2e62605d5e35df5ad41a4c3812.webp", "40510ed1ccbf4987ed9464f3c70d2b4c.webp", "ba7aa1420739adb9162aecf8e272a06d.webp", "e2d4cc2b2a6ecdbd5835b8cdb37789d7.webp", "d1452b4a295bdcd282fac722a41ed32c.webp", "dd3f5d09ff25256c779ea79adf4b72d8.webp", "ac91011e4281033b467792215d3063c2.webp", "252891310704ccc3cf03338934a276c6.webp", "df890bd19c18766e77c4179160ccf3dd.webp", "f3fba3f0297562d69cb3e762ba575981.webp", "314cf715b9568583f272c570b491c9d5.webp", "c03666173e6b4a8e315ad57b59d7cf0a.webp", "6695112d5546e7d53bdeadef26d43b18.webp", "36569c831f1d33c51d0b1e80ee16ba02.webp", "334273bfbddc45769e20653b4aa40332.webp", "f727cf408815f39fdfad0816ce56e7fd.webp", "c27ef583d4df17d53cc225c633f73581.webp", "e1d7e9cb40d0ed0b4c7fcca24491c791.webp", "38b09425fc4dbe5defa57096f032e6f4.webp", "d1217f3018fc0e8ea7151c89b2ae0aff.webp", "13b20e58007961e8a34f80221f321b04.webp", "74568fcd87bf10ac1adc5ea4db496797.webp", "14833bcfb272c7f7c0cf9d4e1ff0a94d.webp", "ad4220d5a30e6e6ead89713f3adeca40.webp", "5261220054705dc12e916b728c97f3bc.webp", "f2c2db4ba1eccfc739e17283bac14ec1.webp", "11c02c5fc1d8c709c09615b21ac4a439.webp", "b283e88498587a8d29e7994d05523e15.webp", "d876a96910409e50fec58cf5de0f9337.webp", "43924e03c25dadf1cb4010ebca36618d.webp", "77bdb7859762c628b074df519eaabbc4.webp", "1339e530269a75cb39d77ac37e1e0566.webp", "b486fa3b8cd6df0a984c06974a9920c1.webp", "d51ebbd044a75eb71b912ceee1af09f7.webp", "a57674cff471ec9107e71f80d2e99646.webp", "7a2d0ed53559301bc9600223755bbca7.webp", "b99859bbbb367e7f3acb93a041d8d234.webp", "9e14feb1acba43be2e21a4807e701140.webp", "ccaf72085820dd2536e4b9f72d80b09c.webp", "deac544d7fafe57fcce8d321190dfe7f.webp", "37c3486b034cd7947d7f75e17750f7a4.webp", "bbdb3610f9721bedced10122dfc9eac6.webp", "55c31640260c2970b28e46e91f06d9f7.webp", "339de27519468b79557441b79ce93e57.webp", "35001443f3ebc39871b9e68569e1c527.webp", "ed4e2b9be01e485cf34e6ab86581dcae.webp", "275213273c390511ddc9ca8f76200cd9.webp", "9fdc4983951d95717e7255582b7aad23.webp", "7b066138098e32d944fd6bb239019498.webp", "f082aa4ce9620ee030c6d859c18657af.webp", "2776887aaf7f668ad89c701c20bdea8e.webp", "9e607418678f2becf25fb1ad574d5204.webp", "21d0ddf4b0824733db27df3000b59509.webp", "d30f332dec9671b9acd10cd54bcb916a.webp", "fe51d317a65046af042542cc92f38c62.webp", "25c32e74a4cfd366748ea7520eab2f5f.webp", "7525f4222c1efc94819de0eda4aa8857.webp", "1ca38c00f410299be0464b4efa647ecf.webp", "8ce44a0ab2b6c0c9ccb27b0378077b3f.webp", "9a0fd9ca35d31f7f31b00ec833d75f58.webp", "e188fa7633008c1ababb84547c682760.webp", "e8e9f977bbddaf17e4667ec53df417c9.webp", "0e8b77ff816951528c767ff28d204643.webp", "03f4b0741a27e3299b495c181b1b4cec.webp", "678eeba40a0b8f2b7fadad73420ab64f.webp", "b49f02ee3a85d4dd2d611275294e1979.webp", "5f61266276df6f5178d3094cc7d637cb.webp", "a0a28b281d284be2904bd7c87f59e8e5.webp", "261f10f913260dfa42a90e20c1e33f50.webp", "e13bad042efe80b80d2da38bb80bad1f.webp", "2b301a1d3b1c3bcfc1e72a7d34476c3e.webp", "4b6e0d7fa481e4475c4cf7359f42cf60.webp", "f25fe4dbbea03e36c495ddb818c09fad.webp"]},
+ {k:'pair',lab:'Cover',h:'표지',c:'가장 상징적인 김덕령 장군의 도포를 표지로 하고, 소매가 잘 보이도록 3분의 1 지점에 배치했다.',rows:[['xp44_0','표지 목업',[R('xp45_0','표지'),R('xp45_1','표지 — 펼침')]]]},
+ {k:'reveal',lab:'Inner pages',h:'내지',pts:[],i:['xp46_0','xp46_1','xp46_2','xp46_3'],caps:['장 표지','복식 정보','도식','서문']}]
+};
+
+NS['buddha']=[
+ {k:'hero',i:'bu0'},
+ {k:'vid',lab:'Film',h:'AI 영상 — BuDDha',c:'BuDDha 선글라스를 착용한 장면을 AI 영상으로 만들었다.',i:[['assets/fc7cd84d43a2be09a88e2b97eb0c41d1.mp4','BuDDha — AI 영상','assets/c2698d18fd4ffa8d019b6cb34fc0b869.jpg',1]]},
+ {k:'story',lab:'Story',concept:'아시아의 색채를 선글라스와 믹스매치해 기묘한 효과를 내고자 한 디자인. 이마의 점에 모인 차크라의 기운이 눈을 통해 전달되는 모습을 형상화하고, 둥근 와이어 메탈로 광명의 띠를 표현했다.',logline:'이마에 모인 빛이 눈을 통해 흘러나온다.',kw:[],spec:[['구분','Sunglasses 3D design 02 · 개인 작업 · 2023'],['컨셉','아시아리즘 · 붓다 — 차크라, 눈, 광명'],['소재','반투명 · 불투명 블랙 플라스틱 프레임 · 폴리카보네이트 렌즈 · 메탈 와이어'],['착용 이미지','의뭉스러움']]},
+ {k:'pair',lab:'Process',h:'Moodboard → Sketch',ta:'무드보드 · Mood',tb:'스케치 · Sketch',c:'불상과 고글형 선글라스를 겹쳐 본 무드보드에서 프레임 라인을 뽑아냈다.',rows:[['bu1','Design concept moodboard',[R('bu2','Frame sketches')]]]},
+ {k:'pair',lab:'Process',h:'Sketch development',ta:'얼굴 위 스케치 · Fit',tb:'형태 발전 · Iteration',c:'얼굴 위에 프레임 라인을 먼저 그려 착용 비율을 잡고, 브릿지·브로우 바·와이어 템플을 바꿔 가며 형태를 여러 번 발전시켰다. (Illustrator 작업 파일)',rows:[['bsk1','Face fit sketch',[R('bsk2','Frame iterations')]]]},
+ {k:'wide',lab:'Product',h:'3D render',c:'그린 렌즈와 레드 렌즈 두 가지 컬러. 블랙 바와 와이어 템플이 광명의 띠처럼 얼굴을 가로지른다.',i:[R('bu4','Green · Red lens')]},
+ {k:'x',lab:'3D',b:{k:'model',h:'3D model',c:'Blender 원본에서 선글라스만 꺼내 웹용 3D로 옮겼다. 그린 렌즈, 블랙 바, 와이어 템플. 드래그로 돌리고 스크롤·핀치로 확대할 수 있다.',src:'assets/f31a78aac941b3dc08611c3074886872.glb',poster:'bu4',v:[['3/4','25deg 75deg auto'],['정면','0deg 85deg auto'],['측면','90deg 80deg auto'],['탑뷰','0deg 10deg auto']]}},
+ {k:'scrub',lab:'Scene',h:'Falling scene',c:'블랙 바 선글라스를 쓴 캐릭터가 하늘에서 떨어지는 장면. 스크롤로 프레임을 넘겨 보세요.',i:['ic10','ic12','ic13','ic14','ic16']},
+ {k:'wide',lab:'Final look',h:'On Buddha',c:'불상 두상에 씌운 착용 렌더.',i:[R('bu3','Buddha head — 4 views')]}];
+NS['bold-metal']=[
+ {k:'hero',i:'bm0'},
+ {k:'story',lab:'Story',concept:'젠틀몬스터 볼드 컬렉션의 브리 스타일을 재해석했다. 사이버틱한 메탈과 요철 있는 플라스틱을 결합하는 등 소재의 특성에 초점을 맞춰 실험한 디자인.',logline:'녹아내린 메탈, 외계인의 눈.',kw:[],spec:[['구분','Sunglasses 3D design 03 · 개인 작업 · 2023'],['컨셉','볼드 컬렉션 · 퓨처리즘 — 메탈릭, 멜팅, 에일리언 눈의 크기'],['소재','요철 플라스틱 프레임 · 폴리카보네이트 렌즈 · 메탈 프레임 디테일'],['착용 이미지','기묘함']]},
+ {k:'pair',lab:'Process',h:'Moodboard → Sketch',ta:'무드보드 · Mood',tb:'스케치 · Sketch',c:'크롬 반사와 사이버 캐릭터 레퍼런스에서 둥글게 흘러내리는 프레임을 그렸다.',rows:[['bm1','Design concept moodboard',[R('bm2','Sketch · Chrome reference')]]]},
+ {k:'wide',lab:'Product',h:'3D render',c:'요철 플라스틱과 녹아내린 듯한 메탈 디테일.',i:[R('bm3','Bold Metal — 4 angles')]},
+ {k:'reveal',lab:'Scene',h:'Scene render',pts:[['Background','하늘·잔디 배경을 따로 렌더해 합성'],['Lens','어안 렌즈로 렌즈 질감을 강조']],i:['ic03','ic08','icefish'],caps:['Grass scene','Grass scene — 세로','Fisheye render']},
+ {k:'wide',lab:'Final look',h:'Wearing',c:'마네킹 두상 착용 렌더.',i:[R('bm4','Front · Side')]}];
+NS['re-project']=[
+ {k:'hero',i:'nre3'},
+ {k:'story',lab:'Story',concept:'전통 복식을 사이버펑크와 앤드로지너스 무드로 다시 읽은 한복 리디자인. 현대복식·복원복식·응용복식 세 갈래로 전통의 형태를 지금의 옷으로 옮겼다.',logline:'한복의 선과 여밈을 지금의 몸과 거리 위로 데려온다.',kw:[],spec:[['프로젝트','동구청 상생비상 프로젝트 · 2021'],['팀','예수린붓다 대표 · 김나라연 × 정인순 명장'],['키워드','Hanbok · Modern · Redesign']]},
+ {k:'pair',lab:'Process',h:'Illustration → Look',ta:'디자인 · Design',tb:'결과 · Result',c:'디자인화로 잡은 실루엣과 색이 실제 착장으로 이어진다.',rows:[['nre0','Design illustration',[R('nre1','Look — 소매와 매듭'),R('nre2','Look — 도포 실루엣')]]]},
+ {k:'line',lab:'Final look',h:'Lookbook',c:'현대복식, 복원복식, 응용복식을 한 무드로 촬영한 룩북.',i:['nre3','nre1','nre2','nre4'],photo:1},
+ {k:'book',lab:'Book',h:'도록 — 2021 RE:PROJECT',c:'표지와 내지 34쪽을 실제 책처럼 넘겨 볼 수 있다. Leather suit, Striped brown suit, 응용복식, 복원복식(고려복식 · 영조대왕 도포)까지 한 권에 담았다.',pages:["1da2964508e2367f60c622f82b8fcd87.webp", "9a84941d0c98071713e915d5c9d8831e.webp", "3377c3647bddbe4ce4c19093f1f261b8.webp", "724159449c64fb2c8746713b3ec0c4e6.webp", "3f7ff00d075db075c3c30d5247ddf69c.webp", "0ac49522d122cc18e6ffb01b04d1aead.webp", "5230711a5d85040a46a2a0d54d436d59.webp", "47587be7b5e23142f481b0a7bd3375c0.webp", "ce2e447a7a7734836f90e4f42c1fc2a7.webp", "c47ca72e0f93cca2d98834ac2fa7e35e.webp", "4d849a35ef0d431106bab42056b60d26.webp", "d544135ff799ac38eedb4d65fd38a29f.webp", "563fb0801d387b8e5b3460158ccf9701.webp", "eff9c10f8eb5486b08b7bf1398701703.webp", "5b84b10031c8d591e848aa2bb980d284.webp", "da86f21291a6dea80b7e729a45f654ce.webp", "2debe2d72fbac6853918d04ae477429b.webp", "e8dd2b2449388332bee2017e2407b588.webp", "f11589bd3a0189f155af62e7f5ba0e0f.webp", "68b2c3356b8b70b163bbc40e3c7586df.webp", "5cd0410f0c3315cf06c5e3761d56ca52.webp", "3f6cec3da8fe9857171a4dbf6668859f.webp", "3dd117d988593709578f6b1248c88d37.webp", "1507731cc921c00222d669ffe2d0c32f.webp", "1300c5ce4b3e4756595e56951c265c23.webp", "210022343face3f023b811cb3cd89c92.webp", "2d7aeea005d3e473d5e1d733c1e040e8.webp", "fe2ab18b0be464ced84f25b3282c6c23.webp", "1d93cf64ac8c7b90e99dcefbba9fae26.webp", "d028a2459e5a05fe0449ec904c397c6d.webp", "ea145edebbaa74f606fe960e341c8d86.webp", "8afe707bed5389b51548f3cfea6b6066.webp", "bb650e78320eda8db4049329b3f33e80.webp", "44f16cceaef667df0975878b051a6ec7.webp", "202c79737774e6bd3db0bb86152eb942.webp", "858975ab37b0d852249c8e09bb943c51.webp"]}];
+NS['life-and-death']=[
+ {k:'hero',i:'nld0'},
+ {k:'story',lab:'Story',concept:'뼈, 근육, 심장 — 몸의 안쪽을 옷의 바깥으로 꺼낸 졸업작품. 아방가르드와 가벼운 그로테스크 사이에서 삶과 죽음을 흑과 백으로 나눴다.',logline:'옷이 피부가 되고, 피부가 뼈가 된다.',kw:[],spec:[['구분','졸업작품 · 2017'],['키워드','Black · White · Body · Human'],['소재','뼈 모티브 구조물 · 근육 레더 · 심장 PVC']]},
+ {k:'pair',lab:'Process',h:'Concept → Flat',ta:'디자인 · Design',tb:'결과 · Result',c:'콘셉트 일러스트와 도식화로 구조를 먼저 정리했다.',rows:[['nld2','Concept illustration',[R('nld3','Flat — 앞 · 뒤')]]]},
+ {k:'line',lab:'Final look',h:'Photo',c:'흑백의 뼈 구조 의상과 반투명 PVC 심장 의상.',i:['nld0','ngrad0','nld1','ngrad1'],photo:1}];
+NS['new-g']=[
+ {k:'hero',i:'nng1'},
+ {k:'story',lab:'Story',concept:'새로운 세대를 위한 퓨처리즘 3D 의상. 체온과 심박을 재는 센서를 옷에 넣어 블루투스로 연결하는 웨어러블을 상상했다.',logline:'입는 순간 몸의 신호를 읽는 옷.',kw:[],spec:[['대회','제10회 국제 디지털 패션 콘테스트 · 2021'],['키워드','3D · Futurism · New generation'],['디테일','래글런 터치센서 소매 · 스트레치 베스트 · 조거 팬츠']]},
+ {k:'pair',lab:'Process',h:'Design → 3D',ta:'디자인 · Design',tb:'결과 · Result',c:'디자인화의 센서 위치와 색을 CLO 3D 아바타 위에 그대로 옮겼다.',rows:[['nng0','Design illustration',[R('nng3','3D — Side detail')]]]},
+ {k:'line',lab:'Final look',h:'3D render',c:'정면과 후면 렌더.',i:['nng1','nng2','nng3'],photo:1}];
+NS['universal-design']=[
+ {k:'hero',i:'nud0'},
+ {k:'story',lab:'Story',concept:'시각장애인도 혼자 입고 고를 수 있는 옷. 앞뒤 구분 없이 입는 리버시블 구조와 점자 태그로 접근성을 디자인했다.',logline:'보지 않아도 알 수 있는 옷.',kw:[],spec:[['프로젝트','광주디자인진흥원 · 2020'],['브랜드','MAL MAL MAL'],['키워드','Reversible · Braille tags']]},
+ {k:'pair',lab:'Process',h:'Flat → Garment',ta:'디자인 · Design',tb:'결과 · Result',c:'바이어스 리버시블 상의, 점자 디테일과 허리 벨트, 밑단 여밈의 리버시블 셔츠.',rows:[['nud3','Flat',[R('nud1','Braille detail')]]]},
+ {k:'line',lab:'Final look',h:'Garments',c:'실제 제작한 의상.',i:['nud0','nud2','nud1'],photo:1}];
+const _ins=(k,c)=>NS[k].splice(1,0,c);
+_ins('hohwan-mama',{k:'vid',lab:'Film',h:'본편 영상',c:'문화PD 5회차 최종본. 소리를 켜려면 영상의 음량 버튼을 누르세요.',i:[['assets/4c033329bc36fbed2c2f048663c19edf.mp4','호환마마 — 최종본','assets/dd6952cbba24390a9d9bb049e98b7a32.jpg',1]]});
+NS['hohwan-mama'].push({k:'reveal',lab:'Scenes',h:'Key scenes',pts:[['탐욕의 얼굴','붉은색과 흑백의 대비로 공포가 커지는 장면들']],i:['nhm0','nhm1','nhm2','nhm3','nhm4'],caps:['궁궐과 붉은 달','짐승의 얼굴','탐욕','호랑이','웃는 그림자']},{k:'wide',lab:'Making',h:'Editing',c:'편집 타임라인.',i:[R('nhm5','편집 작업 화면')]});
+_ins('light-makers',{k:'vid',lab:'Film',h:'본편 영상',c:'을지로 미디어 상영 최종본. 소리를 켜려면 영상의 음량 버튼을 누르세요.',i:[['assets/a3fe6c4b3e7bc76400be33032560973e.mp4','The Light Makers — 최종본','assets/4a10e77b91061eb117ef2c41fa688aa0.jpg',1]]});
+NS['light-makers'].push({k:'reveal',lab:'Scenes',h:'Key scenes',pts:[['작업실','불빛과 쇳가루 속에서 로봇이 완성된다']],i:['nlm0','nlm1','nlm3'],caps:['을지로 작업실','용접','완성된 로봇']});
+NS['last-job'].push({k:'reveal',lab:'Scenes',h:'Key scenes',pts:[['2156년','기계가 밥을 짓는 시대, 마지막 장인의 한 그릇']],i:['njob0','njob1','njob2','njob3'],caps:['2156년 도시','가마솥 앞 장인','한 숟가락','시식']});
+NS['little-prince'].push({k:'reveal',lab:'Scenes',h:'Key scenes',pts:[],i:['nlp0','nlp1'],caps:['별 아래 어린왕자','빛을 담은 손']},{k:'line',lab:'On site',h:'현장 상영',c:'시흥 거북섬 현장 상영.',i:['nlp2','nlp3'],photo:1});
+NS['liberation-80'].push({k:'reveal',lab:'Scenes',h:'Key scenes',pts:[['기록되지 않은 이름','흑백 사료와 AI 장면을 겹쳐 침묵을 그렸다']],i:['ngb800','ngb801','ngb802'],caps:['감옥의 창','철창','사진 속 이름들']},{k:'wide',lab:'Making',h:'Storyboard',c:'S#01 콘티.',i:[R('ngb803','S#01 콘티')]});
+NS['talk-to-me'].push({k:'reveal',lab:'Scenes',h:'Key scenes',pts:[],i:['nttm1','nttm2','nttm4'],caps:['붉은 눈','의식','체포']},{k:'wide',lab:'Making',h:'Storyboard',c:'콘티.',i:[R('nttm0','콘티')]});
+NS['ieodo'].push({k:'reveal',lab:'Scenes',h:'Key scenes',pts:[],i:['nied0','nied1','nied2'],caps:['이어도의 여인','눈','검은 손']},{k:'wide',lab:'Character',h:'Character board',c:'하린 캐릭터 보드.',i:[R('nied3','하린')]});
+
+
+_ins('liberation-80',{k:'vid',lab:'Film',h:'본편 영상',c:'광복 80주년 문화PD 최종본. 소리를 켜려면 영상의 음량 버튼을 누르세요.',i:[['assets/138a33bdd451101198f7f3661dfc80df.mp4','광복 80주년 — 최종본','assets/8b42f745f51aa34d2143d32296b02c9f.jpg',1]]});
+
+NS['second-skin']=[
+ {k:'hero',i:'assets/624e0de904314510a111fb66b575b27b.webp'},
+ {k:'story',lab:'Story',concept:'버려지는 유기적 부산물(달걀 껍데기, 해조류, 젤라틴, 콤부차 스코비)로 바이오 폴리머를 합성하고 물성을 분석해, 옷과 공간의 ‘두 번째 피부’가 될 지속가능한 소재를 연구했다.',logline:'에너지를 쓰고 버리는 대신, 남은 것으로 새로운 피부를 짠다.',kw:['Bio art','Bio-material','Sustainable','Bio-fabric'],spec:[['지원','서울대학교 문화예술원 · 서울문화재단 리서치 지원사업 「에너지로 예술하기」'],['구분','Solo · 공동 연구원'],['역할','콘텐츠 제작 · 아카이빙'],['기간','2025.09 – 2026.01'],['주제','유기적 부산물을 활용한 바이오 폴리머 합성 및 물성 분석']]},
+ {k:'book',lab:'Brochure',h:'연구 브로슈어 — 유기적 부산물을 활용한 바이오 폴리머',ar:1.4204,mw:1200,c:'A5 연구 브로슈어 20쪽을 책처럼 넘겨 볼 수 있다. SCOBY 레더, 알지네이트·달걀 껍데기 복합재, 한천과 젤라틴 바이오 플라스틱의 배합과 물성 데이터를 정리했다.',pages:["64b1dec532aed9d683008cba2f916bb9.webp", "4b853ca8286e8da28056966c3aae230b.webp", "a2ae6b269d0057ba8d25d5df37c60934.webp", "f26fd241fc60c13216902e5b56bf3d12.webp", "b3a88cf93d2579efd2f8b92085cc2200.webp", "7135ee1716454c03ed7f650b15aa273a.webp", "9417261732ba7da0dff5a443272c7171.webp", "525cb1813a4ba2714ad5afe57528932a.webp", "82fc320d6161a98ee20d30f87e6ecbc1.webp", "6f7279d3d7ce2a5c36108d3e2b635cc3.webp", "176600347301c88d235168136bccef11.webp", "27adcf6996ae68b5c83ed3f298254154.webp", "8e5943a81d27429916790b0a140dcde0.webp", "e8f8d3972a6ad397e5a3a1eafd3a0a9e.webp", "9831b8a6bd8cfd659e2372e32eb8decc.webp", "4f19fc8c9eca117243a7e408bc00497e.webp", "6df161ccbef0e763a29d91e9a383634d.webp", "bdbb75ca6b4a118535861a12dc9715f7.webp", "ff0cf9e6e6ead9ae332fbea60d776f08.webp", "7037b59bdac670fe494d0efeb228c0c3.webp"]},
+ {k:'reveal',lab:'Lab',h:'배양과 관찰',pts:[['Culture','배지를 만들고 미생물을 배양 접시에서 길렀다.'],['Microscope','실체 현미경과 광학 현미경으로 성장 과정을 기록했다.']],i:["assets/bf2595e528d1e30b8858fc409e0505e2.webp", "assets/ba7b24c4531374a60601b30db8271bf9.webp", "assets/9d0917b1e69a2cf76ce42415f492632d.webp", "assets/3843dd68a3a3099d2d120288d56aaa93.webp", "assets/7ff80b8b9d344ca33b648a761a6c6342.webp", "assets/04ae60286233b253ef48edb830e9ca3b.webp"],caps:['배지 준비','배양 접시','배양 접시','실체 현미경 관찰','현미경 관찰','현미경 관찰']},
+ {k:'grow',lab:'Material',h:'바이오 플라스틱 샘플',c:'알지네이트·달걀 껍데기 복합재, 한천, 젤라틴, 그리고 콤부차 스코비 레더. 배합을 바꿔 가며 굳히고 말려 두께, 유연성, 질감을 비교했다.',i:["assets/ea82ce42285d18c78dd389890cedd188.webp", "assets/f73d812bfb29209ea88a4c65607e5831.webp", "assets/ab3f7b90351c6634db1e0caeb5b07857.webp", "assets/1d6522c43b9bc85f87ca6678923e84ce.webp", "assets/11b2a533711eddc09c8f3dceefa76594.webp", "assets/bb924af6a05ac9c8ab5d015e9e4c1121.webp", "assets/60f36a759efa5f846d29c45a7ce8b322.webp", "assets/1a47959fc3f888059c9ca5d165befd1e.webp", "assets/b7bbf8a4be62914365b88a4e739aea12.webp"],caps:['알지네이트·달걀 껍데기 + 젤라틴','젤라틴 바이오 플라스틱','알지네이트·달걀 껍데기 복합재','알지네이트·달걀 껍데기 복합재','알지네이트·달걀 껍데기·한천','건조된 복합재','젤라틴 바이오 플라스틱','한천 바이오 플라스틱','콤부차 스코비 배양']},
+ {k:'book',lab:'Midterm',h:'중간발표 — Second Skin',ar:3.5556,mw:1600,c:'Research Overview, Process & Test, Material Study & Experiment, Vision & Final Goal로 이어지는 중간발표 자료 35장.',pages:["8d27668af23b226e5fbb35ce96be01ef.webp", "00b3708391e644f4b376051f22a359b3.webp", "c198a74564c7322eb8977691502980bb.webp", "603b21f6a08ad2a3ee37573985a38a03.webp", "05cc5b15a5be19cdd7e79c91e4d2aae9.webp", "45036342ab916908566ff2ba2ab1b627.webp", "a690516982613e2b7cab65401357aba4.webp", "9fb6a91be3dad4e9cc05626b8c966c5e.webp", "b130635828005883f70b7f87f1c474e9.webp", "c373aa8a5fc0c26f029add04d0bb8abb.webp", "02b12a2bb237019951cd05793635075d.webp", "339a179568e2308959d0b97a22ed79c8.webp", "2ae3372345cc4e71aa9064da75397fbe.webp", "150aba13c9f7a0212130f6e59f3a2a08.webp", "93765509326b00b9558b193f3234abff.webp", "ac74f26009f3fe165c4719fb4749f7d6.webp", "38008c7a394b4e18e39063447bcead05.webp", "109b981c6859f85e19a231b2e971033d.webp", "227f2a062ca3c655da4673d14688b627.webp", "023b4f9f0e520b792c62a833204739b3.webp", "2dc84f5e1f3bab22e34f6320468c9cf3.webp", "c0e016010dacc68871c4d80969fbd612.webp", "ae5ed3de3a3397f80908a4dfed764471.webp", "46b846c7ddc277b22462481a5d445bee.webp", "60b278df19e446d91170b65626236c40.webp", "feef3ed67b46d9b4859aabf868d6c18a.webp", "84cb492ad5683a955fb9996888dd7a8e.webp", "ee4f242798bd3159437e007d35989ca8.webp", "152d5c055abac9ce6f49cd4820e87f0f.webp", "b90b634ee8cf3c83352508b041ba8da0.webp", "a68b5df162bc35e5c63dc2da85c2df55.webp", "9ee510e718ee15a8a8d223488e121697.webp", "95ebc8572eb75a4e2501c8e64749ec0d.webp", "5f228df4ceb15147a24ec4cd65eeeaa3.webp", "4bda28c203b1fbcd905783fb3d82437c.webp", "ec9bf299666fb3003dfcfdb08eccf1e6.webp"]},
+ {k:'wide',lab:'Ideation',h:'Ideation board',c:'Weaving the Energy 아이디에이션 보드. 소재 연구가 웨어러블과 공간 설치로 확장되는 흐름을 정리했다.',i:[R('assets/d71e1871c5c73c3c47cb20f09cce01de.webp','Weaving the Energy — Ideation board')]},
+ {k:'reveal',lab:'Exhibition',h:'전시 시뮬레이션',pts:[['Plan','바이오 소재 샘플과 영상 아카이브를 배치한 전시 공간 구상 (AI 생성 시뮬레이션 이미지)']],i:["assets/624e0de904314510a111fb66b575b27b.webp", "assets/3a62b40382394d98d6e3dcf189b3627f.webp"],caps:['전시 공간 렌더 — 시뮬레이션','전시 평면 — 시뮬레이션']}];
+_ins('last-job',{k:'vid',lab:'Film',h:'본편 영상 — 2156년, 밥벌이',c:'햇반 30주년 AI 영상 공모전 출품작 본편. 소리를 켜려면 영상의 음량 버튼을 누르세요.',i:[['assets/8b217efb281ac82995a9759dfab16182.mp4','2156년, 밥벌이 — 본편','assets/fe3dc9fe1d24a1382e48488996ef8e6e.jpg',1]]});
+_ins('ieodo',{k:'vid',lab:'Film',h:'본편 영상 — IEODO',c:'NCA 2기 모듈 이머시브 공간 영상. 소리를 켜려면 영상의 음량 버튼을 누르세요.',i:[['assets/c8202cd785f61ff229177ddc61282c5f.mp4','IEODO — 이머시브 공간 영상','assets/78a85be7b54d416a2f7b13b18616308a.jpg',1]]});
+_ins('three-signals',{k:'vid',lab:'Film',h:'본편 영상 — 3 Times Signals',c:'NCA 2기 모듈 이머시브 공간 영상. 소리를 켜려면 영상의 음량 버튼을 누르세요.',i:[['assets/a519862d9aafe1fd746ca9272bab7878.mp4','3 Times Signals — 이머시브 공간 영상','assets/eb7b1d964366a4f538cdaac7370ce287.jpg',1]]});
+_ins('little-prince',{k:'vid',lab:'Film',h:'본편 영상 — 어린왕자',c:'시화호와 거북섬을 어린왕자의 시선으로 따라가는 애니메이션 본편. 소리를 켜려면 영상의 음량 버튼을 누르세요.',i:[['assets/8bd0b295b1a6aa5fa07e210f0124ef2e.mp4','어린왕자 — 본편','assets/2abb5c79f8c140baec8ddd44f7f99a6b.jpg',1]]});
+
+NS['ebs-ai']=[
+ {k:'hero',i:'assets/126079a17c1fe493c585b5b3e8b4cda6.webp'},
+ {k:'story',lab:'Story',concept:'EBS 콘텐츠사업기획부에서 AI로 기획·제작한 영상들. 시인 박인환을 알리는 뮤직비디오와, AI 기반 초단편 제품 광고·브랜딩 영상 파일럿을 만들었다.',logline:'AI로 짧고 강한 한 장면을 만든다 — 시인의 시대부터 오늘의 식탁까지.',kw:['AI film','AI advertising','Branding','Short-form'],spec:[['소속','EBS 한국교육방송공사 · 콘텐츠사업기획부'],['역할','AI 콘텐츠 기획 · 제작 · 디렉팅'],['결과물','박인환 「목마와 숙녀」 뮤직비디오 · AI 광고 파일럿 2편'],['연도','2026']]},
+ {k:'vid',lab:'Poet MV',h:'박인환 — 목마와 숙녀',c:'시인 박인환을 알리기 위해 제작한 뮤직비디오. EBS 공식 채널에 업로드되었다. YouTube Shorts 링크는 위쪽 버튼. 소리를 켜려면 영상의 음량 버튼을 누르세요.',i:[['assets/fadfb1386b48dc08c175b5443457b75d.mp4','박인환 — 목마와 숙녀','assets/bda96654c625329852b6f283761afb3b.jpg',1]]},
+ {k:'line',lab:'Key visual',h:'박인환의 시와 상징',c:'박인환의 시와 그를 상징하는 물건들 — 바, 위스키, 만년필, 마리서사, 그리고 노래하는 여인 — 로 세로 화면을 채웠다. 누르면 크게 볼 수 있다.',i:["assets/3f3b4fbf891a84371fe584d55f93d53d.webp", "assets/bfc05924963c79f86fb88ea89724108b.webp", "assets/217d86df099adb9dfb8130c3be0bf4ad.webp", "assets/9d52b852363a9c32b0b590efb4cfaea8.webp", "assets/5b371927ceb618b4be96a3bb17608784.webp", "assets/1f48e4cf11115e169696b6c9712cd40a.webp"],photo:1},
+ {k:'vid',lab:'AI AD pilot',h:'AI 광고 파일럿',c:'AI 기반 5초 초단편 제품 광고·브랜딩 영상 파일럿. 「추억의 베이컨 칩」은 태국 광고 스타일의 코믹한 반전을 테스팅 한 후, 「골라듄몰 레스토랑」은 EBS 골라듄몰로 주문한 음식만으로 레스토랑급 식탁을 연출했다. 소리를 켜려면 영상의 음량 버튼을 누르세요.',i:[['assets/915d61926678cebd2eaee81a24034e06.mp4','추억의 베이컨 칩 — 태국 광고 스타일','assets/d45f06170e4aa10389a2486ac4f21ac7.jpg',1],['assets/21dde233b9bcc538154ea0d4058f171b.mp4','골라듄몰 레스토랑','assets/630e89b7a635a9d2b97afa01751763ec.jpg',1]]},
+ {k:'book',lab:'Proposal',h:'기획안 — Thai Style Advertisement',ar:3.5556,mw:1600,c:'베이컨 칩 광고 파일럿 기획안 23쪽. 시장 변화와 트렌드 리서치, 타깃, 페인 포인트, 레퍼런스, 키 메시지, 비주얼 스타일, 제작 과정과 타임라인을 담았다.',pages:["c6884d05e0c38e7bd70c444c1b8fd442.webp", "d52f224a005e5721b5f6b2666ad2e217.webp", "100d684b0d0a7c4ee521432e69f24144.webp", "07c21f3e48703554480d3bee64485516.webp", "9c408d909bdf720a4a7bf937f0aac80a.webp", "b3ada4327c3bb20ea3b5176c2283c22e.webp", "e7152785b3d57cade3f7a3a8800a921d.webp", "fc6a01890f2aa6f87e64aec0651159f9.webp", "9cec669a3c7dfe9107be4e8510a9aeb1.webp", "51cd9279f6e703bf8ed16c863571e405.webp", "3c777c6312bf3c627a3b3e44276ee2c6.webp", "3881da6eb11f1b3209f2993fbd9fc6f1.webp", "c222ce30955036b8f19994ab2b5938d2.webp", "6be67bd73c27c0f8bc762ad12b528f14.webp", "b513e4995d979f79d84f1b50edbb7fa2.webp", "d061a1162da7cc242d207a5d55080fa4.webp", "0ca93bc6287109f2e9f9883285d248e8.webp", "3092c1fc3da32b4640b37dc56487bad2.webp", "5ab42c8b34b204d40c1311d92030df8e.webp", "5a1546c9a7cf309638d57d1108ceba1e.webp", "0a7340f99d3838dc4c08e3a24978e6a7.webp", "c73368c6e699f3fc6c1b5f1d839885c6.webp", "171e2e87dc95c8a2fccfbd7d0ebe394a.webp", ""]},
+ {k:'grow',lab:'Scenes',h:'씬 제작 — 추억의 베이컨 칩',c:'씬 단위로 생성하고 다듬은 키 프레임. 길에 떨어진 과자 봉지에서 어린 시절의 황금 들판으로 넘어가는 반전 구조.',i:["assets/0580747f3db9855e0ce087b0ae64db98.webp", "assets/bdae7eff9b835725256596553aa64280.webp", "assets/897f9d13b4d3fefe613482ba042924a1.webp", "assets/4c908cfb4f804017c39c8b114940583c.webp", "assets/17e63c42d7f008d44c22a2b386eb7bfd.webp", "assets/300a147f97c66f9075a52b882708ef7b.webp", "assets/eedd08b4b3c7783c6806fe1dd367a756.webp", "assets/b02a0f0351d64aefa642c51547aa197f.webp", "assets/6c971b7df86aa8a06b9817f516be4bbc.webp", "assets/408ec2a099e851e86b31a39a31afffca.webp", "assets/aa9f1115941177b2cf0b0d2c95cc05f5.webp", "assets/f9e14e96697fd0cd2251918784dacdd0.webp", "assets/4dc9ca7e0309bc325f9872ebf0089e40.webp", "assets/10b1647c4e7c66a6799e583a98f1d7a0.webp", "assets/85bd5ee5fe34a3bc6e057a4c7143d65d.webp"]}];
+
+{const pk=P.find(p=>p.id==='package');const m2=pk.pj.splice(1,1)[0];pk.pj[0].t="Fashion brand ‘MIU MIU’";pk.pj[0].s='Cosmetic · Suncream package design';pk.pj[0].d+=' '+m2.d;}
+{const d3=P.find(p=>p.id==='3d');d3.name='3D & Fashion Design';d3.ko='3D · 패션 디자인';d3.kw+=' · Hanbok · Wearable · Universal';d3.pj[3].y=2023;d3.pj[3].s='Sunglasses 3D design 01';d3.pj.splice(4,0,{t:"‘BuDDha’",s:'Sunglasses 3D design 02',m:'개인 작업',y:2023,kw:['Gentle Monster','Buddha','Texture'],d:'아시아의 색채를 선글라스와 믹스매치한 디자인. 이마의 점에 모인 차크라의 기운이 눈을 통해 전달되는 모습을 둥근 와이어 메탈의 광명의 띠로 표현했다.',n:[['Concept','아시아리즘 · 붓다']],l:[],p:[],x:[]},{t:"‘Bold Metal’",s:'Sunglasses 3D design 03',m:'개인 작업',y:2023,kw:['Gentle Monster','Metal','Texture'],d:'젠틀몬스터 볼드 컬렉션의 브리 스타일을 재해석. 사이버틱한 메탈과 요철 플라스틱을 결합하는 소재 실험.',n:[['Concept','볼드 컬렉션 · 퓨처리즘']],l:[],p:[],x:[]});d3.pj.push(
+{t:"‘Re: Project’",s:'Hanbok redesign · 상생비상 프로젝트',m:'동구청 상생비상 프로젝트 · 예수린붓다',y:2021,kw:['Hanbok','Modern','Redesign'],d:'정인순 명장과 협업한 한복 리디자인. 사이버펑크와 앤드로지너스 무드로 현대복식(스트라이프·레더 수트), 복원복식(고려복식, 영조대왕 도포), 응용복식(전주한지대전)을 구성했다.',n:[['팀','예수린붓다 대표 · 김나라연 × 정인순 명장'],['Concept','Cyberpunk & Androgynous']],l:[],p:[],x:[]},
+{t:"‘Life and Death’",s:'Graduation collection',m:'졸업작품',y:2017,kw:['Black','White','Body','Human'],d:'뼈, 근육, 심장을 옷의 구조로 옮긴 졸업작품. 뼈 모티브 의상, 근육 레더, 심장 PVC로 삶과 죽음을 흑과 백으로 표현했다.',n:[['Concept','Avant-garde & light grotesque']],l:[],p:[],x:[]},
+{t:"‘NEW G’",s:'3D digital fashion',m:'제10회 국제 디지털 패션 콘테스트',y:2021,kw:['3D','Futurism','New generation'],d:'체온·심박 센서를 블루투스로 연결하는 웨어러블을 상상한 퓨처리즘 3D 의상. 래글런 터치센서 소매, 스트레치 베스트, 조거 팬츠.',n:[['Tools','3D CLO']],l:[],p:[],x:[]},
+{t:"‘Universal Design’",s:'Brand MAL MAL MAL',m:'광주디자인진흥원',y:2020,kw:['Reversible','Braille'],d:'리버시블 구조와 점자 태그로 시각장애인도 스스로 고르고 입을 수 있도록 한 유니버설 디자인 의상.',n:[['Detail','바이어스 리버시블 · 점자 디테일과 허리 벨트 · 밑단 여밈 리버시블 셔츠']],l:[],p:[],x:[]});}
+{const im=P.find(p=>p.id==='immersive');im.pj.push({t:"‘Second Skin’ — Weaving the Energy",s:'Bio art · Bio-material research',m:'서울대학교 문화예술원·서울문화재단 리서치 지원사업 · Solo · 공동 연구원',y:2026,kw:['Bio-material','SCOBY','Bioplastic','Archive'],d:'「에너지로 예술하기」 리서치 지원사업에서 유기적 부산물로 바이오 폴리머를 합성하고 물성을 분석한 연구. 콘텐츠 제작과 아카이빙을 맡았다.',n:[['Role','콘텐츠 제작 · 아카이빙'],['Period','2025.09 – 2026.01']],l:[['Website','https://www.project-weaving-energy.website/'],['YouTube','https://youtu.be/ZENHVsmxmz0']],p:[],x:[]});}
+{const ai=P.find(p=>p.id==='ai');ai.pj.splice(0,0,{t:"EBS AI",s:'AI ad pilot · Poet music video',m:'EBS 한국교육방송공사 · 콘텐츠사업기획부',y:2026,kw:['AI film','AI advertising','Branding'],d:'EBS 콘텐츠사업기획부에서 기획·제작한 AI 영상. 박인환 시인 홍보 뮤직비디오(공식 채널 업로드)와 AI 기반 초단편 제품 광고·브랜딩 영상 파일럿.',n:[['Role','AI 콘텐츠 기획 · 제작 · 디렉팅'],['Output','뮤직비디오 · 광고 파일럿 2편']],l:[['YouTube — 박인환 「목마와 숙녀」','https://www.youtube.com/shorts/JsxEX_OkZlo']],p:[],x:[]});}
+P.forEach(p=>p.pj.forEach((j,i)=>{j.id=IDS[p.id][i];j.st=NS[j.id];j.x=[];j.p=[COVER[j.id]];j.st.forEach(c=>{if(c.k==='x'&&c.b.src==='MODEL')c.b.src=MODEL})}));
+const PJ={};P.forEach(p=>p.pj.forEach((j,i)=>{PJ[j.id]={j,p,i}}));
 const all=[];P.forEach(p=>p.pj.forEach((j,i)=>all.push({...j,part:p,i})));
 
 document.getElementById('mlist').innerHTML=[['home','Index','00','#f1efe9'],...P.map(p=>[p.id,p.name,p.no,p.c]),['about','Profile','08','#f1efe9']].map(([h,n,no,c])=>`<li><a href="#${h}" class="d" style="--c:${c}"><small>${no}</small>${n}</a></li>`).join('');
 
+const SLG=(pt,i)=>{if(pt==='package'&&i>0)i--;return P.find(p=>p.id===pt).pj[i].id};
 function home(){
   const O=[['ice2','3d',3,'ICE WALLS Sunglasses',30,8,22,-3,.03],['egog','immersive',4,'EGOG · Fashion film',55,6,15,4,.04],['rice','ai',0,'마지막 남은 직업',72,12,16,6,.02],
   ['tube','package',1,'MIU MIU Suncream',2,10,9,-8,.035],['lush','package',2,'LUSH Styling cream',11,8,10,7,.025],['dq2','3d',1,'Drag Queen',21,24,10,3,.045],
@@ -345,18 +1077,52 @@ function home(){
   const src=n=>n.startsWith('o_')?'img/'+n+'.webp':['pplogo','ppcd','ttm1','hyalbum','dq2','hyfig','ice1','ice2'].includes(n)?th(n):'img/o_'+n+'.webp';
   return `<section class="home-hero"><div class="scene" id="fl">
   <h1 class="word puffy d" id="word" aria-label="Nalayoen Kim">${['NALAYOEN','KIM'].map(w=>`<span class="w">${[...w].map(c=>`<span>${c}</span>`).join('')}</span>`).join('')}</h1>
-  ${O.map(([n,pt,i,lb,l,t,w,r,z])=>`<a class="obj${n==='ttm1'||n==='hyalbum'?' flat':''}" href="#${pt}" data-go="p${i}" data-z="${z}" draggable="false" style="left:${l}%;top:${t}%;width:clamp(64px,${w}vw,${w*16}px);rotate:${r}deg;animation-delay:-${(l+t)%7}s"><img src="${src(n)}" alt="${esc(lb)}" draggable="false"><span class="lb">${esc(lb)}</span></a>`).join('')}
+  ${O.map(([n,pt,i,lb,l,t,w,r,z])=>`<a class="obj${n==='ttm1'||n==='hyalbum'?' flat':''}" href="#${SLG(pt,i)}" data-z="${z}" draggable="false" style="left:${l}%;top:${t}%;width:clamp(64px,${w}vw,${w*16}px);rotate:${r}deg;animation-delay:-${(l+t)%7}s"><img src="${src(n)}" alt="${esc(lb)}" draggable="false"><span class="lb">${esc(lb)}</span></a>`).join('')}
   <div class="cpill" role="search"><label class="qwrap"><span class="sr">작업 검색</span><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Nalayoen Kim — Portfolio" autocomplete="off" aria-controls="qr" aria-autocomplete="list"></label><b>✦ 드래그 · 클릭 · 검색</b><ul id="qr" role="listbox" hidden></ul></div></div>
   <div class="tag"><p>3D 디지털 패션, 이머시브 미디어아트, AI 영상부터 패키지·그래픽·UIUX·편집 디자인까지 — 예술의 감성과 기술의 구조를 결합하는 융합형 크리에이터 김나라연의 포트폴리오.</p><div class="chips">${P.map(p=>`<a class="chip" href="#${p.id}" style="--c:${p.c}">${p.no} ${p.name.replace(' Design','')}</a>`).join('')}</div></div></section>
-  <section class="band" id="idx"><div class="idx-h"><h2 class="d">Work</h2><span style="color:var(--mute);font-weight:600">${all.length} projects · ${P.length} parts</span></div>
-  ${all.map((j,k)=>`<a class="row" href="#${j.part.id}" data-go="p${j.i}" data-img="${th(j.p[0])}" style="--c:${j.part.c}"><span class="d">${String(k+1).padStart(2,'0')}</span><span class="t">${esc(j.t)}</span><span class="m">${esc(j.part.name)} — ${esc(j.s)}</span><span class="y">${j.y}</span></a>`).join('')}
-  <div style="border-top:1px solid var(--line)"></div></section>${foot()}`;
+  ${(()=>{const ys=[...new Set(all.map(j=>j.y))].sort((a,b)=>b-a);const pn=p=>esc(p.name.replace(' Design','').replace(' Content',''));
+  return `<section class="band" id="idx"><div class="wx-h"><div><span class="wx-e">Selected work · ${ys[ys.length-1]}–${ys[0]}</span><h2 class="d">Work</h2></div><dl><div><dt>Projects</dt><dd class="d">${all.length}</dd></div><div><dt>Parts</dt><dd class="d">${P.length}</dd></div><div><dt>Years</dt><dd class="d">${ys.length}</dd></div></dl></div>
+  <nav class="wx-bar" aria-label="작업 필터"><div class="wx-ys"><span class="wx-l">Year</span>${ys.map(y=>`<button data-y="${y}">${y}</button>`).join('')}</div>
+  <div class="wx-f"><span class="wx-l">Filter</span><button class="on" data-f="">All</button>${P.map(p=>`<button data-f="${p.id}" style="--c:${p.c}"><i></i>${pn(p)}</button>`).join('')}</div></nav>
+  ${ys.map(y=>{const js=all.filter(j=>j.y===y);const parts=[...new Set(js.map(j=>j.part))];return `<section class="yb" id="yr${y}"><div class="yh"><h3 class="d">${y}</h3><div class="ym"><span>${String(js.length).padStart(2,'0')} ${js.length>1?'works':'work'}</span><span class="yp">${parts.map(p=>`<i style="--c:${p.c}"></i>${pn(p)}`).join('<em>·</em>')}</span></div></div><div class="yg">${js.map(j=>`<a class="wc" href="#${j.id}" data-p="${j.part.id}" style="--c:${j.part.c}"><figure><img src="${th(j.p[0])}" alt="" loading="lazy"></figure><div class="wm"><span class="wt"><i></i>${pn(j.part)}</span><h4>${esc(j.t)}</h4><p>${esc(j.s)}</p></div></a>`).join('')}</div></section>`}).join('')}
+  </section>`})()}${foot()}`;
 }
 const AR={"p08":1.415,"b52":1.415,"t44":1.416,"icefish":0.562,"p12":1.415,"b22":1.415,"p21":1.415,"hyalbum":1.004,"o_phone":1.982,"t13":1.416,"t22":1.416,"ppcover":1.0,"t33":1.416,"p24":1.415,"real03":0.719,"p13":1.415,"b33":1.415,"o_cardbox":1.265,"real15":1.333,"b39":1.415,"o_drag":0.756,"bardo":1.778,"b05":1.415,"t31":1.416,"ppstreet":1.778,"real19":1.333,"b44":1.415,"t15":1.416,"p04":1.415,"b47":1.415,"ppbook":1.408,"p25":1.415,"p34":1.415,"b37":1.415,"o_choco":1.261,"b11":1.415,"t29":1.416,"real16":1.129,"b27":1.415,"pph":1.408,"real06":1.333,"t08":1.416,"p27":1.415,"o_egog":1.815,"p31":1.415,"real17":1.333,"b51":1.415,"b41":1.415,"b16":1.415,"t43":1.416,"b29":1.415,"o_devices":1.731,"p14":1.415,"p43":1.415,"b25":1.415,"p44":1.415,"o_bardo":1.0,"p29":1.415,"t27":1.416,"p20":1.415,"p05":1.415,"b23":1.415,"b46":1.415,"t07":1.416,"t45":1.416,"b12":1.415,"b15":1.415,"o_icefish":1.0,"ppcard2":1.741,"b40":1.415,"t26":1.416,"t19":1.416,"b19":1.415,"p22":1.415,"p33":1.415,"o_rice":1.94,"o_lush":0.7,"t06":1.416,"ttm2":0.708,"real18":1.333,"real04":0.681,"ppv":0.71,"real09":1.333,"real05":0.71,"t46":1.416,"p09":1.415,"p02":1.415,"b02":1.415,"real11":2.36,"ppjewel":1.333,"p17":1.415,"t30":1.416,"p45":1.415,"b07":1.415,"p19":1.415,"t18":1.416,"b50":1.415,"b21":1.415,"b38":1.415,"o_book":0.691,"o_tube":0.666,"p07":1.415,"t24":1.416,"b28":1.415,"b10":1.415,"b42":1.415,"t34":1.416,"p11":1.415,"t01":1.416,"ice2":2.177,"b43":1.415,"real07":0.751,"dq2":0.66,"dq1":0.571,"b08":1.415,"p28":1.415,"t12":1.416,"real01":1.331,"p15":1.415,"t32":1.416,"b20":1.415,"p30":1.415,"b06":1.415,"real12":2.36,"p01":1.415,"p06":1.415,"p16":1.415,"b30":1.415,"ppcd":1.4,"b14":1.415,"p26":1.415,"real10":0.751,"p18":1.415,"sh4":2.236,"t16":1.416,"p46":1.415,"t17":1.416,"b32":1.415,"t35":1.416,"icesam":1.415,"b45":1.415,"b48":1.415,"b04":1.415,"b26":1.415,"p23":1.415,"ppcard1":1.741,"t28":1.416,"p35":1.415,"t11":1.416,"o_samurai":0.914,"t05":1.416,"real08":0.751,"pplogo":2.335,"real20":0.75,"real14":1.333,"ice1":1.934,"b17":1.415,"t20":1.416,"t25":1.416,"t23":1.416,"b31":1.415,"b24":1.415,"p10":1.415,"hyfly":1.415,"b01":1.415,"t02":1.416,"t14":1.416,"b35":1.415,"t03":1.416,"t09":1.416,"o_fold":0.991,"b13":1.415,"p03":1.415,"real13":1.333,"o_crt":1.176,"b34":1.415,"p32":1.415,"t10":1.416,"b49":1.415,"real02":1.371,"b18":1.415,"t04":1.416,"ttm1":0.705,"b03":1.415,"t21":1.416,"b36":1.415,"hyfig":0.294,"b09":1.415,"hylb01":0.708,"hylb02":0.708,"hylb03":0.708,"hylb04":0.708,"hylb05":0.708,"hylb07":0.708,"hylb08":0.708,"hylb09":0.708,"hylb10":0.708,"hylb11":0.708,"hylb12":0.708,"hylb13":0.708,"dqdet":0.562,"dqtop":1.218,"dqback":0.551,"dqside":0.624,"shroom1":1.778,"shroom2":1.778,"shroom3":1.778,"shv1":0.454,"shv2":0.391,"shv3":0.389,"shv4":0.429};
+Object.assign(AR,{"bd00":1.7834,"bd06":2.3529,"bd09":2.353,"bd11":2.3529,"bd12":2.353,"bd17":2.3529,"bd18":2.3529,"bd22":2.3529,"bd23":2.3529,"bd25":2.3529,"bd26":2.3529,"bd29":2.353,"bd31":2.3529,"bd33":2.3529,"bd36":2.353,"bd43":1.7772,"bd45":1.3333,"bd46":1.3333,"bd48":1.7778,"bd49":1.6418,"bd51":1.7772,"bd52":1.7772,"bd53":1.7845,"bd54":1.7778,"bd55":1.7778,"bd56":1.7778,"bd57":1.6656,"bd58":1.5403,"bd59":1.7403,"bd62":1.5394,"bd64":0.9317,"bd66":1.5394,"bd67":1.5394,"bd70":1.5394,"bd72":1.9202,"bf01":1.5,"bf02":0.8034,"bf03":1.7136,"bf04":0.7532,"bf06":2.48,"bf07":2.48,"bf08":1.384,"bf09":2.4621,"bf10":2.4762,"bf11":2.4715,"bf12":2.4738,"bf13":2.4598,"bf14":2.4645,"bf15":1.5394,"bf17":1.5394,"bf18":1.7772,"bf19":1.7772,"dq01":1.7778,"dq02":1.0,"dq05":1.7778,"dq06":0.5625,"dq07":0.6607,"dq08":0.9927,"dq09":1.218,"dq1":0.5714,"dq10":1.7844,"dq11":0.5484,"dq13":0.6535,"dq14":1.5569,"dq15":0.6946,"dq16":0.6781,"dq2":0.66,"dq23":1.0,"dq24":1.0,"dq26":1.0,"dq29":0.5625,"dq32":0.5772,"dq38":1.0,"dq43":1.0,"dq47":1.0,"dq49":1.0,"dq50":0.5514,"dq51":0.6232,"dq52":0.5514,"dq53":0.5514,"dq54":0.5625,"dq55":0.5625,"dq56":1.7778,"dq60":1.7778,"dq61":0.5625,"eg00":1.3333,"eg03":1.7772,"eg04":1.653,"eg05":1.4371,"eg06":1.5394,"eg08":1.5394,"eg10":1.5394,"eg11":1.5394,"eg13":1.5394,"eg15":1.5394,"eg16":1.5394,"eg17":1.5394,"eg18":1.5394,"eg20":1.5394,"eg21":1.5394,"eg22":1.5394,"eg27":1.5394,"hy00":1.4138,"hy02":0.7062,"hy04":0.8353,"hy05":0.8353,"hy07":1.7857,"hy08":0.6715,"hy09":0.7069,"hy10":1.5844,"hy11":0.665,"hy12":0.7069,"hy13":0.5396,"hy14":0.7069,"hy15":0.6692,"hy16":0.7069,"hy17":0.845,"hy18":0.7069,"hy19":0.6927,"hy20":0.7069,"hy21":0.2931,"hy22":0.3185,"hy23":0.3535,"hy24":0.3154,"hy25":0.6192,"hy26":0.2946,"hy27":0.1623,"hy28":0.2896,"hy29":0.3485,"hy30":0.285,"hy31":0.3796,"hy32":0.4719,"hy33":0.2858,"hy34":0.31,"hy35":0.345,"hy36":0.8,"hy37":1.4781,"hy51":1.25,"hy52":1.5472,"hyalbum":1.0038,"hylb01":0.7076,"hylb02":0.708,"hylb03":0.7076,"hylb04":0.708,"hylb05":0.7076,"hylb07":0.708,"hylb08":0.7076,"hylb09":0.708,"ic00":1.414,"ic01":1.414,"ic03":1.2758,"ic06":2.144,"ic07":2.065,"ic10":1.4146,"ic11":1.414,"ic12":1.4146,"ic13":1.4146,"ic14":1.4146,"ic15":1.414,"ic16":1.4146,"ic19":0.562,"ic25":0.6988,"ic26":0.6519,"ic27":1.4043,"ic29":1.415,"ic30":1.415,"ic31":0.707,"ic32":0.707,"ic33":0.7069,"ice1":1.9337,"ice2":2.1773,"icesam":1.415,"lp00":0.7067,"lp01":0.7067,"lp03":0.7067,"lp09":1.5394,"lp10":1.5394,"lp11":1.5394,"lp12":1.5394,"mt00":1.4968,"mt01":1.4968,"mt02":1.4466,"mt03":3.2948,"mt04":1.256,"mt05":0.5565,"mt06":0.5565,"mt07":0.556,"mt08":0.5565,"mt09":0.556,"mt10":0.5565,"mt11":0.556,"mt13":0.557,"mt14":0.558,"mt16":0.5575,"pc00":0.7075,"pc01":0.7075,"pc02":0.7075,"pc03":0.7075,"pc04":0.5907,"pc05":0.6985,"pc06":1.7778,"pc07":1.7778,"pc08":1.7778,"pc09":1.7778,"pc13":1.4134,"pc14":1.4134,"pc15":0.7075,"pc16":0.4395,"pc17":0.4254,"pc18":0.794,"pc19":0.6562,"ppbook":1.4085,"ppcard1":1.7406,"ppcard2":1.7406,"ppcd":1.4003,"ppcover":1.0,"pph":1.4085,"ppjewel":1.3333,"pplogo":2.3346,"ppstreet":1.7778,"ppv":0.71,"real01":1.3311,"real02":1.371,"real03":0.7188,"real04":0.6806,"real05":0.71,"real06":1.3333,"real07":0.7506,"real08":0.7506,"real09":1.3333,"real10":0.7506,"real11":2.3599,"real13":2.9091,"real14":2.9091,"real15":2.9091,"real17":2.9091,"real18":1.3333,"real19":1.3333,"real20":0.75,"sh00":1.5509,"sh02":0.7271,"sh03":0.7271,"sh04":0.7333,"sh05c":1.2651,"sh06":0.8814,"sh07":1.0193,"sh09":0.8631,"sh10":0.861,"sh11":0.8599,"sh12":0.9996,"sh13":0.7065,"sh14":0.7696,"sh15":0.9581,"sh16":1.0,"sh17":0.6928,"sh18":1.3724,"sh19":1.0166,"sh20":1.7778,"sh21":1.7778,"sh23":1.7778,"sh24":1.777,"wh04":0.7513,"wh05":1.33,"wh06":0.6985,"wh07":1.7778,"wh08":1.5,"wh09":1.7796,"wh10":1.7796,"wh11":1.7796,"wh12":4.5108,"wh13":6.7967,"wh14":4.5108,"wh15":4.5108,"wh16":2.3587,"wh17":1.5394,"wh18":1.5394,"wh19":1.7772,"xb06_0":1.3529,"xb07_0":1.7487,"xb07_1":1.8014,"xb07_2":1.5175,"xb07_3":1.7437,"xb07_4":1.7733,"xb08_0":1.3542,"xb09_0":1.0,"xb09_1":1.0,"xb09_10":1.7765,"xb09_2":1.7024,"xb09_3":1.0,"xb09_4":1.0,"xb09_5":1.75,"xb09_6":1.7692,"xb09_7":0.8312,"xb09_8":0.7792,"xb09_9":1.7765,"xb10_0":1.5887,"xb11_0":0.8725,"xb11_1":0.9782,"xb11_2":0.7075,"xb11_3":0.705,"xb12_0":1.4806,"xb13_0":0.8689,"xb13_1":0.7624,"xb14_0":0.6319,"xb14_1":1.9518,"xb14_2":1.7525,"xb14_3":1.8148,"xb15_0":1.8127,"xb16_0":1.3315,"xb16_1":1.6343,"xb16_2":1.8964,"xb16_3":1.8964,"xb16_4":1.8964,"xb16_6":1.6343,"xb16_7":1.6343,"xb17_4":2.1011,"xb17_5":1.799,"xb17_6":1.7948,"xb18_0":1.4229,"xb19_0":1.7897,"xb19_1":1.7754,"xb19_2":0.6667,"xb19_3":0.6667,"xb19_4":0.6685,"xb19_5":1.7486,"xb19_6":1.7908,"xb20_0":1.4229,"xb21_4":0.667,"xb21_5":0.667,"xb21_6":0.6667,"xb22_0":1.4265,"xb23_0":0.5608,"xb24_0":1.414,"xp04_0":1.4153,"xp05_0":0.8375,"xp05_1":1.0,"xp05_2":1.0,"xp05_3":1.334,"xp05_4":1.334,"xp06_0":1.3881,"xp06_1":1.3344,"xp06_2":1.2249,"xp07_0":1.4142,"xp08_0":1.0,"xp08_1":1.0,"xp09_0":1.3333,"xp09_1":1.3333,"xp10_0":1.4142,"xp11_0":3.3417,"xp11_1":1.4704,"xp11_2":1.0021,"xp11_3":1.0021,"xp11_4":1.0,"xp12_0":1.3326,"xp13_0":1.4987,"xp14_0":1.2105,"xp14_1":1.0,"xp14_2":1.0,"xp15_0":1.0,"xp15_1":1.0,"xp17_0":1.4143,"xp18_0":0.7079,"xp18_1":0.7079,"xp18_2":0.7085,"xp18_3":0.7043,"xp18_4":0.7079,"xp18_5":0.7079,"xp19_0":1.3278,"xp19_1":0.9197,"xp20_0":0.8033,"xp21_0":0.6505,"xp21_1":0.6519,"xp23_0":1.4993,"xp23_1":1.0318,"xp23_2":1.4988,"xp24_0":1.4151,"xp25_0":0.8329,"xp25_1":0.9242,"xp25_2":1.5013,"xp26_0":1.3845,"xp27_0":0.7086,"xp27_1":0.7086,"xp27_2":0.7217,"xp27_3":0.7217,"xp27_4":2.0088,"xp27_5":0.603,"xp27_6":0.516,"xp28_0":1.4143,"xp29_0":1.77,"xp29_1":0.8432,"xp29_2":0.8973,"xp29_3":0.9421,"xp29_4":1.298,"xp31_0":1.4572,"xp32_0":1.0,"xp32_1":1.0,"xp32_2":0.4488,"xp32_3":0.4492,"xp33_0":1.7799,"xp33_1":1.2524,"xp33_2":1.7799,"xp33_3":1.6082,"xp33_4":1.6082,"xp33_5":1.6082,"xp33_6":1.6286,"xp34_0":1.4143,"xp35_0":1.8598,"xp35_1":1.8682,"xp41_0":1.9932,"xp42_0":1.4134,"xp44_0":1.4134,"xp45_0":0.708,"xp45_1":0.708,"xp46_0":1.4701,"xp46_1":1.4814,"xp46_2":1.464,"xp46_3":1.4625});Object.assign(AR,{"sh00":1.551,"sh01":0.699,"sh02":0.727,"sh03":0.727,"sh04":0.734,"sh05":2.239,"sh06":0.882,"sh07":1.02,"sh09":0.863,"sh10":0.861,"sh11":0.86,"sh12":1.0,"sh13":0.706,"sh14":0.77,"sh15":0.958,"sh16":1.0,"sh17":0.693,"sh18":1.372,"sh19":1.017,"sh20":1.777,"sh21":1.777,"sh23":1.777,"sh24":1.777,"dq05":1.778,"dq06":0.562,"dq07":0.661,"dq08":0.993,"dq09":1.218,"dq11":0.549,"dq13":0.654,"dq14":1.556,"dq15":0.694,"dq16":0.678,"dq02":1.0,"dq04":1.0,"dq23":1.0,"dq24":1.0,"dq26":1.0,"dq27":1.0,"dq38":1.0,"dq43":1.0,"dq47":1.0,"dq49":1.0,"dq29":0.562,"dq31":0.568,"dq32":0.577,"dq50":0.551,"dq51":0.624,"dq52":0.551,"dq53":0.551,"dq54":0.562,"dq55":0.562,"dq61":0.562,"dq01":1.778,"dq10":1.784,"dq56":1.778,"dq58":1.896,"dq60":1.778,"hy00":1.414,"hy01":1.414,"hy02":0.706,"hy04":0.835,"hy05":0.835,"hy06":1.593,"hy07":1.786,"hy51":1.25,"hy36":0.8,"hy37":1.477,"hy52":1.547,"hy08":0.672,"hy09":0.707,"hy10":1.585,"hy11":0.665,"hy12":0.707,"hy13":0.539,"hy14":0.707,"hy15":0.669,"hy16":0.707,"hy17":0.845,"hy18":0.707,"hy19":0.693,"hy20":0.707,"hy21":0.293,"hy22":0.319,"hy23":0.354,"hy24":0.315,"hy25":0.619,"hy26":0.294,"hy27":0.162,"hy28":0.289,"hy29":0.349,"hy30":0.285,"hy31":0.379,"hy32":0.472,"hy33":0.286,"hy34":0.31,"hy35":0.345,"ic00":1.414,"ic01":1.414,"ic03":1.276,"ic04":2.177,"ic05":1.934,"ic06":2.144,"ic07":2.065,"ic08":0.562,"ic10":1.414,"ic11":1.414,"ic12":1.414,"ic13":1.414,"ic14":1.414,"ic15":1.414,"ic16":1.414,"ic19":0.562,"ic25":0.699,"ic26":0.652,"ic27":1.404,"ic28":1.439,"ic29":1.415,"ic30":1.415,"ic31":0.707,"ic32":0.707,"ic33":0.707,"wh04":0.751,"wh05":1.33,"wh06":0.698,"wh07":1.777,"wh08":1.501,"wh09":1.78,"wh10":1.779,"wh11":1.779,"wh12":4.508,"wh13":6.79,"wh14":4.508,"wh15":4.508,"wh16":2.359,"wh01":0.707,"wh02":0.707,"wh03":0.707,"wh17":1.54,"wh18":1.54,"wh19":1.778,"bd56":1.778,"bd00":1.783,"bd06":2.353,"bd08":2.353,"bd09":2.353,"bd10":2.353,"bd11":2.353,"bd12":2.353,"bd15":2.353,"bd17":2.353,"bd18":2.353,"bd22":2.353,"bd23":2.353,"bd25":2.353,"bd26":2.353,"bd29":2.353,"bd31":2.353,"bd33":2.353,"bd36":2.353,"bd38":2.353,"bd40":2.353,"bd41":2.353,"bd43":1.777,"bd45":1.333,"bd46":1.333,"bd48":1.778,"bd49":1.642,"bd51":1.777,"bd52":1.777,"bd53":1.784,"bd54":1.778,"bd55":1.778,"bd57":1.665,"bd58":1.54,"bd59":1.739,"bd62":1.54,"bd64":0.932,"bd66":1.54,"bd67":1.54,"bd70":1.54,"bd72":1.921,"eg30":1.54,"eg00":1.333,"eg03":1.778,"eg04":1.653,"eg05":1.437,"eg06":1.54,"eg07":1.54,"eg08":1.54,"eg09":1.54,"eg10":1.54,"eg11":1.54,"eg13":1.54,"eg15":1.54,"eg16":1.54,"eg17":1.54,"eg18":1.54,"eg19":1.54,"eg20":1.54,"eg21":1.54,"eg22":1.54,"eg23":1.54,"eg24":1.54,"eg25":1.54,"eg27":1.54,"eg29":1.54,"pc00":0.707,"pc01":0.707,"pc02":0.707,"pc03":0.707,"pc04":0.591,"pc05":0.698,"pc06":1.778,"pc07":1.778,"pc08":1.778,"pc09":1.778,"pc13":1.414,"pc14":1.414,"pc15":0.707,"pc16":0.439,"pc17":0.425,"pc18":0.794,"pc19":0.656,"bf00":2.48,"bf01":1.5,"bf02":0.803,"bf03":1.714,"bf04":0.753,"bf06":2.48,"bf07":2.48,"bf08":1.384,"bf09":2.464,"bf10":2.477,"bf11":2.472,"bf12":2.475,"bf13":2.461,"bf14":2.464,"bf15":1.54,"bf17":1.54,"bf18":1.778,"bf19":1.778,"mt00":1.497,"mt01":1.497,"mt02":1.447,"mt03":3.286,"mt04":1.256,"mt05":0.556,"mt06":0.556,"mt07":0.556,"mt08":0.556,"mt09":0.556,"mt10":0.556,"mt11":0.556,"mt12":0.556,"mt13":0.557,"mt14":0.558,"mt15":0.559,"mt16":0.558,"mt17":0.557,"mt18":0.558,"mt19":0.558,"lp02":1.784,"lp00":0.707,"lp01":0.707,"lp03":0.707,"lp04":0.707,"lp05":0.707,"lp06":0.707,"lp07":0.707,"lp08":0.707,"lp09":1.54,"lp10":1.54,"lp11":1.54,"lp12":1.54});
+Object.assign(AR,{real17:2.909,real13:2.909,real14:2.909,real15:2.909,iw5:2.214});Object.assign(AR,{"assets/9c44567025f3b228864b8012a59b6c3b.webp": 2.4806, "assets/386ab46a2c5ad7c5cceb3bb852bad059.webp": 3.2378, "assets/842df832d0babd125b96b3a7519d3a02.webp": 3.2763, "assets/0f79e9a8296d52363a9e1a1427645274.webp": 1.7674, "assets/750237a557f6ded5abc9aad398fa53f8.webp": 1.7422, "assets/dd47605a4b0a02946b57b7245b0d7396.webp": 1.7442, "assets/795dcbc50139c89b172c190a152002f6.webp": 1.2266, "assets/00147943dc12698ac7660b19e5f427cd.webp": 1.7778, "assets/988de4ff4f963b2020ed9af2de6212f8.webp": 1.7505, "assets/44b478a939336eafc78c37402eb8bdcf.webp": 1.7505, "assets/2ee40bfa5421df91dc06c6a1eee2b480.webp": 1.7505, "assets/444d445833e788dff9a6d0413007f41a.webp": 1.7505, "assets/2ab3b6425a6d1c523d9496d384f91c42.webp": 1.7505, "assets/62a60b71c0d4ab231abc792ff2cedead.webp": 1.791, "assets/2fe18feb768aa728e6b2291a0484a096.webp": 0.7066, "assets/6193f36675cfcb6bb774796bb9d6eed2.webp": 0.7066, "assets/cccd1c9be9fe5b779e6577864a861c1b.webp": 0.7066, "assets/99c7aeffc53d8520b3c8ba008e9b9257.webp": 1.791, "assets/38b8b9af06fddc6ac9a90f4bda20461a.webp": 1.7505, "assets/c4feb472b61376378c787f77779b07dc.webp": 1.7505, "assets/8a7f9b2eaf63fa63aa8d3d4c3aa6ceb3.webp": 1.791, "assets/a354a63157c47685645cff9f4c911793.webp": 1.791, "assets/81a7b04bda8fe44b22739b213ae1d2f2.webp": 1.7505, "assets/10ff06172f31754c2059a5a5d8381f25.webp": 1.7505, "assets/949c96aab93cda779d0f7829c340bef6.webp": 1.7505, "assets/29f05fdfaec8838e251c54a894053d36.webp": 1.7505, "assets/faf52e6d54e10f447fe5986548e2b3e7.webp": 1.7505, "assets/2201787e18507db90caaf783eda21fbe.webp": 1.7505, "assets/57810e555477c44d0aa25193bacbe129.webp": 1.7505, "assets/e980ceed1044350082dfa7bd3f92f1e4.webp": 1.7844, "assets/357b04373557747170ba86a9c1d8a3b0.webp": 1.7844, "assets/8e13aeaf180316dfdc5d956a7f3bbac0.webp": 1.7765, "assets/bf399bfcb6f9c3d8fc32d524603b5644.webp": 1.7844, "assets/9819c591d4d4e2defb941e4ee64eca19.webp": 0.75, "assets/f1aeb906ee66463cdc89b0a583a4349c.webp": 0.75, "assets/c1785b42abcf6466c3f69e25426d91e7.webp": 0.75, "assets/a937dfab4212db2f5255499fcfa45ba2.webp": 0.75, "assets/73524b3d0604b847d222fa55ac15a78f.webp": 0.75, "assets/af64819b8ca4c0c1596001c551cfce82.webp": 0.75, "assets/8350505c5b11003259d1345bcf3bf0e1.webp": 0.75, "assets/56b4b15315990707ef9d06eb4bfb9a76.webp": 1.7778, "assets/6be195b7a937c232529dd4573bc34a86.webp": 0.8});const cp=a=>a?a.join('§'):'';
+function story(j,pi){
+  const lbAttr=(arr,q,caps)=>`data-lb="${arr.join(',')}" data-q="${q}" data-caps="${esc(cp(caps))}"`;
+  j.st.forEach((c,ci)=>{c._h=ci>0&&!!c.lab&&j.st[ci-1].lab===c.lab});
+  return j.st.map((c,ci)=>{const o=chapter(c,ci);return c.lab?`<div class="chap" id="ch-${ci}" data-lab="${esc(c.lab)}">${o}</div>`:o}).join('');
+  function chapter(c,ci){
+    const head=c.h?`<div class="sxhd">${c.lab&&!c._h?`<span class="clab">${esc(c.lab)}</span>`:''}<h4 class="d">${esc(c.h)}</h4>${c.c?`<p>${esc(c.c)}</p>`:''}</div>`:'';
+    if(c.k==='hero')return `<section class="sx sxh" data-sx="hero"><div class="stk"><div class="fr"><img src="${img(c.i)}" alt="${esc(j.t)} 대표 이미지" ${lbAttr([c.i],0,[j.t])}><div class="ov"><span class="d">${String(pi+1).padStart(2,'0')}</span><h3 class="d">${esc(j.t)}</h3><p>${esc(j.s)} · ${j.y}</p><div class="kw">${j.kw.map(w=>`<span>${esc(w)}</span>`).join('')}</div>${(()=>{const v=(j.l||[]).find(l=>vidURL(l[1]));return v?`<a class="hplay" href="${esc(v[1])}" target="_blank" rel="noopener" data-emb="${esc(vidURL(v[1]))}"><i></i>${esc(v[0])} 영상 재생</a>`:''})()}</div><i class="cue">Scroll</i></div></div></section>`;
+    if(c.k==='steps')return `<section class="sx sxs" data-sx="steps">${head}<div class="sgrid"><div class="med">${c.s.map((s,q)=>s.m==='model'?(q===c.s.findIndex(x=>x.m==='model')?`<model-viewer data-i="${q}" src="${MODEL}" camera-controls touch-action="pan-y" shadow-intensity="1.2" exposure=".85" tone-mapping="aces" environment-image="neutral" camera-orbit="${s.o}" field-of-view="32deg" interaction-prompt="none" alt="3D 공간"></model-viewer>`:''):`<img data-i="${q}" src="${img(s.m)}" alt="${esc(s.h)}" loading="lazy" ${lbAttr(c.s.filter(x=>x.m!=='model').map(x=>x.m),c.s.filter(x=>x.m!=='model').indexOf(s),c.s.filter(x=>x.m!=='model').map(x=>x.h+' — '+x.t))}>`).join('')}<span class="sct">${String(1).padStart(2,'0')} / ${String(c.s.length).padStart(2,'0')}</span></div>
+      <div class="tx">${c.s.map((s,q)=>`<div class="st" data-q="${q}" data-m="${s.m==='model'?'model':''}" data-o="${s.o||''}"><span class="d">${String(q+1).padStart(2,'0')}</span><h5>${esc(s.h)}</h5><p>${esc(s.t)}</p></div>`).join('')}</div></div></section>`;
+    if(c.k==='grow')return `<section class="sx sxg" data-sx="grow" style="--n:${c.i.length}"><div class="stk">${head}${c.i.map((m,q)=>`<img class="gi" src="${img(m)}" alt="${esc((c.caps||[])[q]||c.h)}" loading="lazy" style="--ar:${AR[m]||1.4}" ${lbAttr(c.i,q,c.caps)}>`).join('')}<p class="gcap"></p></div></section>`;
+    if(c.k==='reveal')return `<section class="sx sxr${c.dark?' dk':''}" data-sx="reveal">${head}<div class="rgrid"><div class="pts">${(c.pts||[]).map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div><div class="rm">${c.i.map((m,q)=>`<button class="ri" style="--d:${q%8}" ${lbAttr(c.i,q,c.caps)} aria-label="${esc((c.caps||[])[q]||'크게 보기')}"><img src="${th(m)}" data-full="${img(m)}" alt="" loading="lazy" style="aspect-ratio:${AR[m]||1.4}">${(c.caps||[])[q]?`<em>${esc(c.caps[q])}</em>`:''}</button>`).join('')}</div></div></section>`;
+    if(c.k==='depth'){const pos=[[8,14,16,.9],[74,10,18,1.3],[2,58,15,1.1],[82,56,16,.8],[24,4,12,1.6],[58,2,12,1.2],[16,34,11,2],[86,34,11,1.7],[38,70,10,2.2],[64,72,11,1.9],[44,8,9,2.4],[70,28,9,2.6]];
+      return `<section class="sx sxd" data-sx="depth"><div class="stk">${head}${c.bg.map((m,q)=>{const[x,y,w,z]=pos[q%pos.length];return `<img class="dl" src="${img(m)}" alt="" loading="lazy" data-z="${z}" style="left:${x}%;top:${y}%;width:${w}vw">`}).join('')}<img class="dfg" src="${img(c.fg)}" alt="${esc(j.t)} 최종 룩" ${lbAttr([c.fg],0,[c.h])}></div></section>`;}
+    if(c.k==='scrub')return `<section class="sx sxc" data-sx="scrub" style="--n:${c.i.length}"><div class="stk">${c.i.map((m,q)=>`<img class="sf" data-src="${img(m)}" alt="" style="object-fit:${c.fit||'cover'}" ${lbAttr(c.i,q,[])}>`).join('')}<div class="scov">${c.h?`<h4 class="d">${esc(c.h)}</h4>`:''}${c.c?`<p>${esc(c.c)}</p>`:''}</div><span class="sct">01 / ${String(c.i.length).padStart(2,'0')}</span><i class="sbar"><b></b></i></div></section>`;
+    if(c.k==='line')return `<section class="sx sxl${c.photo?' ph2':''}" data-sx="line"><div class="stk">${head}<div class="track">${c.i.map((m,q)=>`<button class="li" ${lbAttr(c.i,q,[])} style="--ar:${AR[m]||.6}" aria-label="크게 보기"><img src="${img(m)}" alt="" loading="lazy"></button>`).join('')}</div></div></section>`;
+    if(c.k==='x')return xb({...c.b,lab:c._h?'':c.lab},j);
+    if(c.k==='pair')return `<section class="band xb pr rv">${xhd(c)}${c.rows.map(([s,sc,ms])=>{const arr=[s,...ms.map(x=>x[0])],caps=[sc,...ms.map(x=>x[1])];return `<div class="prow"><div class="pS"><span class="ptag">${c.ta||'장면 · Scene'}</span><button class="lbx" ${lbAttr(arr,0,caps)}><img src="${img(s)}" alt="${esc(sc)}" loading="lazy"><em>${esc(sc)}</em></button></div><div class="pM"><span class="ptag o">${c.tb||'제작 과정 · Making'}</span><div class="pg${ms.length>1?' two':''}">${ms.map(([m,mc],q)=>`<button class="lbx" ${lbAttr(arr,q+1,caps)}><img src="${img(m)}" alt="${esc(mc)}" loading="lazy"><em>${esc(mc)}</em></button>`).join('')}</div></div></div>`}).join('')}</section>`;
+    if(c.k==='wide'){const arr=c.i.map(x=>x[0]),caps=c.i.map(x=>x[1]);return `<section class="band xb wd">${xhd(c)}${c.i.map(([m,mc],q)=>`<button class="lbx rv" ${lbAttr(arr,q,caps)}><img src="${img(m)}" alt="${esc(mc)}" loading="lazy"><em>${esc(mc)}</em></button>`).join('')}</section>`;}
+    if(c.k==='story')return `<section class="band xb sty rv"><div class="xh">${c.lab&&!c._h?`<span class="clab">${esc(c.lab)}</span>`:''}</div><div class="styg"><div><span class="sl">Logline</span><p class="lg d">“${esc(c.logline)}”</p><span class="sl">Concept</span><p class="cc">${esc(c.concept)}</p></div><div><dl>${c.spec.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div></div></section>`;
+    if(c.k==='stat')return `<section class="band xb stt rv">${c.lab&&!c._h?`<div class="xh"><span class="clab">${esc(c.lab)}</span></div>`:''}<div class="stg">${c.items.map(([n,t])=>`<div><b class="d">${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div></section>`;
+    if(c.k==='pipe')return `<section class="band xb pip rv">${xhd(c)}<ol class="pl">${c.steps.map(([a,b],q)=>`<li style="--d:${q}"><span class="d">${String(q+1).padStart(2,'0')}</span><b>${esc(a)}</b><p>${esc(b)}</p></li>`).join('')}</ol><div class="tls"><span>Tools</span>${c.tools.map(t=>`<i>${esc(t)}</i>`).join('')}</div></section>`;
+    if(c.k==='runway'){const cf={...c.cfg,looks:c.cfg.looks.map(l=>({...l,src:!l.src?null:Array.isArray(l.src)?l.src.map(s=>'assets/'+s):'assets/'+l.src,glb:l.glb?(l.glb[0]==='/'||l.glb.startsWith('assets/')?l.glb:'assets/'+l.glb):null})),wall:c.cfg.wall?img(c.cfg.wall):''};return `<section class="band xb rwx">${xhd(c)}<div class="rw" data-rw="${esc(JSON.stringify(cf))}"><div class="rw-v"></div><div class="rw-ov"><img src="${img(c.poster)}" alt="" loading="lazy"><div class="rw-ovc"><span class="rw-k">${esc(c.kicker||'Fashion show')}</span><b class="d">${esc(c.cfg.title)}</b><p>${esc(c.lead||'')}</p><button class="rw-go">▶ 쇼장 입장</button></div></div><div class="rw-ui"><div class="rw-vw"><button data-v="end" class="on">런웨이 끝</button><button data-v="side">사이드 좌석</button><button data-v="top">부감</button><button data-v="back">백스테이지</button></div><span class="rw-cap"></span><div class="rw-ct"><button class="rw-pp">❚❚ 일시정지</button><button class="rw-fs">⛶ 전체화면</button></div></div><p class="rw-h">드래그해서 둘러보고, 아래 버튼으로 자리를 옮겨 보세요.</p></div></section>`;}
+    if(c.k==='book'){const P=c.pages,L=P.length/2;return `<section class="band xb bkx">${xhd(c)}<div class="bk" tabindex="0" aria-label="${esc(c.h)} — 책 넘겨보기"><div class="bk-stage"><div class="bk-book" style="--ar:${c.ar||1.4145};--mw:${c.mw||1180}px">${Array.from({length:L},(_,i)=>`<div class="leaf" data-i="${i}">${[0,1].map(j=>{const[s,w]=String(P[2*i+j]||'').split(':');return `<div class="pg ${j?'b':'f'}${w?' nw':''}"${s?` data-src="assets/${s}"`:''}${w?` style="width:${(+w*100).toFixed(2)}%"`:''}></div>`}).join('')}</div>`).join('')}</div></div><div class="bk-ui"><button class="bk-p" aria-label="이전 페이지">←</button><span class="bk-c">Cover</span><button class="bk-n" aria-label="다음 페이지">→</button></div><input class="bk-r" type="range" min="0" max="${L}" value="0" aria-label="페이지 이동"><p class="bk-h">페이지를 드래그하거나 클릭해서 넘겨 보세요 · ← → 키</p></div></section>`;}
+    if(c.k==='vid')return `<section class="band xb vd rv">${xhd(c)}<div class="vrow${c.i.length===1?' v1':c.i.length===2?' v2':''}">${c.i.map(([m,mc,mp,au])=>`<figure><video${au?' controls':''} src="${m[0]==="/"||m.startsWith("assets/")?m:"vid/"+m+".mp4"}" poster="${m[0]==="/"||m.startsWith("assets/")?(mp||""):"vid/"+m+".jpg"}" muted loop playsinline autoplay preload="metadata"></video><figcaption>${esc(mc)}</figcaption></figure>`).join('')}</div></section>`;
+    return '';
+  }
+}
+const xhd=c=>`<div class="xh">${c.lab&&!c._h?`<span class="clab">${esc(c.lab)}</span>`:''}<h4 class="d">${esc(c.h)}</h4>${c.c?`<p>${esc(c.c)}</p>`:''}</div>`;
+
 const figs=(a,t)=>a.map((n,q)=>`<figure data-lb="${a.join(',')}" data-q="${q}" style="--ar:${AR[typeof n==='number'?'p'+String(n).padStart(2,'0'):n]||1.414}"><img src="${img(n)}" alt="${esc(t)} 이미지 ${q+1}" loading="lazy" draggable="false"></figure>`).join('');
 const gnav='<div class="gnav"><button data-g="-1" aria-label="이전 이미지">←</button><div class="bar"><i></i></div><button data-g="1" aria-label="다음 이미지">→</button></div>';
 function xb(b,j){
-  const head=`<div class="xh"><h4 class="d">${esc(b.h)}</h4><p>${esc(b.c)}</p></div>`;
+  const head=`<div class="xh">${b.lab?`<span class="clab">${esc(b.lab)}</span>`:''}<h4 class="d">${esc(b.h)}</h4><p>${esc(b.c)}</p></div>`;
   if(b.k==='post')return `<div class="xb stage rv">${head}<div class="posts" style="grid-template-columns:${b.i.map(n=>AR[n]+'fr').join(' ')}">${b.i.map((n,q)=>`<button class="tilt" data-lb="${b.i.join(',')}" data-q="${q}" style="--ar:${AR[n]}" aria-label="포스터 크게 보기"><img src="${img(n)}" alt="${esc(j.t)} 포스터 ${q+1}" draggable="false"><i class="glare"></i></button>`).join('')}</div></div>`;
   if(b.k==='model')return `<div class="xb stage mdl rv">${head}<model-viewer src="${esc(b.src)}" poster="${img(b.poster)}" alt="${esc(j.t)} 3D 공간" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="12deg" interaction-prompt="auto" shadow-intensity="1.2" shadow-softness=".8" exposure=".85" tone-mapping="aces" environment-image="neutral" camera-orbit="${b.v[0][1]}" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 95deg auto" field-of-view="32deg"><div class="mload" slot="progress-bar"><i></i></div></model-viewer>
     <div class="mviews">${b.v.map(([n,o],q)=>`<button class="chip mv${q?'':' on'}" data-o="${o}">${esc(n)}</button>`).join('')}<span class="mhint">드래그 · 스크롤 확대</span></div></div>`;
@@ -367,25 +1133,35 @@ function xb(b,j){
   if(b.k==='gal')return `<div class="xb rv">${head}<div class="gal" tabindex="0" aria-label="${esc(b.h)}">${figs(b.i,b.h)}</div>${gnav}</div>`;
   if(b.k==='id')return `<div class="xb stage pinkst rv">${head}<div class="idg"><div class="logo3d" data-depth="1"><img src="${img('pplogo')}" alt="PINK PEAK 로고"></div>
     <button class="flip" aria-label="명함 뒤집기"><span class="fc"><img src="${img('ppcard1')}" alt="명함 앞면"></span><span class="fc bk"><img src="${img('ppcard2')}" alt="명함 뒷면"></span></button></div></div>`;
-  if(b.k==='cd')return `<div class="xb stage rv">${head}<div class="cdg"><div class="cdw"><div class="cd"><div class="disc"><span style="background-image:url(${img('ppcover')})"></span></div><div class="case"><img src="${img('ppcover')}" alt="Pink Peak 앨범 자켓"><i class="sp"></i><i class="glare"></i></div></div>
-    <button class="chip play" style="--c:#ff6fae">▶ Play</button></div><div class="cdm">${['ppcd',...(b.m||[])].map((n,q)=>`<figure data-lb="ppcd,ppjewel,ppcover" data-q="${q}" class="cutf"><img src="${img(n)}" alt="앨범 목업 ${q+1}" loading="lazy"></figure>`).join('')}</div></div></div>`;
+  if(b.k==='cd')return `<div class="xb stage rv">${head}<div class="cdg"><div class="cdw"><div class="cd"><div class="disc"><span style="background-image:url(${img(b.cv||'ppcover')})"></span></div><div class="case"><img src="${img(b.cv||'ppcover')}" alt="${esc(b.alt||'앨범 자켓')}"><i class="sp"></i><i class="glare"></i></div></div>
+    <button class="chip play" style="--c:${b.pc||'#ff6fae'}">▶ Play</button></div><div class="cdm">${(b.ms||['ppcd',...(b.m||[])]).map((n,q)=>`<figure data-lb="${(b.ms||['ppcd','ppjewel','ppcover']).join(',')}" data-q="${q}" class="cutf"><img src="${img(n)}" alt="앨범 목업 ${q+1}" loading="lazy"></figure>`).join('')}</div></div></div>`;
   return '';
 }
 function foot(){return `<footer class="band foot"><a class="big d" href="#about" data-c="View">Say hello →</a><div><div style="font-weight:700">gjw06090@naver.com</div><a href="#home" style="color:var(--mute);font-weight:600">Back to top ↑</a></div></footer>`}
+function vidURL(u){let m;if((m=u.match(/youtu\.be\/([\w-]{6,})/))||(m=u.match(/[?&]v=([\w-]{6,})/))||(m=u.match(/shorts\/([\w-]{6,})/)))return 'https://www.youtube.com/embed/'+m[1]+'?autoplay=1&rel=0';if((m=u.match(/vimeo\.com\/(\d+)/)))return 'https://player.vimeo.com/video/'+m[1]+'?autoplay=1';return ''}
 function part(p){
   const k=P.indexOf(p),nx=P[(k+1)%P.length];
   return `<section class="ph" style="--c:${p.c}"><span class="no d">${p.no}</span><div><h1 class="d">${p.name.replace(' ','<br>')}</h1><div class="ko">${p.ko} · ${p.pj.length} project${p.pj.length>1?'s':''}</div>
-  <ol>${p.pj.map((j,i)=>`<li><a href="#${p.id}" data-go="p${i}"><span class="d">${String(i+1).padStart(2,'0')}</span>${esc(j.t)}</a></li>`).join('')}</ol></div>
-  <img class="cov" src="${img(p.pj[0].p[0])}" alt="${esc(p.pj[0].t)} 대표 이미지"></section>
+  <ol>${p.pj.map((j,i)=>`<li><a href="#${j.id}"><span class="d">${String(i+1).padStart(2,'0')}</span>${esc(j.t)}</a></li>`).join('')}</ol></div>
+  <img class="cov" src="${img(COVER[p.pj[0].id])}" alt="${esc(p.pj[0].t)} 대표 이미지"></section>
   <div class="mq" aria-hidden="true"><div class="d">${(p.kw+' ✺ ').repeat(6)}</div></div>
-  ${p.pj.map((j,i)=>`<article class="band prj" id="p${i}" style="--c:${p.c}"><div class="prj-h rv"><div><div class="k d">${String(i+1).padStart(2,'0')}.</div><h3 class="d">${esc(j.t)}</h3><div class="meta">${esc(j.s)} · ${esc(j.m)}, ${j.y}</div></div>
-  <div><div class="kw">${j.kw.map(w=>`<span>${esc(w)}</span>`).join('')}</div><p>${esc(j.d)}</p>${j.n.length?`<div class="notes">${j.n.map(([h,t])=>`<div><b>${esc(h)}</b><span>${esc(t)}</span></div>`).join('')}</div>`:''}${(j.l||[]).length?`<div class="lk">${j.l.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">▶ ${esc(n)} ↗</a>`).join('')}</div>`:''}</div></div>
-  <div class="gal rv" tabindex="0" aria-label="${esc(j.t)} 이미지 ${j.p.length}장">${figs(j.p,j.t)}</div>
-  <div class="gnav"><button data-g="-1" aria-label="이전 이미지">←</button><div class="bar"><i></i></div><button data-g="1" aria-label="다음 이미지">→</button></div>${(j.x||[]).map(b=>xb(b,j)).join('')}</article>`).join('')}
+  <section class="band pcs">${p.pj.map((j,i)=>`<a class="pcard rv" href="#${j.id}" style="--c:${p.c}" data-c="Open"><div class="pim"><img src="${img(COVER[j.id])}" alt="" loading="lazy"></div><div class="pt"><span class="d">${String(i+1).padStart(2,'0')}</span><b>${esc(j.t)}</b><small>${esc(j.s)} · ${j.y}</small></div></a>`).join('')}</section>
   <a class="next" href="#${nx.id}" style="--c:${nx.c}"><small>Next part — ${nx.no}</small><span class="d">${nx.name} →</span></a>`;
 }
+function proj(j,p,i){
+  const all2=[];P.forEach(pp=>pp.pj.forEach(x=>all2.push(x)));const q=all2.indexOf(j),pv=all2[(q-1+all2.length)%all2.length],nx=all2[(q+1)%all2.length];
+  const labs=[];j.st.forEach((c,ci)=>{if(c.lab&&!labs.some(l=>l[0]===c.lab))labs.push([c.lab,ci])});
+  return `<article class="prj sto solo" id="p${i}" style="--c:${p.c}">${story({...j,st:[j.st[0]]},i)}
+  <div class="band"><a class="crumb" href="#${p.id}">← ${esc(p.name)}</a></div>
+  <div class="band prj-h rv"><div><div class="k d">${String(i+1).padStart(2,'0')}.</div><h3 class="d">${esc(j.t)}</h3><div class="meta">${esc(j.s)} · ${esc(j.m)}, ${j.y}</div></div>
+  <div><div class="kw">${j.kw.map(w=>`<span>${esc(w)}</span>`).join('')}</div><p>${esc(j.d)}</p>${j.n.length?`<div class="notes">${j.n.map(([h,t])=>`<div><b>${esc(h)}</b><span>${esc(t)}</span></div>`).join('')}</div>`:''}${(j.l||[]).length?`<div class="lk">${j.l.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">▶ ${esc(n)} ↗</a>`).join('')}</div>`:''}</div></div>
+  ${labs.length?`<nav class="cnav" aria-label="챕터"><div>${labs.map(([l,ci])=>`<button type="button" data-ch="${ci}">${esc(l)}</button>`).join('')}</div></nav>`:''}
+  ${story(j,i).replace(/^(<section class="sx sxh[\s\S]*?<\/section>)/,'')}
+  ${labs.length?'':`<p class="band" style="color:var(--mute)">이 작업은 영상이 결과물입니다. 위의 영상 버튼에서 전체 영상을 볼 수 있어요.</p>`}
+  <nav class="pnx band"><a href="#${pv.id}"><small>← Prev</small><b class="d">${esc(pv.t)}</b></a><a href="#${nx.id}" class="r"><small>Next →</small><b class="d">${esc(nx.t)}</b></a></nav></article>${foot()}`;
+}
 function about(){
-  const ca=[['2026.01 – 현재','EBS 한국교육방송공사 · 콘텐츠사업기획부','담당 · AI 콘텐츠 기획·제작 및 유튜브·숏폼 운영, AI 기반 5초 초단편 제품 광고·브랜딩 영상 파일럿, EBS 신규 캐릭터 IP 기반 AI 영상, EBS×진주시 ‘하모’ 캐릭터 IP 애니메이션, 박인환 시인 지자체 홍보 뮤직비디오 디렉팅·제작'],['2024.03 – 2024.12','주안미술관','연수단원 · 전시 기획, 시각디자인, 전시 공간 구성'],['2023.10 – 2024.02','광주문화재단 창의예술교육랩지원사업','코디네이터 · 연구자료 컨펌, 도록 기획, 뉴스레터 관리'],['2022.05 – 2022.12','아리랑주단 (대한민국명장 638호 정인순)','인턴 MD · 한복 디자인, 실물 제작, 제품 품질 검수'],['2020.03 – 2020.12','아리랑주단','인턴 · 프로젝트 예산 기획, 출토복식 제작 보조, 실물 제작']];
+  const ca=[['2026.01 – 현재','EBS 한국교육방송공사 · 콘텐츠사업기획부','담당 · AI 콘텐츠 기획·제작 및 유튜브·숏폼 운영, AI 기반 5초 초단편 제품 광고·브랜딩 영상 파일럿, EBS 신규 캐릭터 IP 기반 AI 영상, 박인환 시인 지자체 홍보 뮤직비디오 디렉팅·제작'],['2024.03 – 2024.12','주안미술관','연수단원 · 전시 기획, 시각디자인, 전시 공간 구성'],['2023.10 – 2024.02','광주문화재단 창의예술교육랩지원사업','코디네이터 · 연구자료 컨펌, 도록 기획, 뉴스레터 관리'],['2022.05 – 2022.12','아리랑주단 (대한민국명장 638호 정인순)','인턴 MD · 한복 디자인, 실물 제작, 제품 품질 검수'],['2020.03 – 2020.12','아리랑주단','인턴 · 프로젝트 예산 기획, 출토복식 제작 보조, 실물 제작']];
   const ex=[['2025.11 – 2026.02','2025 NC Soft Varco AI 크리에이터','Solo · AI를 이용한 새로운 콘텐츠 제작'],['2025.09 – 2026.01','서울대학교 문화예술원·서울문화재단 리서치 지원사업','Solo · 공동 연구원, ‘에너지로 예술하기’ 콘텐츠 제작·아카이빙'],['2025.05 – 2025.12','한국문화정보원','Solo · 문화PD(AI 콘텐츠 제작 PD) · 기여도 100% · AI 신기술 접목 문화예술 디지털 콘텐츠 기획·제작 총괄 — 〈기억의 조각〉 2.6천 → 〈광복 80주년〉 4.9천 → 〈호환마마〉 쇼츠 2.2만 회로 조회수 성장'],['2024.05 – 2024.08','국립아시아문화전당 ACC 〈역량강화〉 언리얼엔진 교육','Solo · 테크니컬 아티스트, 언리얼 엔진 미디어아트 제작'],['2023.09 – 2023.10','Hyper Industry 3D Fashion Exhibition','Solo · 테크니컬 디자이너, 3D CLO 및 영상 제작'],['2023.04 – 2023.11','국립아시아문화전당 전문인 교육 (웹 AR 콘텐츠 발굴)','Team · 테크니컬 아티스트, 3D 오브젝트 기획·개발'],['2022.11 – 2023.02','광주문화재단 창의예술교육랩지원사업','Team · 전문연구원, 시각디자인·전시도록 기획'],['2022.07','2022 전일빌딩245 DE+ART 개인 전시회','Solo · 장옷, 전통 포스터 제작'],['2022.06 – 2022.11','광주청년센터 청년아트로 1939 전시','Solo · 전통 포스터 디자인, 중치막 한복 제작'],['2022.04 – 2022.05','항해99 스파르타 디자이너 멤버십 6기','화상인터뷰 서비스 웹페이지, 로고 · UIUX'],['2021.11 – 2021.12','국가사업 · 제2회 충장장인대학 도시재생 팀 프로젝트','Team · 팀 대표, 총괄 비주얼 디렉터'],['2021.05 – 2021.10','국가사업 · 광주광역시 동구청 사업','Team · 팀 대표, 한복·시각디자인 제작 총괄'],['2020.06 – 2020.11','미로센터 청년작가 레지던시','Solo · 플라스틱 리사이클 의류, 애니메이션 제작']];
   const aw=[['2025.12','제5회 Dream Big Art Awards 미디어아트 공모전 — 팀 우수작','(주)DB월드 · 서울시청 지하 전시 / DB금융센터 로비 · 〈Butterfly Dream〉 다층 3D 공간 미디어아트'],['2025.11','2025 구미시 공공디자인 공모전 — 대상','구미시 · AI로 제작한 미디어아트, 구미시 미디어아트 LED 전시 예정'],['2025.03','Venta X AI Video Competition — 3rd Place','VENTA X'],['2021.10','10th International Digital Fashion Contest — Winning Prize','The Society of Fashion & Textile Industry · 3D로 제작한 의상으로 입상']];
   const ce=[['2025.07','ACP (Adobe Certified Professional) — Illustrator Professional','Adobe'],['2021.12','패션산업기사',''],['2021.04','양장기능사',''],['2019.01','독일어 TELC B2','']];
@@ -406,17 +1182,17 @@ function about(){
 /* router with colour wipe */
 const wipe=document.getElementById('wipe');let first=true,cur=null;
 function draw(h){
-  const p=P.find(x=>x.id===h);
-  V.innerHTML=p?part(p):h==='about'?about():home();
-  root.style.setProperty('--acc',p?p.c:'#f2c230');
-  document.title=(p?p.name:h==='about'?'Profile':'Portfolio')+' — Nalayoen Kim';
+  const p=P.find(x=>x.id===h),pj=PJ[h];
+  V.innerHTML=pj?proj(pj.j,pj.p,pj.i):p?part(p):h==='about'?about():home();
+  root.style.setProperty('--acc',pj?pj.p.c:p?p.c:'#f2c230');
+  document.title=(pj?pj.j.t.replace(/[‘’]/g,''):p?p.name:h==='about'?'Profile':'Portfolio')+' — Nalayoen Kim';
   bind();
 }
 function go(){
   const h=(location.hash||'#home').slice(1),[pg]=h.split(':');
   closeMenu();
   if(pg===cur){return}
-  const p=P.find(x=>x.id===pg);
+  const p=P.find(x=>x.id===pg)||(PJ[pg]&&PJ[pg].p);
   if(first){draw(pg);cur=pg;first=false;return}
   wipe.style.background=p?p.c:'#141414';
   wipe.className='';void wipe.offsetWidth;wipe.className='in';
@@ -433,7 +1209,10 @@ addEventListener('hashchange',go);
 
 /* per-view bindings */
 let io;
+const TONE={"dq06":"ink","dq1":"ink","dq29":"ink","dq31":"ink","dq32":"ink","dq49":"ink","dqback":"ink","dqdet":"ink","dqside":"ink","hy08":"ink","hy10":"ink","hy11":"ink","hy13":"ink","hy15":"ink","hy17":"ink","hy19":"ink","hyfig":"ink","ic05":"lite","ic06":"ink","ic07":"ink","mt04":"ink","o_drag":"ink","o_phone":"lite","o_rice":"lite","pc16":"ink","pc18":"ink","pc19":"ink","ppcd":"ink","ppjewel":"ink","sh12":"ink","sh13":"ink","sh14":"ink","sh15":"ink","sh16":"ink","sh17":"ink","mt02":"ink","mt03":"ink","bd49":"ink","bf02":"ink","bf03":"ink","bf08":"ink","dq07":"ink","dq08":"ink","dq09":"ink","dq11":"ink","dq2":"ink","hy04":"ink","hy05":"ink","pc17":"ink","sh05c":"ink","sh06":"ink","sh07":"ink","sh11":"ink","sh18":"ink","sh19":"ink","wh12":"ink","wh13":"ink","wh14":"ink","wh15":"ink","wh16":"ink","xb16_0":"ink","xp05_0":"ink","xp05_2":"ink","xp11_0":"ink","xp11_1":"ink","xp11_2":"ink","xp11_3":"ink","xp11_4":"ink","xp27_2":"ink","xp29_0":"ink","xp29_2":"ink","xp29_3":"ink","bf01":"ink","hy07":"ink","xp05_1":"ink","xp27_3":"ink","eg03":"ink","icefish":"ink","iw4":"ink","hy02":"ink","xb09_10":"ink","xb12_0":"ink","xb15_0":"ink","xp15_1":"ink","xp32_3":"ink"};
+function applyTone(r){r.querySelectorAll('img').forEach(m=>{if(m.classList.contains('dl')||m.classList.contains('dfg'))return;const n=(m.getAttribute('src')||m.dataset.src||'').split('/').pop().replace('.webp','');const t=TONE[n];m.classList.remove('tn-ink','tn-lite');if(t){m.classList.add('tn-'+t);const p=m.parentElement;if(p&&(p.classList.contains('ri')||p.classList.contains('li')))p.classList.add('tn-'+t)}})}
 function bind(){
+  applyTone(V);
   io&&io.disconnect();
   io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
   V.querySelectorAll('.rv,.sk>div').forEach(el=>io.observe(el));
@@ -479,6 +1258,7 @@ function bind(){
   });
 
   if(V.querySelector('model-viewer')&&!window._mv){window._mv=1;const sc=document.createElement('script');sc.type='module';sc.src='https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';document.head.appendChild(sc)}
+  V.querySelectorAll('.sxs model-viewer').forEach(mv=>mv.addEventListener('load',()=>{const tint={Floor:[.22,.21,.2,1],RigMetal:[.34,.35,.37,1],PigSkin:[.56,.31,.28,1],Skin:[.74,.54,.49,1],TattooSuit:[.62,.38,.35,1],LightCase:[.5,.5,.5,1]};try{mv.model.materials.forEach(m=>{const k=Object.keys(tint).find(t=>m.name.startsWith(t));if(k)m.pbrMetallicRoughness.setBaseColorFactor(tint[k])})}catch(_){}}));
   V.querySelectorAll('.mdl').forEach(w=>{const mv=w.querySelector('model-viewer'),bar=w.querySelector('.mload');
     mv.addEventListener('progress',e=>{bar.style.setProperty('--p',(e.detail.totalProgress*100)+'%');if(e.detail.totalProgress>=1)setTimeout(()=>bar.style.opacity=0,400)});
     mv.addEventListener('load',()=>{const tint={Floor:[.22,.21,.2,1],RigMetal:[.34,.35,.37,1],PigSkin:[.56,.31,.28,1],Skin:[.74,.54,.49,1],TattooSuit:[.62,.38,.35,1],LightCase:[.5,.5,.5,1]};
@@ -492,9 +1272,9 @@ function bind(){
     const run=()=>{const v=q.value.trim().toLowerCase();sel=-1;
       if(!v){qr.hidden=true;objs.forEach(o=>o.classList.remove('dim','hit'));return}
       const tk=v.split(/\s+/);res=hay.filter(h=>tk.every(t=>h.t.includes(t))).map(h=>h.j);
-      const keys=new Set(res.map(j=>j.part.id+'|p'+j.i));
-      objs.forEach(o=>{const k=o.getAttribute('href').slice(1)+'|'+o.dataset.go;o.classList.toggle('dim',!keys.has(k));o.classList.toggle('hit',keys.has(k))});
-      qr.innerHTML=res.length?res.slice(0,8).map((j,k)=>`<li><a href="#${j.part.id}" data-go="p${j.i}" role="option" id="qo${k}"><img src="${th(j.p[0])}" alt=""><span><b>${esc(j.t)}</b><small>${esc(j.part.name)} · ${esc(j.s)} · ${j.y}</small></span></a></li>`).join('')+(res.length>8?`<li class="no">외 ${res.length-8}건 — 키워드를 더 입력해 보세요</li>`:''):`<li class="no">‘${esc(q.value)}’에 맞는 작업이 없어요. 예: 3D, 포스터, AI, 패키지</li>`;
+      const keys=new Set(res.map(j=>j.id));
+      objs.forEach(o=>{const k=o.getAttribute('href').slice(1);o.classList.toggle('dim',!keys.has(k));o.classList.toggle('hit',keys.has(k))});
+      qr.innerHTML=res.length?res.slice(0,8).map((j,k)=>`<li><a href="#${j.id}" role="option" id="qo${k}"><img src="${th(j.p[0])}" alt=""><span><b>${esc(j.t)}</b><small>${esc(j.part.name)} · ${esc(j.s)} · ${j.y}</small></span></a></li>`).join('')+(res.length>8?`<li class="no">외 ${res.length-8}건 — 키워드를 더 입력해 보세요</li>`:''):`<li class="no">‘${esc(q.value)}’에 맞는 작업이 없어요. 예: 3D, 포스터, AI, 패키지</li>`;
       qr.hidden=false};
     q.addEventListener('input',run);q.addEventListener('focus',()=>{q.placeholder='키워드로 작업 검색 — 예: 3D, 포스터, AI';if(q.value)run()});
     q.addEventListener('blur',()=>{q.placeholder='Nalayoen Kim — Portfolio';setTimeout(()=>{if(!qr.contains(document.activeElement))qr.hidden=true},150)});
@@ -504,14 +1284,56 @@ function bind(){
       else if(e.key==='Escape'){q.value='';run();q.blur()}});
   }
   V.querySelectorAll('.pgt').forEach(t=>t.addEventListener('click',()=>openLb(t)));
+  /* story engine */
+  SX.length=0;
+  const vh=()=>innerHeight,vw=()=>innerWidth;
+  V.querySelectorAll('.sx').forEach(el=>{
+    const t=el.dataset.sx;
+    if(t==='hero')SX.push({el,fn:p=>el.style.setProperty('--p',Math.min(1,p*1.4))});
+    if(t==='steps'){const sts=[...el.querySelectorAll('.st')],med=[...el.querySelectorAll('.med>[data-i]')],mv=el.querySelector('model-viewer'),ct=el.querySelector('.sct');let cur=-1;
+      const set=q=>{if(q===cur)return;cur=q;sts.forEach((s,k)=>s.classList.toggle('on',k===q));const s=sts[q];
+        med.forEach(m=>m.classList.toggle('on',s.dataset.m==='model'?m.tagName==='MODEL-VIEWER':+m.dataset.i===q));
+        if(s.dataset.m==='model'&&mv){mv.cameraOrbit=s.dataset.o}ct.textContent=String(q+1).padStart(2,'0')+' / '+String(sts.length).padStart(2,'0')};
+      set(0);SX.push({el,fn:()=>{let best=0,bd=1e9;sts.forEach((s,k)=>{const r=s.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-vh()*.5);if(d<bd){bd=d;best=k}});set(best)}});}
+    if(t==='grow'){const gs=[...el.querySelectorAll('.gi')],cap=el.querySelector('.gcap'),n=gs.length;let lc=-1;
+      SX.push({el,fn:p=>{const f=Math.min(n-.001,p*n*1.08),W=vw(),H=vh();
+        gs.forEach((g,k)=>{const w=g.offsetWidth,h=g.offsetHeight,cx=W/2-w/2,cy=H*.44-h/2;let x,y,s,o;
+          const thumbW=Math.min(110,W*.13),tx=W/2+(k-(n-1)/2)*(thumbW+12)-w/2,ty=H*.88-h/2,ts=thumbW/w;
+          if(f<k){const e=Math.max(0,1-(k-f));x=cx;y=cy+H*.35*(1-e);s=.35+.65*e*e;o=e;}
+          else if(f<k+1){const e=f-k;if(e<.72){x=cx;y=cy-H*.04;s=1;o=1}else{const u=(e-.72)/.28;x=cx+(tx-cx)*u;y=cy-H*.04+(ty-cy+H*.04)*u;s=1+(ts-1)*u;o=1}}
+          else{x=tx;y=ty;s=ts;o=.95}
+          g.style.transform=`translate(${x}px,${y}px) scale(${s})`;g.style.opacity=o;g.style.zIndex=k<=f&&f<k+1?5:2});
+        const c=Math.floor(f);if(c!==lc){lc=c;cap.textContent=gs[c]?.alt||''}}});}
+    if(t==='reveal'){const r=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');r.unobserve(x.target)}}),{threshold:.15});el.querySelectorAll('.ri').forEach(i=>r.observe(i));}
+    if(t==='depth'){const ls=[...el.querySelectorAll('.dl')];
+      SX.push({el,fn:p=>{el.style.setProperty('--p',p);const W=vw(),H=vh();
+        ls.forEach(l=>{const z=+l.dataset.z,bx=l.offsetLeft+l.offsetWidth/2-W/2,by=l.offsetTop+l.offsetHeight/2-H/2,k=p*z*1.05,s=1+k*1.3;
+          const mx2=(mx-W/2)*-.02*z,my2=(my-H/2)*-.02*z;
+          l.style.transform=`translate(${bx*k+mx2}px,${by*k+my2}px) scale(${s})`;l.style.opacity=Math.max(0,Math.min(.95,1.6-k*.9))})}});}
+    if(t==='scrub'){const fs=[...el.querySelectorAll('.sf')],ct=el.querySelector('.sct');let lc=-1;
+      const lz=new IntersectionObserver(es=>{if(es[0].isIntersecting){fs.forEach(f=>{if(!f.src)f.src=f.dataset.src});lz.disconnect()}},{rootMargin:'150% 0px'});lz.observe(el);
+      SX.push({el,fn:p=>{el.style.setProperty('--p',p);const c=Math.min(fs.length-1,Math.floor(p*fs.length));if(c!==lc){lc=c;fs.forEach((f,k)=>f.classList.toggle('on',k===c));ct.textContent=String(c+1).padStart(2,'0')+' / '+String(fs.length).padStart(2,'0')}}});}
+    if(t==='line'){const tr=el.querySelector('.track');const fit=()=>{el.style.height=(tr.scrollWidth-vw()+vh())+'px'};fit();setTimeout(fit,800);el.querySelectorAll('img').forEach(i=>i.addEventListener('load',fit,{once:true}));
+      SX.push({el,fn:p=>{tr.style.transform=`translateX(${-p*Math.max(0,tr.scrollWidth-vw())}px)`},fit});}
+  });
+  V.querySelectorAll('.sxh img,.gi,.ri,.dfg,.sf,.li,.sxs .med>img').forEach(e=>e.addEventListener('click',()=>openLb(e)));
+  V.querySelectorAll('.lbx').forEach(e=>e.addEventListener('click',()=>openLb(e)));
+  const cn=V.querySelector('.cnav');
+  if(cn){const bs=[...cn.querySelectorAll('button')];
+    bs.forEach(b=>b.onclick=()=>{const t=document.getElementById('ch-'+b.dataset.ch);t&&window.scrollTo({top:t.getBoundingClientRect().top+scrollY-150,behavior:'smooth'})});
+    const chs=[...V.querySelectorAll('.chap')];
+    SX.push({el:V.querySelector('.prj'),fn:()=>{let cur=null;chs.forEach(c=>{if(c.getBoundingClientRect().top<innerHeight*.45)cur=c.dataset.lab});bs.forEach(b=>{const on=b.textContent===cur;if(on!==b.classList.contains('on')){b.classList.toggle('on',on);if(on)b.scrollIntoView({block:'nearest',inline:'nearest'})}})}});}
+  const hp=V.querySelector('.hplay');
+  if(hp&&hp.dataset.emb&&!/claude|anthropic|localhost/.test(location.hostname))hp.addEventListener('click',e=>{e.preventDefault();const fr=hp.closest('.fr');fr.innerHTML=`<iframe class="hvid" src="${hp.dataset.emb}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="영상"></iframe>`});
+  sxTick();
   const cp=document.getElementById('cp');
   if(cp)cp.onclick=()=>{navigator.clipboard?.writeText('gjw06090@naver.com').then(()=>cp.textContent='복사됨 ✓',()=>cp.textContent='주소를 직접 선택해 주세요')};
 }
 
 /* lightbox */
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');let L=[],li=0;
-function openLb(f){L=f.dataset.lb.split(',').map(x=>/^\d+$/.test(x)?+x:x);li=+f.dataset.q;showLb();try{lb.showModal()}catch(_){lb.setAttribute('open','')}}
-function showLb(){lbi.src=img(L[li]);document.getElementById('lbn').textContent=(li+1)+' / '+L.length}
+function openLb(f){LC=(f.dataset.caps||'').split('§');L=f.dataset.lb.split(',').map(x=>/^\d+$/.test(x)?+x:x);li=+f.dataset.q;showLb();try{lb.showModal()}catch(_){lb.setAttribute('open','')}}
+let LC=[];function showLb(){lbi.src=img(L[li]);lbi.className='';{const t=TONE[String(L[li]).match(/^\d+$/)?'':String(L[li])];if(t)lbi.classList.add('tn-'+t)}document.getElementById('lbc').textContent=LC[li]||'';document.getElementById('lbn').textContent=(li+1)+' / '+L.length}
 document.getElementById('lbp').onclick=()=>{li=(li-1+L.length)%L.length;showLb()};
 document.getElementById('lbn2').onclick=()=>{li=(li+1)%L.length;showLb()};
 document.getElementById('lbx').onclick=()=>lb.close();
@@ -525,6 +1347,11 @@ mb.onclick=()=>{document.documentElement.style.overflow='hidden';menu.scrollTop=
 document.getElementById('menuX').onclick=closeMenu;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 
+/* story scroll */
+const SX=[];let sxq=0;
+function sxTick(){sxq=0;const H=innerHeight;for(const s of SX){const r=s.el.getBoundingClientRect();if(r.bottom<-50||r.top>H+50)continue;const span=r.height-H;s.fn(span>0?Math.min(1,Math.max(0,-r.top/span)):(r.top<H/2?1:0),r)}}
+addEventListener('scroll',()=>{if(!sxq){sxq=1;requestAnimationFrame(sxTick)}},{passive:true});
+addEventListener('resize',()=>{SX.forEach(s=>s.fit&&s.fit());sxTick()});
 /* header auto-hide + progress */
 const header=document.querySelector('header'),prog=document.getElementById('prog');let ly=0;
 addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
@@ -560,5 +1387,283 @@ const ln=document.getElementById('ln');let k=0;go();
 const iv=setInterval(()=>{k=Math.min(100,k+Math.ceil(Math.random()*9));ln.textContent=k;if(k>=100){clearInterval(iv);setTimeout(()=>document.getElementById('load').classList.add('out'),200)}},rm?1:45);
 }
 </script>
-</body>
+<div id="hbg" aria-hidden="true"></div><script>(()=>{const b=document.getElementById('hbg'),hd=document.querySelector('header');const u=()=>{b.classList.toggle('on',scrollY>Math.min(innerHeight*.5,360));b.classList.toggle('hid',hd.classList.contains('hid'))};addEventListener('scroll',u,{passive:true});new MutationObserver(u).observe(hd,{attributes:true,attributeFilter:['class']});addEventListener('hashchange',()=>setTimeout(u,50));u()})()</script><script>(()=>{
+const TH='./assets/2e269072a05a82e68fd3b5df52724d97.js';
+let TP=null;const getT=()=>TP||(TP=import(TH));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+function canvasTex(T,w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t}
+function rng(s){return()=>{s=(s*16807)%2147483647;return s/2147483647}}
+
+async function build(T,root,cfg){
+  const box=root.querySelector('.rw-v'),cap=root.querySelector('.rw-cap');
+  const W=()=>box.clientWidth,H=()=>box.clientHeight;
+  const R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+  R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(W(),H());R.outputColorSpace=T.SRGBColorSpace;
+  R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.98;box.appendChild(R.domElement);
+  const S=new T.Scene();const BG=new T.Color(0x040405);S.background=BG;S.fog=new T.FogExp2(BG,.026);
+  const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;S.environmentIntensity=.26;
+  const cam=new T.PerspectiveCamera(46,W()/H(),.05,200);
+  const acc=new T.Color(cfg.accent||'#ffffff');
+  S.add(new T.HemisphereLight(0xdfe6ff,0x090909,.32));
+  const R0=rng(cfg.seed||7);
+
+  // ---------- warehouse floor (wet concrete with real reflection) ----------
+  const L=30,RW=3.2,RH=.16,Z0=-17,Z1=L+Z0,ZC=(Z0+Z1)/2;
+  const refl=new T.Reflector(new T.PlaneGeometry(80,100),{textureWidth:Math.round(W()*.55),textureHeight:Math.round(H()*.55),color:0x6f6f72,clipBias:.003});
+  refl.rotation.x=-Math.PI/2;refl.position.set(0,-.002,4);S.add(refl);
+  const conc=canvasTex(T,512,512,(g,w,h)=>{g.fillStyle='#7a7a7c';g.fillRect(0,0,w,h);const r=rng(3);
+    for(let i=0;i<260;i++){const x=r()*w,y=r()*h,s=8+r()*70;const gr=g.createRadialGradient(x,y,0,x,y,s);const c=r()<.5?'0,0,0':'255,255,255';gr.addColorStop(0,`rgba(${c},${.05+r()*.07})`);gr.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gr;g.fillRect(x-s,y-s,s*2,s*2)}
+    for(let i=0;i<9000;i++){g.fillStyle=`rgba(0,0,0,${r()*.12})`;g.fillRect(r()*w,r()*h,1,1)}
+    g.strokeStyle='rgba(0,0,0,.22)';g.lineWidth=2;g.beginPath();g.moveTo(0,1);g.lineTo(w,1);g.moveTo(1,0);g.lineTo(1,h);g.stroke()});
+  conc.wrapS=conc.wrapT=T.RepeatWrapping;conc.repeat.set(14,18);
+  const floor=new T.Mesh(new T.PlaneGeometry(80,100),new T.MeshStandardMaterial({map:conc,color:0x4a4a4e,roughness:.55,metalness:.05,transparent:true,opacity:.74,depthWrite:false}));
+  floor.rotation.x=-Math.PI/2;floor.position.set(0,.001,4);S.add(floor);
+
+  // runway: low glossy platform that runs into the curtain
+  const rwMat=new T.MeshStandardMaterial({color:new T.Color(cfg.runway||'#16161a'),roughness:.07,metalness:.25});
+  const rw=new T.Mesh(new T.BoxGeometry(RW,RH,L+3),rwMat);rw.position.set(0,RH/2,ZC-1.5);S.add(rw);
+  const lineM=new T.MeshBasicMaterial({color:0xffffff,toneMapped:false});
+  for(const s of[-1,1]){const e=new T.Mesh(new T.BoxGeometry(.03,.025,L+3),lineM);e.position.set(s*(RW/2+.02),RH,ZC-1.5);S.add(e)}
+  const endBar=new T.Mesh(new T.BoxGeometry(RW+.04,.025,.03),lineM);endBar.position.set(0,RH,Z1+.02);S.add(endBar);
+
+  // walls + ceiling of the warehouse
+  const wallM=new T.MeshStandardMaterial({color:0x0b0b0d,roughness:.95});
+  for(const s of[-1,1]){const w=new T.Mesh(new T.PlaneGeometry(100,18),wallM);w.position.set(s*19,9,4);w.rotation.y=-s*Math.PI/2;S.add(w)}
+  const ceil=new T.Mesh(new T.PlaneGeometry(40,100),wallM);ceil.position.set(0,14,4);ceil.rotation.x=Math.PI/2;S.add(ceil);
+
+  // ---------- silver drape backdrop ----------
+  const chrome=new T.MeshStandardMaterial({color:0xdfe0e4,metalness:1,roughness:.2,side:T.DoubleSide,envMapIntensity:1.6});
+  function drape(w,h,seed,pile){
+    const g=new T.PlaneGeometry(w,h,Math.round(w*16),34),p=g.attributes.position,r=rng(seed);
+    const wv=[...Array(9)].map(()=>({k:.9+r()*5.2,ph:r()*6.28,a:.04+r()*.15,d:(r()-.5)*.6}));
+    for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),v=(h/2-y)/h;let z=0;
+      wv.forEach(o=>z+=Math.sin(x*o.k+o.ph+v*o.d*o.k)*o.a);z*=.55+v*.75;
+      z+=Math.sin(x*13+y*1.7)*.012+Math.sin(x*29-y*3.1)*.005;
+      if(pile&&v>.9){const b=(v-.9)/.1;z+=b*b*(.55+Math.sin(x*2.7+seed)*.3);p.setY(i,y+b*b*.12)}
+      p.setZ(i,z)}
+    g.computeVertexNormals();return new T.Mesh(g,chrome)}
+  const CZ=Z0-1.3,CH=12;
+  const dL=drape(11.4,CH,11,1),dR=drape(11.4,CH,23,1);dL.position.set(-6.75,CH/2,CZ);dR.position.set(6.75,CH/2,CZ);S.add(dL,dR);
+  const dIn=drape(5,CH,37,1);dIn.position.set(0,CH/2,CZ-2.6);S.add(dIn);
+  // parted opening: two loose panels pulled aside, plus a chrome bar like the reference
+  const pL=drape(1.6,6.2,51,1),pR=drape(1.6,6.2,61,1);pL.position.set(-1.65,3.1,CZ+.35);pL.rotation.y=.55;pR.position.set(1.65,3.1,CZ+.35);pR.rotation.y=-.55;S.add(pL,pR);
+  const bar=new T.Mesh(new T.CylinderGeometry(.03,.03,3.2,10),chrome);bar.position.set(.2,3.5,CZ-.2);bar.rotation.z=1.35;S.add(bar);
+  // side drapes behind the audience
+  for(const s of[-1,1]){const d=drape(44,CH,71+s,1);d.position.set(s*18.6,CH/2,6);d.rotation.y=-s*Math.PI/2;S.add(d)}
+  const glowTex=canvasTex(T,256,256,(g,w,h)=>{const r=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.35,'rgba(255,255,255,.35)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,w,h)});
+  const gapGlow=new T.Mesh(new T.PlaneGeometry(5,7),new T.MeshBasicMaterial({map:glowTex,transparent:true,opacity:.4,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}));gapGlow.position.set(0,2.6,CZ-2.2);S.add(gapGlow);
+  const back=new T.PointLight(0xffffff,26,9,1.6);back.position.set(0,2.6,CZ-1.6);S.add(back);
+  const drapeKey=new T.SpotLight(0xf2f4ff,260,30,.62,.8,1.4);drapeKey.position.set(0,9.5,CZ+11);drapeKey.target.position.set(0,4,CZ);S.add(drapeKey,drapeKey.target);
+  for(const s of[-1,1]){const k=new T.SpotLight(0xffffff,140,22,.45,.9,1.5);k.position.set(s*9,1,CZ+7);k.target.position.set(s*4,5,CZ);S.add(k,k.target)}
+
+  // ---------- truss rig with hanging white LED panels ----------
+  const trussM=new T.MeshStandardMaterial({color:0x8e9096,metalness:.9,roughness:.35});
+  const rods=[];const A=new T.Vector3(),B=new T.Vector3(),Y=new T.Vector3(0,1,0);
+  const rod=(a,b,r)=>rods.push([a.clone(),b.clone(),r]);
+  function beam(a,b){const d=new T.Vector3().subVectors(b,a),len=d.length();d.normalize();
+    const u=Math.abs(d.y)>.9?new T.Vector3(1,0,0):new T.Vector3(0,1,0);const s1=new T.Vector3().crossVectors(d,u).normalize().multiplyScalar(.15),s2=new T.Vector3().crossVectors(d,s1).normalize().multiplyScalar(.15);
+    const c=[s1.clone().add(s2),s1.clone().sub(s2),s1.clone().negate().sub(s2),s1.clone().negate().add(s2)];
+    c.forEach(o=>rod(A.copy(a).add(o),B.copy(b).add(o),.022));
+    const n=Math.max(1,Math.round(len/.32));for(let i=0;i<n;i++){const p0=a.clone().addScaledVector(d,len*i/n),p1=a.clone().addScaledVector(d,len*(i+1)/n);
+      for(let k=0;k<4;k++){const ca=c[k],cb=c[(k+1)%4];rod(p0.clone().add(i%2?ca:cb),p1.clone().add(i%2?cb:ca),.011)}}}
+  const RY=6.2,RX=5.2,RZa=Z0+2.5,RZb=Z1-1;
+  const v=(x,y,z)=>new T.Vector3(x,y,z);
+  beam(v(-RX,RY,RZa),v(-RX,RY,RZb));beam(v(RX,RY,RZa),v(RX,RY,RZb));
+  for(let z=RZa;z<=RZb+.01;z+=(RZb-RZa)/4)beam(v(-RX,RY,z),v(RX,RY,z));
+  for(const x of[-RX,RX])for(const z of[RZa,RZb])rod(v(x,RY,z),v(x,14,z),.012); // hoist chains
+  const rg=new T.CylinderGeometry(1,1,1,6);const rim=new T.InstancedMesh(rg,trussM,rods.length);const M=new T.Matrix4(),Q=new T.Quaternion(),Vt=new T.Vector3(),SC=new T.Vector3();
+  rods.forEach(([a,b,r],i)=>{const d=new T.Vector3().subVectors(b,a);Q.setFromUnitVectors(Y,d.clone().normalize());M.compose(Vt.addVectors(a,b).multiplyScalar(.5),Q,SC.set(r,d.length(),r));rim.setMatrixAt(i,M)});S.add(rim);
+
+  const panelBack=new T.MeshStandardMaterial({color:0x141416,metalness:.6,roughness:.5});
+  const panelFace=new T.MeshBasicMaterial({color:0xffffff,toneMapped:false});
+  const panelGlow=new T.MeshBasicMaterial({map:glowTex,color:0xe9eeff,transparent:true,opacity:.14,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false});
+  const panels=[];
+  function panel(x,y,z,ry,w,h){const g=new T.Group();const b=new T.Mesh(new T.BoxGeometry(w+.08,h+.08,.07),panelBack);g.add(b);
+    const f=new T.Mesh(new T.PlaneGeometry(w,h),panelFace);f.position.z=.04;g.add(f);
+    const gl=new T.Mesh(new T.PlaneGeometry(w*2.6,h*2.2),panelGlow);gl.position.z=.08;g.add(gl);
+    g.position.set(x,y,z);g.rotation.y=ry;S.add(g);panels.push(g);
+    for(const s of[-1,1]){const c=new T.Mesh(new T.CylinderGeometry(.006,.006,RY-y-h/2,4),trussM);c.position.set(x+Math.cos(ry)*s*w*.4,(RY+y+h/2)/2,z-Math.sin(ry)*s*w*.4);S.add(c)}}
+  let pi=0;for(let z=Z0+5;z<=Z1-4;z+=6.2){for(const s of[-1,1]){const tw=(pi++%2?.32:-.28);panel(s*3.35,4.05,z,s<0?Math.PI/2+tw:-Math.PI/2-tw,1.5,2.3)}}
+  for(const s of[-1,1]){panel(s*4.7,2.9,Z1-.9,s<0?1.05:-1.05,1.5,2.4)}
+  for(const s of[-1,1])for(const z of[Z0+8,ZC+3,Z1-2.5]){const p=new T.PointLight(0xeef2ff,7,9,1.7);p.position.set(s*2.9,3.8,z);S.add(p)}
+
+  // ---------- lab-stand lamps with visible beams ----------
+  const beamTex=canvasTex(T,64,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.25,'rgba(255,255,255,.28)');gr.addColorStop(.92,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,.9)');g.fillStyle=gr;g.fillRect(0,0,w,h)});
+  const beamM=new T.MeshBasicMaterial({map:beamTex,color:0xf3f1ea,transparent:true,opacity:.04,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,toneMapped:false});
+  const darkMetal=new T.MeshStandardMaterial({color:0x2a2b2e,metalness:.85,roughness:.35});
+  const lampFace=new T.MeshBasicMaterial({color:0xfffbf2,toneMapped:false});
+  const flare=new T.SpriteMaterial({map:glowTex,color:0xffffff,transparent:true,opacity:.75,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false});
+  const beams=[];let realSpots=0;
+  function stand(x,z,aims,hgt){const g=new T.Group();g.position.set(x,0,z);S.add(g);
+    for(let k=0;k<3;k++){const a=k*2.094;const leg=new T.Mesh(new T.CylinderGeometry(.012,.012,.5,6),darkMetal);leg.position.set(Math.cos(a)*.2,.08,Math.sin(a)*.2);leg.rotation.set(Math.sin(a)*1.2,0,-Math.cos(a)*1.2);g.add(leg)}
+    const pole=new T.Mesh(new T.CylinderGeometry(.016,.016,hgt,8),trussM);pole.position.y=hgt/2;g.add(pole);
+    aims.forEach(([hy,tx,ty,tz,real])=>{const arm=new T.Mesh(new T.CylinderGeometry(.01,.01,.36,6),trussM);arm.position.set(0,hy,0);arm.rotation.z=Math.PI/2;g.add(arm);
+      const P=new T.Vector3(x+(tx>x?.2:-.2),hy,z),Tg=new T.Vector3(tx,ty,tz),D=new T.Vector3().subVectors(Tg,P).normalize();
+      const head=new T.Group();head.position.copy(P);head.quaternion.setFromUnitVectors(Y,D);S.add(head);
+      const can=new T.Mesh(new T.CylinderGeometry(.13,.15,.26,16,1,true),darkMetal);head.add(can);
+      const cap=new T.Mesh(new T.CircleGeometry(.15,16),darkMetal);cap.position.y=-.13;cap.rotation.x=Math.PI/2;head.add(cap);
+      const face=new T.Mesh(new T.CircleGeometry(.12,20),lampFace);face.position.y=.135;face.rotation.x=-Math.PI/2;head.add(face);
+      const fl=new T.Sprite(flare);fl.scale.set(.9,.9,1);fl.position.y=.2;head.add(fl);
+      const len=Math.min(P.distanceTo(Tg)*1.15,11),cone=new T.Mesh(new T.ConeGeometry(.22+len*.05,len,20,1,true),beamM);cone.position.y=.13+len/2;head.add(cone);beams.push(cone);
+      if(real&&realSpots<4){realSpots++;const sp=new T.SpotLight(0xfff6e8,90,len*1.6,.32,.75,1.5);sp.position.copy(P);sp.target.position.copy(Tg);S.add(sp,sp.target)}})}
+  const SX=RW/2+.95;
+  for(let i=0;i<5;i++){const z=Z0+4.5+i*5.4+(i%2)*1.1;for(const s of[-1,1]){const x=s*SX,h=2.3+R0()*1.1;
+    stand(x,z,[[h-.1,-s*1.2,RH,z+2.5+R0()*3,i===1],[h*.62,-s*3,1.8,z-2.5,0],[h*.3,-s*.6,0,z+1.2,0]].slice(0,2+(i%2)),h)}}
+  for(const s of[-1,1])stand(s*3.3,Z1+.7,[[2.7,0,1.3,Z1-1.6,1],[1.7,-s*1,.1,Z1-4,0],[.9,s*.4,0,Z1+.2,0]],2.9);
+
+  // overhead runway spots from the rig
+  for(let z=Z0+2.5;z<=Z1;z+=6){const sp=new T.SpotLight(0xf6f7ff,110,12,.3,.65,1.5);sp.position.set(0,RY-.25,z+1);sp.target.position.set(0,RH,z);S.add(sp,sp.target);
+    const can=new T.Mesh(new T.CylinderGeometry(.16,.2,.36,12),darkMetal);can.position.set(0,RY-.1,z+1);S.add(can)}
+  const endSpot=new T.SpotLight(0xffffff,180,22,.26,.6,1.4);endSpot.position.set(0,7,Z1+6);endSpot.target.position.set(0,RH+1,Z1-1.4);S.add(endSpot,endSpot.target);
+
+  // ---------- audience ----------
+  const seats=[];const AX=RW/2+2.35;
+  for(const s of[-1,1])for(let row=0;row<4;row++)for(let z=Z0+2;z<=Z1-.5;z+=.72){if(R0()<.08)continue;seats.push([s*(AX+row*1.05),row*.42,z+(R0()-.5)*.12,s])}
+  for(let row=0;row<3;row++)for(let x=-4.6;x<=4.6;x+=.72){if(Math.abs(x)<2.4)continue;seats.push([x,row*.42,Z1+2.4+row*1.05,0])}
+  const riserM=new T.MeshStandardMaterial({color:0x111113,roughness:.85});
+  for(const s of[-1,1])for(let row=1;row<4;row++){const b=new T.Mesh(new T.BoxGeometry(1.05,row*.42+.02,L-1.5),riserM);b.position.set(s*(AX+row*1.05),(row*.42)/2,ZC+.7);S.add(b)}
+  const n=seats.length;
+  const bodyG=new T.CapsuleGeometry(.21,.46,4,8),headG=new T.SphereGeometry(.12,12,10),chairG=new T.BoxGeometry(.48,.45,.45);
+  const pmat=new T.MeshStandardMaterial({roughness:.8,metalness:0});
+  const bodies=new T.InstancedMesh(bodyG,pmat,n),heads=new T.InstancedMesh(headG,pmat,n),chairs=new T.InstancedMesh(chairG,new T.MeshStandardMaterial({color:0x1d1d21,roughness:.6,metalness:.3}),n);
+  const col=new T.Color();const pal=['#17171b','#26262c','#2f2f33','#1c1f24','#303030','#121212','#3a3a3e'];
+  seats.forEach(([x,y,z,s],i)=>{const yaw=s===0?Math.PI:(s<0?Math.PI/2:-Math.PI/2)+(R0()-.5)*.5;Q.setFromEuler(new T.Euler(0,yaw,0));
+    M.compose(Vt.set(x,y+.23,z),Q,SC.set(1,1,1));chairs.setMatrixAt(i,M);
+    const hh=.9+R0()*.12;M.compose(Vt.set(x,y+.45+.34*hh,z),Q,SC.set(1,hh,1));bodies.setMatrixAt(i,M);
+    M.compose(Vt.set(x+(R0()-.5)*.03,y+.45+.34*hh+.52,z),Q,SC.set(1,1,1));heads.setMatrixAt(i,M);
+    col.set(pal[i%pal.length]);bodies.setColorAt(i,col);col.set(R0()<.5?'#2a201a':'#14110f');heads.setColorAt(i,col)});
+  S.add(bodies,heads,chairs);
+
+  // ---------- models ----------
+  const shadowTex=canvasTex(T,128,128,(g,w,h)=>{const r=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);r.addColorStop(0,'rgba(0,0,0,.7)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,w,h)});
+  const TL=new T.TextureLoader();const GL=new T.GLTFLoader();GL.setMeshoptDecoder&&GL.setMeshoptDecoder(T.MeshoptDecoder);const gcache={};
+  const looks=await Promise.all(cfg.looks.map(async lk=>{
+    if(lk.glb){try{const gl=await(gcache[lk.glb]||(gcache[lk.glb]=GL.loadAsync(lk.glb)));return{...lk,gl,texs:[]}}catch(e){console.warn('glb',e)}}
+    const srcs=(Array.isArray(lk.src)?lk.src:[lk.src]).filter(Boolean);
+    const texs=await Promise.all(srcs.map(s=>new Promise(r=>TL.load(s,t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;r(t)},undefined,()=>r(null)))));
+    return{...lk,texs:texs.filter(Boolean)}}));
+  function inPlace(clip,hRaw){if(clip.userData&&clip.userData.ip!==undefined)return clip.userData.ip;let sp=0;
+    clip.tracks.forEach(tr=>{if(!/\.position$/.test(tr.name))return;const v=tr.values,k=v.length/3;if(k<2)return;
+      const d=Math.hypot(v[(k-1)*3]-v[0],v[(k-1)*3+2]-v[2]);if(d<.15*hRaw)return;sp=Math.max(sp,d/clip.duration);
+      for(let i=0;i<k;i++){v[i*3]=v[0];v[i*3+2]=v[2]}});
+    clip.userData={ip:sp};return sp}
+  const models=looks.filter(l=>l.gl||l.texs.length).map((lk,i)=>{
+    const g=new T.Group();const h=lk.h||cfg.h||1.8;let m={g,lk,h,i};
+    if(lk.gl){const obj=T.skClone(lk.gl.scene);obj.traverse(o=>{if(o.isMesh){o.frustumCulled=false;if(o.material&&o.material.envMapIntensity!==undefined)o.material.envMapIntensity=1.1}});
+      obj.updateMatrixWorld(true);obj.traverse(o=>{if(o.isSkinnedMesh){o.skeleton.update();o.computeBoundingBox&&o.computeBoundingBox()}});const bb=new T.Box3().setFromObject(obj,true),hRaw=bb.max.y-bb.min.y||1,s=h/hRaw;obj.scale.setScalar(s);
+      obj.position.set(-(bb.min.x+bb.max.x)/2*s,-bb.min.y*s,-(bb.min.z+bb.max.z)/2*s);
+      const piv=new T.Group();piv.rotation.y=(lk.yaw||0)*Math.PI/180;piv.add(obj);g.add(piv);
+      const clips=lk.gl.animations||[];const wc=clips.find(c=>/walk/i.test(c.name))||clips.find(c=>!/idle|pose|stand|t-?pose/i.test(c.name))||clips[0];
+      const ic=clips.find(c=>c!==wc&&/idle|pose|stand/i.test(c.name)&&!/t-?pose/i.test(c.name));
+      const mixer=new T.AnimationMixer(obj);let wa=null,ia=null,nat=0;
+      if(wc){nat=inPlace(wc,hRaw)*s;wa=mixer.clipAction(wc);wa.play()}
+      if(ic){ia=mixer.clipAction(ic);ia.play();ia.setEffectiveWeight(0)}
+      const speed1=nat||(lk.stride||cfg.stride||1.35)/(wc?wc.duration:1);
+      Object.assign(m,{obj,mixer,wa,ia,speed1,glb:1})}
+    else{const mat=new T.MeshBasicMaterial({map:lk.texs[0],transparent:true,alphaTest:.04,side:T.DoubleSide,fog:true});
+      const ar=lk.texs[0].image.width/lk.texs[0].image.height;
+      const pl=new T.Mesh(new T.PlaneGeometry(1,1),mat);pl.scale.set(h*ar,h,1);pl.position.y=h/2;g.add(pl);Object.assign(m,{pl,mat,ar})}
+    const sh=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.scale.set(h*.5,h*.32,1);sh.position.y=.004;g.add(sh);
+    g.position.set(0,RH,Z0);g.visible=false;S.add(g);return m});
+  const N=models.length;const anyG=models.some(m=>m.glb);
+  const SPEED=cfg.speed||(anyG?1.45:3);const ZS=CZ-1.2,zEnd=Z1-1.3,DIST=zEnd-ZS;
+  const WALK=DIST/SPEED,POSE=anyG?3.4:1.8,TURN=1.1,BACK=DIST/SPEED,GAP=cfg.gap||(anyG?7.5:5.4);
+  const CYCLE=N*GAP+WALK+POSE+BACK;const lane=.42;
+  models.forEach(m=>{if(m.wa)m.wa.timeScale=SPEED/m.speed1});
+  function place(m,t,dt){
+    if(t<0||t>WALK+POSE+BACK){m.g.visible=false;return null}
+    m.g.visible=true;let z,x,ry=0,phase,walkW=1;
+    if(t<WALK){const u=t/WALK;phase=0;z=ZS+DIST*u;x=-lane*sstep(.12,.3,u)}
+    else if(t<WALK+POSE){phase=1;z=zEnd;x=-lane;const tp=t-WALK;
+      if(tp>POSE-TURN){const u=(tp-POSE-TURN+TURN*2-TURN)/TURN;ry=Math.PI*ease(Math.min(1,(tp-(POSE-TURN))/TURN));x=-lane+2*lane*ease(Math.min(1,(tp-(POSE-TURN))/TURN))*.5}
+      walkW=m.ia?(tp<.5?1-tp/.5:tp>POSE-TURN?Math.min(1,(tp-(POSE-TURN))/.4):0):(tp<.6||tp>POSE-TURN?1:0)}
+    else{const u=(t-WALK-POSE)/BACK;phase=2;z=zEnd-DIST*u;x=lane*sstep(0,.15,u);ry=Math.PI}
+    if(m.glb){m.g.position.set(x,RH,z);m.g.rotation.y=ry;
+      if(m.ia){m.wa.setEffectiveWeight(walkW);m.ia.setEffectiveWeight(1-walkW)}else m.wa.timeScale=walkW?SPEED/m.speed1:0;
+      m.mixer.update(dt)}
+    else{let bob=0,sway=0;if(phase!==1){const st=t*1.9*Math.PI;bob=Math.abs(Math.sin(st))*.03;sway=Math.sin(st)*.03}
+      m.g.position.set(x,RH+bob,z);const yaw=Math.atan2(cam.position.x-x,cam.position.z-z);
+      let sx=1;if(phase===1){const u=(t-WALK)/POSE;if(u>.75)sx=Math.cos((u-.75)/.25*Math.PI/2)}if(phase===2){sx=Math.min(1,(t-WALK-POSE)/BACK*6)}
+      m.g.rotation.set(0,yaw,sway);m.pl.scale.x=m.h*m.ar*Math.max(.02,sx);
+      if(m.lk.texs.length>1){const k=phase===2?Math.min(2,m.lk.texs.length-1):0;if(m.mat.map!==m.lk.texs[k]){m.mat.map=m.lk.texs[k];const im=m.lk.texs[k].image;m.ar=im.width/im.height}}
+      m.mat.color.setScalar(phase===2&&m.lk.texs.length===1?.14:1)}
+    return phase===2?null:m}
+
+  // ---------- flashes ----------
+  const flashes=[];
+  for(let i=0;i<10;i++){const f=new T.Mesh(new T.PlaneGeometry(.6,.6),new T.MeshBasicMaterial({map:glowTex,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,toneMapped:false}));
+    f.position.set((R0()-.5)*8,1.2+R0()*1.2,Z1+2.5+R0()*2.5);S.add(f);flashes.push({f,t:-1})}
+
+  // ---------- entrance doors ----------
+  const DZ=Z1+8.5;
+  const dM=new T.MeshStandardMaterial({color:0x1c1c20,roughness:.4,metalness:.7});
+  const dl=new T.Mesh(new T.BoxGeometry(1.6,3.4,.12),dM),dr=dl.clone();dl.position.set(-.8,1.7,DZ);dr.position.set(.8,1.7,DZ);S.add(dl,dr);
+  const wM=new T.MeshStandardMaterial({color:0x08080a,roughness:1});
+  const hL=new T.Mesh(new T.BoxGeometry(16.4,14,.3),wM),hR=hL.clone(),hT=new T.Mesh(new T.BoxGeometry(3.2,10.6,.3),wM);
+  hL.position.set(-9.8,7,DZ+.1);hR.position.set(9.8,7,DZ+.1);hT.position.set(0,8.7,DZ+.1);S.add(hL,hR,hT);
+  const sign=canvasTex(T,1024,160,(g,w,h)=>{g.fillStyle='#000';g.fillRect(0,0,w,h);g.fillStyle=cfg.accent||'#fff';g.font='700 64px Syne, Arial, sans-serif';g.textAlign='center';g.fillText(cfg.title||'',w/2,92);g.fillStyle='#aaa';g.font='400 30px Arial';g.fillText(cfg.sub||'',w/2,140)});
+  const signM=new T.Mesh(new T.PlaneGeometry(5,.78),new T.MeshBasicMaterial({map:sign,toneMapped:false}));signM.position.set(0,4.1,DZ+.3);signM.rotation.y=Math.PI;S.add(signM);
+  const signF=signM.clone();signF.rotation.y=0;signF.position.z=DZ+.27;S.add(signF);
+
+  // ---------- camera ----------
+  const VIEWS={
+    end:{p:[0,1.55,Z1+3.8],l:[0,1.3,Z0+4]},
+    side:{p:[RW/2+1.5,1.15,ZC+4],l:[-.4,1.45,ZC+.5]},
+    top:{p:[0,8.4,Z1+5],l:[0,0,ZC-3]},
+    back:{p:[-.95,1.75,Z0-.1],l:[.2,1.2,Z1]}};
+  const camPos=new T.Vector3(0,1.7,DZ+6),camLook=new T.Vector3(0,1.6,DZ-4);
+  let tgtPos=camPos.clone(),tgtLook=camLook.clone();
+  let intro=0;const INTRO=7.5;
+  const path=[[0,1.7,DZ+6],[0,1.7,DZ+1.6],[0,1.8,DZ-2.2],[1.6,1.7,Z1+6],VIEWS.end.p];
+  const lpath=[[0,1.6,DZ-4],[0,1.6,DZ-8],[0,2.2,Z1],[0,1.6,ZC],VIEWS.end.l];
+  const cr=new T.CatmullRomCurve3(path.map(a=>new T.Vector3(...a))),lr=new T.CatmullRomCurve3(lpath.map(a=>new T.Vector3(...a)));
+  let yaw=0,pitch=0,dragging=false,px=0,py=0;
+  const el=R.domElement;el.style.touchAction='pan-y';
+  el.addEventListener('pointerdown',e=>{dragging=true;px=e.clientX;py=e.clientY;el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(!dragging)return;yaw-=(e.clientX-px)*.004;pitch-=(e.clientY-py)*.003;yaw=Math.max(-1.4,Math.min(1.4,yaw));pitch=Math.max(-.5,Math.min(.6,pitch));px=e.clientX;py=e.clientY});
+  el.addEventListener('pointerup',()=>dragging=false);el.addEventListener('pointercancel',()=>dragging=false);
+  root.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{const v=VIEWS[b.dataset.v];if(!v)return;intro=INTRO;tgtPos.set(...v.p);tgtLook.set(...v.l);yaw=0;pitch=0;
+    root.querySelectorAll('[data-v]').forEach(x=>x.classList.toggle('on',x===b))}));
+  let paused=false;const pp=root.querySelector('.rw-pp');pp&&pp.addEventListener('click',()=>{paused=!paused;pp.textContent=paused?'▶ 재생':'❚❚ 일시정지'});
+  const fs=root.querySelector('.rw-fs');fs&&fs.addEventListener('click',()=>{const f=root.querySelector('.rw');if(document.fullscreenElement)document.exitFullscreen();else(f.requestFullscreen||f.webkitRequestFullscreen||(()=>{})).call(f)});
+
+  // ---------- loop ----------
+  let visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:.05}).observe(root);
+  new ResizeObserver(()=>{R.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix();refl.getRenderTarget().setSize(Math.round(W()*.55*R.getPixelRatio()),Math.round(H()*.55*R.getPixelRatio()))}).observe(box);
+  const clock=new T.Clock();let show=-2.5,last='',el2=0;
+  const dir=new T.Vector3(),look=new T.Vector3();
+  function frame(){
+    requestAnimationFrame(frame);if(!visible)return;
+    const dt=window.__rwDT||Math.min(clock.getDelta(),.05);el2+=dt;
+    if(intro<INTRO){intro+=dt;const u=ease(Math.min(1,intro/INTRO));cr.getPoint(u,camPos);lr.getPoint(u,camLook);
+      const d=Math.max(0,Math.min(1,(intro-1.2)/1.6));dl.position.x=-.8-d*1.55;dr.position.x=.8+d*1.55;
+      if(intro>=INTRO){tgtPos.copy(camPos);tgtLook.copy(camLook)}}
+    else{camPos.lerp(tgtPos,1-Math.pow(.02,dt));camLook.lerp(tgtLook,1-Math.pow(.02,dt))}
+    cam.position.copy(camPos);
+    dir.subVectors(camLook,camPos);const len=dir.length();const by=Math.atan2(dir.x,dir.z)+yaw,bp=Math.asin(dir.y/len)+pitch;
+    look.set(camPos.x+Math.sin(by)*Math.cos(bp)*len,camPos.y+Math.sin(bp)*len,camPos.z+Math.cos(by)*Math.cos(bp)*len);cam.lookAt(look);
+    const sdt=(!paused&&intro>2.5)?dt:0;show+=sdt;
+    let front=null,fz=-1e9;
+    models.forEach((m,i)=>{let t=((show-i*GAP)%CYCLE+CYCLE)%CYCLE;if(show-i*GAP<0)t=-1;const r=place(m,t,sdt);if(r&&m.g.position.z>fz){fz=m.g.position.z;front=r}});
+    const lab=front?`${front.lk.name||('LOOK '+String(front.i+1).padStart(2,'0'))}  ·  ${String(front.i+1).padStart(2,'0')} / ${String(N).padStart(2,'0')}`:'';
+    if(lab!==last&&cap){cap.textContent=lab;last=lab}
+    flashes.forEach(o=>{if(o.t<0){if(front&&fz>Z1-3&&Math.random()<.012)o.t=0}else{o.t+=dt;o.f.material.opacity=Math.max(0,1-o.t/.18);o.f.lookAt(cam.position);if(o.t>.18)o.t=-1}});
+    beamM.opacity=.04+Math.sin(el2*.7)*.006;gapGlow.material.opacity=.36+Math.sin(el2*1.1)*.06;
+    R.render(S,cam)}
+  frame();
+}
+
+function init(root){
+  if(root.dataset.on)return;root.dataset.on=1;
+    const ov=root.querySelector('.rw-ov'),go=root.querySelector('.rw-go');
+  const start=async()=>{if(root.dataset.st)return;let cfg;try{cfg=JSON.parse(root.dataset.rw)}catch(e){return}root.dataset.st=1;ov.classList.add('ld');go.textContent='입장 중…';
+    try{const T=await getT();await build(T,root,cfg);ov.classList.add('gone');root.classList.add('live')}
+    catch(e){console.error(e);go.textContent='이 기기에서는 3D를 불러오지 못했어요';ov.classList.remove('ld')}};
+  go.addEventListener('click',start);
+}
+const scan=()=>document.querySelectorAll('.rw[data-rw]').forEach(init);
+new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});scan();
+})();
+</script></body>
 </html>
